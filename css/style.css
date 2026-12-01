@@ -1,0 +1,872 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+ 
+:root {
+    --orange-primary: #F97316;
+    --orange-secundary: #EA580C;
+    --gray: #6B7280;
+    --gray2: #747474;
+    --gray-light: #E5E7EB;
+    --gray-light2: #E8E8E8;
+    --gray-light3: #ECECEC;
+    --white: #FFFFFF;
+    --yellow-primary: #FACC15;
+    --yellow-secundary: #FEF3C7;
+    --black: #000000;
+ 
+    /* larguras da lateral esquerda */
+    --aside-fechada: 100px;
+    --aside-aberta: 310px;
+}
+body {
+    display: flex;
+    min-height: 100vh;
+    margin: 0;
+}
+ 
+/* ==========================================
+   LATERAL ESQUERDA
+========================================== */
+ 
+.asideEsquerda {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: var(--aside-fechada);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 0;
+    background: var(--white);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    overflow-x: hidden;
+    overflow-y: auto;
+    z-index: 1000;
+    transition: width 0.6s ease;
+}
+ 
+/* LATERAL ABERTA */
+ 
+.asideEsquerda:hover {
+    width: var(--aside-aberta);
+    align-items: center;
+    padding: 20px 0;
+}
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 55px;
+    height: 70px;
+    min-height: 70px;
+    margin-bottom: 30px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+/* ícone da logo (sempre visível) */
+.logo img:first-child {
+    display: block;
+    width: 55px;
+    height: 55px;
+    min-width: 55px;
+    object-fit: contain;
+}
+/* texto da logo (só aparece com a lateral aberta) */
+.logo img:last-child {
+    display: none;
+    width: 170px;
+    height: auto;
+    object-fit: contain;
+}
+/* LOGO ABERTA */
+.asideEsquerda:hover .logo {
+    width: 240px;
+    justify-content: center;
+}
+.asideEsquerda:hover .logo img:last-child {
+    display: block;
+}
+.menuNavegacao {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 12px;
+    flex-shrink: 0;
+}
+.itemMenu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    width: 55px;
+    min-width: 55px;
+    height: 50px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background-color: var(--gray-light2);
+    color: var(--gray);
+    text-decoration: none;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: width 0.3s ease, background-color 0.3s ease;
+}
+.itemMenu i {
+    font-size: 20px;
+    width: 20px;
+    min-width: 20px;
+    text-align: center;
+    flex-shrink: 0;
+}
+.itemMenu .textoMenu {
+    opacity: 0;
+    visibility: hidden;
+    overflow: hidden;
+    max-width: 0;
+    transition: opacity 0.2s ease;
+}
+/* MENU ABERTO */
+.asideEsquerda:hover .menuNavegacao {
+    align-items: center;
+}
+.asideEsquerda:hover .itemMenu {
+    width: 240px;
+    min-width: 240px;
+    justify-content: flex-start;
+    padding: 0 12px;
+    gap: 16px;
+}
+.asideEsquerda:hover .itemMenu .textoMenu {
+    opacity: 1;
+    visibility: visible;
+    max-width: 180px;
+}
+.itemMenu:hover,
+.itemMenu.ativo {
+    background-color: #FFF0E5;
+    color: var(--orange-primary);
+    border-color: var(--orange-primary);
+}
+/* ==========================================
+   BAIXAR APLICATIVO
+========================================== */
+ 
+.baixarApp {
+    display: flex;
+    flex-direction: column;
+    width: 240px;
+    height: 220px;
+    min-height: 220px;
+    padding: 20px;
+    background: var(--orange-primary);
+    color: var(--white);
+    border-radius: 12px;
+    margin-top: auto;
+    margin-bottom: 25px;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+.baixarApp > i {
+    font-size: 20px;
+}
+.baixarApp h2 {
+    font-size: 17px;
+    font-family: 'Franklin Gothic Medium',
+        'Arial Narrow', Arial, sans-serif;
+    margin-top: 7px;
+    margin-bottom: 7px;
+}
+.baixarApp p {
+    font-size: 15px;
+}
+.baixarApp button {
+    width: 200px;
+    height: 40px;
+    border: none;
+    border-radius: 25px;
+    margin-top: 10px;
+    font-size: 15px;
+    background: var(--white);
+    cursor: pointer;
+}
+.baixarApp button:hover {
+    background: var(--gray-light);
+}
+/* ==========================================
+   BAIXAR - LATERAL FECHADA
+========================================== */
+.asideEsquerda:not(:hover) .baixarApp {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    min-width: 55px;
+    height: 55px;
+    min-height: 55px;
+    padding: 0;
+    margin-top: auto;
+    margin-bottom: 25px;
+    background: var(--orange-primary);
+    border-radius: 12px;
+}
+/* ÍCONE DE BAIXAR  */
+.asideEsquerda:not(:hover) .baixarApp > i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    min-width: 55px;
+    color: var(--white);
+    font-size: 23px;
+}
+/* ESCONDER CONTEÚDO */
+.asideEsquerda:not(:hover) .baixarApp h2,
+.asideEsquerda:not(:hover) .baixarApp p,
+.asideEsquerda:not(:hover) .baixarApp button {
+    display: none;
+}
+/* ==========================================
+  BAIXAR - LATERAL ABERTA
+========================================== */
+.asideEsquerda:hover .baixarApp {
+    width: 240px;
+    min-width: 240px;
+    height: 220px;
+    min-height: 220px;
+    padding: 20px;
+    background: var(--orange-primary);
+}
+.perfil {
+    display: flex;
+    align-items: center;
+    width: 240px;
+    height: 40px;
+    min-height: 40px;
+    margin-top: 0;
+    margin-bottom: 10px;
+    flex-shrink: 0;
+}
+.perfil a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--black);
+ 
+    font-weight: bold;
+}
+.perfil span {
+    white-space: nowrap;
+}
+.perfil img {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+.perfil button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    margin-left: 10px;
+}
+/* PERFIL FECHADO */
+ 
+.asideEsquerda:not(:hover) .perfil {
+    width: 55px;
+    justify-content: center;
+}
+.asideEsquerda:not(:hover) .perfil a {
+    justify-content: center;
+}
+.asideEsquerda:not(:hover) .perfil span,
+.asideEsquerda:not(:hover) .perfil button {
+    display: none;
+}
+/* ==========================================
+   CONTEÚDO PRINCIPAL
+========================================== */
+ 
+main {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+ 
+    padding: 45px;
+ 
+    margin-left: var(--aside-fechada);
+    margin-right: 310px;
+ 
+    flex: 1;
+    min-width: 0;
+ 
+    transition: margin-left 0.3s ease;
+}
+/* AFASTAR CONTEÚDO QUANDO ABRIR */
+ 
+body:has(.asideEsquerda:hover) main {
+    margin-left: var(--aside-aberta);
+}
+/* ==========================================
+   BARRA DE PESQUISA PRINCIPAL
+========================================== */
+ 
+.searchMain {
+    position: relative;
+}
+.searchMain i {
+    position: absolute;
+ 
+    top: 13px;
+    right: 20px;
+}
+.searchMain input {
+    width: 700px;
+    height: 40px;
+}
+.navFiltro {
+    width: 700px;
+    height: auto;
+ 
+    background-color: var(--gray-light3);
+ 
+    margin-top: 25px;
+ 
+    display: flex;
+    gap: 12px;
+}
+.cardPost {
+    width: 700px;
+    margin-top: 25px;
+}
+.bordaDireita {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 310px;
+    height: 100vh;
+    padding: 30px;
+    box-sizing: border-box;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    overflow-y: auto;
+}
+.inputAside {
+    position: relative;
+ 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.inputAside i {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    color: var(--gray);
+}
+.inputAside input {
+    width: 240px;
+    height: 35px;
+    border: 2px solid var(--gray);
+    border-radius: 15px;
+    padding: 10px;
+}
+.inputAside input:focus {
+    border-color: var(--gray);
+    outline: none;
+}
+.perfils {
+    display: flex;
+    background-color: var(--gray-light3);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.20);
+    width: 260px;
+    height: auto;
+    position: relative;
+    padding: 10px;
+}
+.perfil1 {
+    border-radius: 7px 7px 0 0;
+    margin-top: 25px;
+}
+.perfil5 {
+    border-radius: 0 0 7px 7px;
+}
+.perfils p {
+    font-size: 15px;
+    margin-left: 10px;
+}
+.perfils span {
+    font-size: 12px;
+    position: absolute;
+    margin-top: 18px;
+    margin-left: 40px;
+}
+.perfils img {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+.perfils button {
+    font-size: 12px;
+    width: 60px;
+    height: 20px;
+    border-radius: 10px;
+    border: none;
+    background: var(--orange-primary);
+    color: var(--gray-light);
+    margin-left: auto;
+    align-self: center;
+    cursor: pointer;
+}
+.btnSeguirAside:hover {
+    background: var(--orange-secundary);
+    opacity: 0.9;
+}
+.destaqueSemana {
+    width: 260px;
+    height: auto;
+    box-sizing: border-box;
+    border: 1px solid var(--gray-light2);
+    border-radius: 12px;
+    margin-top: 30px;
+    padding: 15px;
+    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.20);
+}
+#dstSema {
+    font-size: 12px;
+    background: var(--yellow-primary);
+    width: 115px;
+    padding: 5px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+.pessoaDestaque {
+    display: grid;
+    grid-template-columns: 60px auto 1fr;
+    grid-template-areas:
+        "foto nome nome"
+        "foto cargo local";
+    column-gap: 12px;
+    align-items: center;
+}
+.pessoaDestaque img {
+    grid-area: foto;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+.pessoaDestaque h3 {
+    grid-area: nome;
+    margin: 0;
+    font-size: 18px;
+}
+.pessoaDestaque p:nth-of-type(1) {
+    grid-area: cargo;
+    font-size: 12px;
+}
+.pessoaDestaque p:nth-of-type(2) {
+    grid-area: local;
+    font-size: 12px;
+}
+.qualidades {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+ 
+    gap: 15px;
+    margin-top: 20px;
+}
+.cards {
+    width: 60px;
+    padding: 10px 0;
+    background: var(--gray-light);
+    border-radius: 5px;
+    text-align: center;
+}
+.cards p {
+    margin: 4px 0;
+    font-size: 18px;
+    font-weight: bold;
+}
+.card1 i {
+    color: var(--yellow-primary);
+}
+.card2 i,
+.card3 i {
+    color: var(--orange-secundary);
+}
+.cards span {
+    display: block;
+    font-size: 11px;
+}
+.btnDstSemana {
+    border: none;
+    background: var(--orange-primary);
+    color: var(--white);
+    width: 225px;
+    height: 30px;
+    border-radius: 20px;
+    margin-top: 20px;
+    cursor: pointer;
+}
+ 
+.btnDstSemana:hover {
+    background: var(--orange-secundary);
+    opacity: 0.9;
+}
+ 
+
+
+/* ==========================================
+   CADASTRO
+========================================== */
+ 
+
+
+#mainCadastro {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    min-height: 100vh;
+}
+.criarConta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    margin-bottom: 45px;
+}
+.criarConta i {
+    background-color: var(--orange-secundary);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 10px;
+}
+.criarConta h1 {
+    font-size: 35px;
+}
+.criarConta p {
+    font-size: 20px;
+}
+/* ==========================================
+   TIPOS DE CONTA
+========================================== */
+.inputsTipos {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    justify-content: center;
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+.tipos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 5px;
+    background: var(--gray-light3);
+    width: 125px;
+    height: 80px;
+    border-radius: 7px;
+    font-size: 17px;
+}
+.tipos:has(input:checked) {
+    background-color: rgba(249, 115, 22, 0.3);
+    border: 1px solid var(--orange-primary);
+    color: var(--orange-secundary);
+}
+.tipos input {
+    display: none;
+}
+/* ==========================================
+   FORMULÁRIOS
+========================================== */
+ 
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 45px;
+    width: 515px;
+    height: auto;
+    background: var(--white);
+    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.2);
+    border-radius: 20px;
+}
+ 
+.inputsForm label {
+    display: flex;
+    margin-top: 15px;
+    margin-bottom: 15px;
+    font-size: 21px;
+}
+ 
+/* ==========================================
+   INPUTS
+========================================== */
+ 
+.inputsRetos {
+    position: relative;
+}
+ 
+.inputsRetos input {
+    width: 430px;
+    height: 50px;
+    border-radius: 12px;
+    padding-left: 45px;
+    font-size: 16px;
+}
+.inputsRetos i {
+    position: absolute;
+    display: block;
+    top: 57px;
+    left: 15px;
+    color: var(--gray2);
+}
+.inputsDuplos,
+.inputsDuplos2 {
+    display: flex;
+    gap: 50px;
+}
+.inputsDuplos input,
+.inputsDuplos2 input {
+    padding-left: 45px;
+    width: 190px;
+    height: 50px;
+    font-size: 16px;
+    border-radius: 10px;
+}
+.inputsDuplo {
+    position: relative;
+}
+.inputsDuplo i {
+    position: absolute;
+    color: var(--gray2);
+    padding-top: 17px;
+    padding-left: 17px;
+}
+ 
+/* ==========================================
+   BOTÃO CRIAR CONTA
+========================================== */
+ 
+.btnCriarConta {
+    margin-top: 40px;
+    background-color: var(--orange-secundary);
+    width: 430px;
+    height: 50px;
+    font-size: 17px;
+    color: var(--white);
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+}
+ 
+.btnCriarConta:hover {
+    background-color: var(--orange-primary);
+    transition: all 0.1s;
+}
+ 
+/* ==========================================
+   LINKS
+========================================== */
+ 
+.links p {
+    margin-top: 20px;
+ 
+    color: #2E2E2E;
+    font-size: 15px;
+}
+ 
+.links p a {
+    color: var(--orange-secundary);
+}
+ 
+/* ==========================================
+   CADASTRO PROFISSIONAL
+========================================== */
+ 
+.dadosProfissional {
+    background-color: rgba(249, 116, 22, 0.281);
+ 
+    border: 1px solid var(--orange-primary);
+    border-radius: 7px;
+ 
+    padding: 20px;
+    margin-top: 30px;
+}
+ 
+.dadosProfissional h3 {
+    font-size: 25px;
+}
+ 
+.dadosProfissional input,
+.dadosProfissional textarea {
+    width: 380px;
+    height: 50PX;
+    padding-left: 10px;
+    border-radius: 12px;
+}
+ 
+.dadosProfissional textarea {
+    padding-top: 10px;
+    font-size: 16px;
+    height: 100PX;
+}
+ /*=========================================
+                 LOGIN
+===========================================*/
+
+#mainLogin {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+
+.login {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    margin-bottom: 45px;
+}
+ 
+.login i {
+    background-color: var(--orange-secundary);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 10px;
+}
+.login h1 {
+    font-size: 35px;
+}
+.login p {
+    font-size: 20px;
+}
+.formLogin label {
+    display: flex;
+    margin-top: 15px;
+    margin-bottom: 15px;
+    font-size: 21px;
+}
+ 
+ .inputsLogin {
+    position: relative;
+}
+ 
+ .inputsLogin  input {
+    width: 430px;
+    height: 50px;
+    border-radius: 12px;
+    padding-left: 45px;
+    font-size: 16px;
+}
+ .inputsLogin i {
+    position: absolute;
+    display: block;
+    top: 73px;
+    left: 15px;
+    color: var(--gray2);
+}
+.lembrarSenha{
+    display: flex;
+    align-items: center;
+    justify-content: right;
+    margin-top: 5px;
+}
+.lembrarSenha a{
+color: var(--orange-primary);
+ text-decoration: none;
+}
+#btnLogar{
+    margin-top: 10px;
+    background-color: var(--orange-secundary);
+    width: 430px;
+    height: 50px;
+    font-size: 17px;
+    color: var(--white);
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+}
+ 
+#btnLogar:hover {
+    background-color: var(--orange-primary);
+    transition: all 0.1s;
+}
+#ou {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#ou::before,
+#ou::after {
+    content: "";
+    flex: 1;
+    border-top: 1px solid #ccc;
+}
+.btnGoogle{
+    margin-top: 10px;
+    background-color: transparent;
+    width: 430px;
+    height: 50px;
+    font-size: 17px;
+    color: var(--black);
+    border: 2px solid var(--gray);
+    border-radius: 15px;
+    cursor: pointer;
+}
+
+.btnGoogle:hover {
+    background-color: var(--gray-light3);
+    transition: all 0.1s;
+}
+.btnGoogle i{
+    color: var(--orange-primary);
+    margin-right: 5px;
+}
+.linkCriarConta{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.linkCriarConta p {
+    margin-top: 20px;
+    color: #2E2E2E;
+    font-size: 15px;
+}
+
+.linkCriarConta p a {
+    color: var(--orange-secundary);
+    padding-left: 2px;
+    text-decoration: none;
+}
+  /*=========================================
+                 FIM LOGIN                  
+===========================================*/

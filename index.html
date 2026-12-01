@@ -1,0 +1,367 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tem Quem Faz</title>
+
+    <link rel="icon" href="img/Logos-TQF (2).png" type="image/png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css">
+</head>
+
+<body>
+
+    <!-- BARRA LATERAL ESQUERDA -->
+    <aside class="asideEsquerda">
+
+        <!-- LOGO -->
+        <div class="logo">
+            <img src="img/Logos-TQF (2).png" alt="Símbolo Tem Quem Faz">
+            <img src="img/escrita-tqf.png" alt="Tem Quem Faz">
+        </div>
+
+        <!-- MENU DE NAVEGAÇÃO -->
+        <nav class="menuNavegacao">
+
+            <a href="index.html" class="itemMenu ativo">
+                <i class="fa-solid fa-house" aria-hidden="true"></i>
+                <span class="textoMenu">Home</span>
+            </a>
+
+            <a href="categoria.html" class="itemMenu">
+                <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                <span class="textoMenu">Categorias</span>
+            </a>
+
+            <a href="post.html" data-requer-login class="itemMenu">
+                <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                <span class="textoMenu">Criar Post</span>
+            </a>
+
+            <a href="chat.html" data-requer-login class="itemMenu">
+                <i class="fa-regular fa-comments" aria-hidden="true"></i>
+                <span class="textoMenu">Mensagens</span>
+            </a>
+
+            <a href="planos.html" class="itemMenu">
+                <i class="fa-solid fa-tags" aria-hidden="true"></i>
+                <span class="textoMenu">Planos</span>
+            </a>
+
+        </nav>
+
+        <!-- BAIXAR APLICATIVO -->
+        <section class="baixarApp">
+            <i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i>
+
+            <h2>Leve a Tem Quem Faz no bolso</h2>
+
+            <p>
+                Baixe o app, publique serviços e acompanhe seus profissionais onde estiver.
+            </p>
+
+            <button type="button" id="btnBaixar">
+                <i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i>
+                Baixar
+            </button>
+        </section>
+
+        <!-- PERFIL DO USUÁRIO -->
+        <div class="perfil">
+
+            <a href="login.html" id="linkPerfil">
+                <img
+                    src="img/icon-login.png"
+                    alt="Ícone de login"
+                    id="fotoPerfil"
+                >
+
+                <span id="textoPerfil">Entrar</span>
+            </a>
+
+            <button type="button" id="btnEditarPerfil" aria-label="Editar perfil">
+                <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+            </button>
+
+        </div>
+
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main>
+
+        <!-- BARRA DE PESQUISA -->
+        <div class="searchMain">
+            <input
+                type="search"
+                id="searchMain"
+                placeholder="Buscar profissionais ou serviços..."
+            >
+
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        </div>
+
+        <!-- FILTROS -->
+        <section class="navFiltro">
+
+            <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+
+            <h2>Filtros</h2>
+
+            <button type="button">
+                Todos
+            </button>
+
+            <button type="button">
+                Categorias
+                <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </button>
+
+            <button type="button">
+                Localização
+                <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </button>
+
+            <button type="button">
+                Avaliação
+                <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </button>
+
+            <button type="button">
+                Disponibilidade
+                <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </button>
+
+            <button type="button">
+                Ordenar por
+                <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </button>
+
+        </section>
+
+        <!-- PUBLICAÇÃO -->
+        <article class="cardPost">
+
+            <!-- INFORMAÇÕES DO PROFISSIONAL -->
+            <header class="perfilCard">
+
+                <img
+                    src="img/perfil-post.png"
+                    alt="Foto de perfil de Guilherme Andrade"
+                >
+
+                <div>
+                    <h2>Guilherme Andrade</h2>
+                    <p>Eletricista</p>
+                    <p>Rio de Janeiro - Barra da Tijuca</p>
+                </div>
+
+                <button type="button" id="seguirCard" data-requer-login>
+                    Seguir
+                </button>
+
+            </header>
+
+            <!-- IMAGEM DA PUBLICAÇÃO -->
+            <img
+                src="img/foto-post.png"
+                alt="Profissional realizando serviço de instalação elétrica."
+            >
+
+            <!-- BOTÕES DE INTERAÇÃO -->
+            <div class="iconsPost">
+
+                <button
+                    type="button"
+                    class="btnCurtir"
+                    aria-label="Curtir publicação"
+                    data-requer-login
+                >
+                    <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                </button>
+
+                <button
+                    type="button"
+                    class="btnComentario"
+                    aria-label="Comentar publicação"
+                    data-requer-login
+                >
+                    <i class="fa-regular fa-comment" aria-hidden="true"></i>
+                </button>
+
+                <button
+                    type="button"
+                    class="btnAvaliacaoPost"
+                    aria-label="Avaliar profissional"
+                    data-requer-login
+                >
+                    <i class="fa-regular fa-star" aria-hidden="true"></i>
+                </button>
+
+                <button
+                    type="button"
+                    class="btnOrcamento"
+                    aria-label="Solicitar orçamento"
+                    data-requer-login
+                >
+                    <i class="fa-regular fa-handshake" aria-hidden="true"></i>
+                </button>
+
+                <button
+                    type="button"
+                    class="btnChat"
+                    aria-label="Conversar com profissional"
+                    data-requer-login
+                >
+                    <i class="fa-regular fa-comments" aria-hidden="true"></i>
+                </button>
+
+            </div>
+
+            <!-- DESCRIÇÃO DA PUBLICAÇÃO -->
+            <p class="descricaoPost">
+                Segurança, qualidade e profissionalismo em cada instalação!
+                Oferecemos soluções elétricas com dedicação, responsabilidade e atenção a cada detalhe, garantindo
+                serviços eficientes e de qualidade para sua tranquilidade. Porque quando o assunto é eletricidade, fazer
+                bem-feito faz toda a diferença!
+            </p>
+
+        </article>
+
+    </main>
+
+    <!-- BARRA LATERAL DIREITA -->
+    <aside class="bordaDireita">
+
+        <!-- PESQUISA LATERAL -->
+        <div class="inputAside">
+
+            <input
+                type="search"
+                id="searchAside"
+                placeholder="Buscar usuários..."
+            >
+
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+
+        </div>
+
+        <!-- PROFISSIONAIS SUGERIDOS -->
+        <section class="perfilVistoRecente">
+
+            <div class="perfils perfil1">
+
+                <img src="img/foto-1.svg" alt="Foto de perfil de Fernanda Zappolino">
+
+                <p>Fernanda Zappolino</p>
+                <span>@nandaZappo</span>
+
+                <button type="button" class="btnSeguirAside" data-requer-login>
+                    Seguir
+                </button>
+
+            </div>
+
+            <div class="perfils">
+
+                <img src="img/foto-2.svg" alt="Foto de perfil de Carlos Mendes">
+
+                <p>Carlos Mendes</p>
+                <span>@cacamendees</span>
+
+                <button type="button" class="btnSeguirAside" data-requer-login>
+                    Seguir
+                </button>
+
+            </div>
+
+            <div class="perfils">
+
+                <img src="img/foto-3.svg" alt="Foto de perfil de Vânia Costa">
+
+                <p>Vânia Costa</p>
+                <span>@vaniacosta123</span>
+
+                <button type="button" class="btnSeguirAside" data-requer-login>
+                    Seguir
+                </button>
+
+            </div>
+
+            <div class="perfils">
+
+                <img src="img/foto-4.svg" alt="Foto de perfil de Patrícia Oliveira">
+
+                <p>Patrícia Oliveira</p>
+                <span>@patricia_oliveira543</span>
+
+                <button type="button" class="btnSeguirAside" data-requer-login>
+                    Seguir
+                </button>
+
+            </div>
+
+            <div class="perfils perfil5">
+
+                <img src="img/foto-5.svg" alt="Foto de perfil de Ricardo Silva">
+
+                <p>Ricardo Silva</p>
+                <span>@ricadorsilvaas277</span>
+
+                <button type="button" class="btnSeguirAside" data-requer-login>
+                    Seguir
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- DESTAQUE DA SEMANA -->
+        <section class="destaqueSemana">
+
+            <p id="dstSema">Destaque da semana</p>
+
+            <div class="pessoaDestaque">
+
+                <img
+                    src="img/foto-destaque.png"
+                    alt="Foto de perfil de Diego Santos">
+
+                <h3>Diego Santos</h3>
+                <p>Pintor</p>
+                <p>São Paulo - Pinheiros</p>
+
+            </div>
+
+            <!-- QUALIDADES DO PROFISSIONAL -->
+            <div class="qualidades">
+                <div class="card1 cards">
+                    <i class="fa-solid fa-star" aria-hidden="true"></i>
+                    <p>4,9</p>
+                    <span>Avaliação</span>
+                </div>
+                <div class="card2 cards">
+                    <i class="fa-regular fa-clock" aria-hidden="true"></i>
+                    <p>2h</p>
+                    <span>Resposta</span>
+                </div>
+                <div class="card3 cards">
+                    <i class="fa-solid fa-helmet-safety" aria-hidden="true"></i>
+                    <p>67</p>
+                    <span>Avaliações</span>
+                </div>
+            </div>
+            <button type="button" class="btnDstSemana" data-requer-login>
+                Ver perfil completo
+            </button>
+        </section>
+    </aside>
+
+    <!-- JAVASCRIPT -->
+    <script src="js/script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tem Quem Faz</title>
+   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css">
+</head>
+<body>
+  <main id="mainLogin">
+     <div class="login">
+      <i class="fa-regular fa-user"></i>
+      <h1>Bem vindo de volta!</h1>
+      <p>Faça login para continuar usando o  Tem Quem Faz</p>
+    </div>
+    <form class="formLogin" id="formLogin">
+      <div class="inputEmailouTel inputsLogin">
+        <label for="txtEmailouTel">Email ou número de telefone</label>
+         <i class="fa-regular fa-user"></i>
+        <input type="text" name="txtEmailouTel" id="txtEmailouTel" placeholder="Digite seu email ou telefone">
+      </div>
+      <div class="senhaLogin  inputsLogin">
+        <label for="txtSenhaLogin">Senha</label>
+          <i class="fa-solid fa-lock"></i>
+        <input type="password" name="txtSenhaLogin" id="txtSenhaLogin" placeholder="Digite sua senha">
+      </div>
+      <div class="lembrarSenha">
+       <a href="#">Esqueceu sua senha?</a>
+      </div>
+      <button id="btnLogar" type="submit">Entrar</button>
+      <span id="ou">ou</span>
+ 
+      <button type="button" class="btnGoogle">
+        <i class="fa-brands fa-google"></i>
+    <span>Entrar com Google</span>
+</button>
+ 
+      <div class="linkCriarConta">
+        <p>Ainda não tem uma conta? <a href="cadastro.html">Criar conta</a></p>
+      </div>
+    </form>
+  </main>
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tem Quem Faz</title>
+    <link rel="icon" href="img/Logos-TQF (2).png" type="image/png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css">
+</head>
+
+<body data-protegida="true">
+    <main id="mainPost">
+        <section class="perfilDoPost">
+            <img src="img/foto-destaque.png" alt="">
+            <div class="nomePerfil">
+                <h1>Guillherme Andrade</h1>
+                <!-- <i>icon de verificado</i> -->
+                <p>@guillhermeeletricista223</p>
+            </div>
+        </section>
+        <section class="informacoPost">
+            <h2>Publicar Serviço</h2>
+            <p>Descreva seu serviço e adicione fotos para mostrar seu trabalho.</p>
+            <div class="textoDescricao">
+                <h3>Descrição do serviço</h3>
+                <span id="qtdCarac"></span>
+                <textarea name="txtDescricao" id="txtDescricao"
+                    placeholder="Ex: Montagem de guarda-roupa, instalação de prateleiras, etc." rows="5"
+                    cols="50"></textarea>
+            </div>
+            <div class="imagensPost">
+                <h3>Fotos do trabalho</h3>
+                <p>Adicione até 6 imagens do serviço.</p>
+                <input type="file" id="inputFotos" accept="image/png, image/jpeg" multiple hidden>
+
+                <label for="inputFotos" class="uploadFotos">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <p>Arraste as fotos ou clique para adicionar</p>
+                    <span>JPG ou PNG • até 6 imagens</span>
+                </label>
+                <div class="btns">
+                    <button type="reset" class="btnCancelar">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btnPublicar">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        Publicar
+                    </button>
+                </div>
+            </div>
+        </section>
+        <section class="dicasPost">
+            <i class="fa-regular fa-lightbulb"></i>
+            <h2>Dicas</h2>
+            <div class="dicas dica1">
+                <i class="fa-solid fa-circle-check"></i>
+                <p>Descreva bem o serviço para atrair mais clientes.</p>
+            </div>
+            <div class="dicas dica2">
+                <i class="fa-solid fa-circle-check"></i>
+                <p>Adicione fotos de qualidade do seu trabalho</p>
+            </div>
+            <div class="dicas dica3">
+                <i class="fa-solid fa-circle-check"></i>
+                <p>Mantenha suas informações sempre atualizadas</p>
+            </div>
+        </section>
+    </main>
+    <script src="js/script.js"></script>
+</body>
+
+</html>
