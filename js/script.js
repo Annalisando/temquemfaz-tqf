@@ -10,194 +10,304 @@ const tiposConta = document.querySelectorAll('input[name="tipoConta"]');
 const dadosEmpresa = document.querySelector('#dadosEmpresa');
 const dadosProfissional = document.querySelector('#dadosProfissional');
 
-// Verifica se os elementos existem nesta página
-if (tiposConta.length > 0 && dadosEmpresa && dadosProfissional) {
+// Atualiza os campos conforme o tipo de conta
+function atualizarCampos() {
+    const tipoSelecionado = document.querySelector('input[name="tipoConta"]:checked');
 
-    // Guarda os campos que possuem required originalmente
-    const camposCondicionais = document.querySelectorAll(
-        '#dadosEmpresa input, #dadosProfissional input, #dadosEmpresa select, #dadosProfissional select'
-    );
+    if (!tipoSelecionado) return;
 
-    camposCondicionais.forEach((campo) => {
-        campo.dataset.required = campo.required;
-    });
+    if (dadosEmpresa) {
+        const empresaSelecionada = tipoSelecionado.value === 'empresa';
+        dadosEmpresa.style.display = empresaSelecionada ? 'block' : 'none';
 
-    // Mostra ou esconde os campos conforme o tipo de conta
-    function atualizarCampos() {
-
-        const tipoSelecionado = document.querySelector(
-            'input[name="tipoConta"]:checked'
-        );
-
-        const tipo = tipoSelecionado ? tipoSelecionado.value : '';
-
-        dadosEmpresa.hidden = tipo !== 'empresa';
-        dadosProfissional.hidden = tipo !== 'profissional';
-
-        camposCondicionais.forEach((campo) => {
-
-            const pertenceEmpresa = dadosEmpresa.contains(campo);
-            const pertenceProfissional = dadosProfissional.contains(campo);
-
-            const campoVisivel =
-                (tipo === 'empresa' && pertenceEmpresa) ||
-                (tipo === 'profissional' && pertenceProfissional);
-
-            campo.disabled = !campoVisivel;
-            campo.required = campoVisivel && campo.dataset.required === 'true';
-
+        dadosEmpresa.querySelectorAll('input').forEach((campo) => {
+            campo.disabled = !empresaSelecionada;
+            campo.required = empresaSelecionada;
         });
     }
 
-    tiposConta.forEach((radio) => {
-        radio.addEventListener('change', atualizarCampos);
-    });
+    if (dadosProfissional) {
+        const profissionalSelecionado = tipoSelecionado.value === 'profissional';
+        dadosProfissional.style.display = profissionalSelecionado ? 'block' : 'none';
 
-    atualizarCampos();
+        dadosProfissional.querySelectorAll('input').forEach((campo) => {
+            campo.disabled = !profissionalSelecionado;
+            campo.required = profissionalSelecionado;
+        });
+    }
 }
 
+tiposConta.forEach((tipo) => {
+    tipo.addEventListener('change', atualizarCampos);
+});
 
-// Cadastro apenas demonstrativo
+atualizarCampos();
+
+// Envio demonstrativo do cadastro
 const formCadastro = document.querySelector('#formCadastro');
 
 if (formCadastro) {
-
     formCadastro.addEventListener('submit', (event) => {
-
         event.preventDefault();
-
-        alert('Esta é uma demonstração! O cadastro ainda não está disponível.');
-
+        alert('Cadastro demonstrativo realizado com sucesso!');
     });
-
 }
 
-
 /* ==========================================
-                HOME
+                  HOME
+           MENU LATERAL ESQUERDO
 ========================================== */
 
-// Expande a barra lateral ao passar o mouse
-const sidebar = document.querySelector('.asideEsquerda');
+// Seleciona o menu lateral esquerdo
+const asideEsquerda = document.querySelector('.asideEsquerda');
 
-if (sidebar) {
-
-    sidebar.addEventListener('mouseenter', () => {
-        sidebar.classList.add('expandida');
+// Expande o menu ao passar o mouse
+if (asideEsquerda) {
+    asideEsquerda.addEventListener('mouseenter', () => {
+        asideEsquerda.classList.add('expandida');
     });
 
-    sidebar.addEventListener('mouseleave', () => {
-        sidebar.classList.remove('expandida');
+    // Recolhe o menu ao retirar o mouse
+    asideEsquerda.addEventListener('mouseleave', () => {
+        asideEsquerda.classList.remove('expandida');
     });
-
 }
 
-
 /* ==========================================
-          LOGIN DEMONSTRATIVO
+            MENU: PÁGINA ATUAL
 ========================================== */
 
-const formLogin = document.querySelector('#formLogin');
+// Identifica o nome da página atual
+const nomePagina = window.location.pathname.split('/').pop();
 
-if (formLogin) {
+// Marca o item correspondente à página atual
+function marcarPaginaAtual() {
+    const itensMenu = document.querySelectorAll('.menuNavegacao .itemMenu');
 
-    const emailLogin = document.querySelector('#txtEmailouTel');
-    const senhaLogin = document.querySelector('#txtSenhaLogin');
+    itensMenu.forEach((item) => {
+        const link = item.getAttribute('href');
 
-    formLogin.addEventListener('submit', (event) => {
+        if (!link) return;
 
-        event.preventDefault();
+        const paginaLink = link.split('/').pop();
 
-        // Credenciais fixas para a apresentação
-        const emailCorreto = 'login@temquemfaz.com';
-        const senhaCorreta = 'login123';
-
-        if (
-            emailLogin.value.trim() === emailCorreto &&
-            senhaLogin.value === senhaCorreta
-        ) {
-
-            // Salva o estado de login
-            localStorage.setItem('usuarioLogado', 'true');
-
-            // Redireciona para a Home
-            window.location.href = 'index.html';
-
+        if (paginaLink === nomePagina) {
+            item.classList.add('ativo');
         } else {
-
-            alert('Email ou senha incorretos!');
-
+            item.classList.remove('ativo');
         }
-
     });
-
 }
 
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', marcarPaginaAtual);
+} else {
+    marcarPaginaAtual();
+}
 
 /* ==========================================
-             CONTROLE DE ACESSO
+             PUBLICAR POST
+            PRÉ-VISUALIZAÇÃO
 ========================================== */
 
-// Verifica se o usuário está logado
-const usuarioLogado = localStorage.getItem('usuarioLogado') === 'true';
+// Seleciona os elementos de publicação
+const inputFotos = document.querySelector('#inputFotos');
+const previewFotos = document.querySelector('#previewFotos');
+const cardUpload = document.querySelector('.cardUpload');
+const btnCancelar = document.querySelector('.btnCancelar');
 
-// Verifica se a página exige login
-const paginaProtegida = document.body.dataset.protegida === 'true';
+// Armazena as fotos selecionadas
+let arquivosSelecionados = [];
 
-// Redireciona quem não está logado
-if (paginaProtegida && !usuarioLogado) {
+// Atualiza o input com os arquivos selecionados
+function atualizarInputFotos() {
+    if (!inputFotos) return;
 
-    window.location.href = 'login.html';
+    const transferencia = new DataTransfer();
 
-}
-
-
-// Controla links e botões que exigem login
-const areasExclusivas = document.querySelectorAll('[data-requer-login]');
-
-areasExclusivas.forEach((area) => {
-
-    area.addEventListener('click', (event) => {
-
-        if (!usuarioLogado) {
-
-            event.preventDefault();
-
-            alert('Faça login para acessar esta área!');
-
-            window.location.href = 'login.html';
-
-        }
-
+    arquivosSelecionados.forEach((arquivo) => {
+        transferencia.items.add(arquivo);
     });
 
-});
+    inputFotos.files = transferencia.files;
+}
 
+// Exibe as fotos selecionadas
+function mostrarPreviewFotos() {
+    if (!previewFotos) return;
 
-// Atualiza o perfil na lateral da Home
-const linkPerfil = document.querySelector('#linkPerfil');
-const textoPerfil = document.querySelector('#textoPerfil');
+    previewFotos.innerHTML = '';
 
-if (linkPerfil && textoPerfil) {
+    arquivosSelecionados.forEach((arquivo, indice) => {
+        const leitor = new FileReader();
 
-    if (usuarioLogado) {
+        leitor.onload = (event) => {
+            const container = document.createElement('div');
+            container.classList.add('fotoPreview');
 
-        linkPerfil.href = 'perfil.html';
-        textoPerfil.textContent = 'Meu perfil';
+            const imagem = document.createElement('img');
+            imagem.src = event.target.result;
+            imagem.alt = 'Foto selecionada';
 
-    } else {
+            const btnRemover = document.createElement('button');
+            btnRemover.type = 'button';
+            btnRemover.classList.add('btnRemoverFoto');
+            btnRemover.innerHTML = '<i class="fa-solid fa-xmark" aria-hidden="true"></i>';
+            btnRemover.setAttribute('aria-label', 'Remover foto');
 
-        linkPerfil.href = 'login.html';
-        textoPerfil.textContent = 'Entrar';
+            btnRemover.addEventListener('click', () => {
+                arquivosSelecionados.splice(indice, 1);
+                atualizarInputFotos();
+                mostrarPreviewFotos();
+            });
 
+            container.appendChild(imagem);
+            container.appendChild(btnRemover);
+            previewFotos.appendChild(container);
+        };
+
+        leitor.readAsDataURL(arquivo);
+    });
+}
+
+// Adiciona as fotos selecionadas
+function adicionarFotos(arquivos) {
+    const arquivosValidos = Array.from(arquivos).filter((arquivo) => {
+        return arquivo.type === 'image/png' || arquivo.type === 'image/jpeg';
+    });
+
+    arquivosValidos.forEach((arquivo) => {
+        if (arquivosSelecionados.length < 6) {
+            arquivosSelecionados.push(arquivo);
+        }
+    });
+
+    atualizarInputFotos();
+    mostrarPreviewFotos();
+}
+
+// Evento de seleção de fotos
+if (inputFotos) {
+    inputFotos.addEventListener('change', (event) => {
+        adicionarFotos(event.target.files);
+    });
+}
+
+// Abre o seletor de arquivos ao clicar no espaço de upload
+if (cardUpload && inputFotos) {
+    cardUpload.addEventListener('click', (event) => {
+        if (event.target.closest('.btnRemoverFoto')) return;
+        inputFotos.click();
+    });
+}
+
+// Permite arrastar e soltar fotos
+if (cardUpload) {
+    cardUpload.addEventListener('dragover', (event) => {
+        event.preventDefault();
+        cardUpload.classList.add('arrastando');
+    });
+
+    cardUpload.addEventListener('dragleave', () => {
+        cardUpload.classList.remove('arrastando');
+    });
+
+    cardUpload.addEventListener('drop', (event) => {
+        event.preventDefault();
+        cardUpload.classList.remove('arrastando');
+        adicionarFotos(event.dataTransfer.files);
+    });
+}
+
+// Cancela a publicação e limpa os campos
+if (btnCancelar) {
+    btnCancelar.addEventListener('click', () => {
+        arquivosSelecionados = [];
+        atualizarInputFotos();
+        mostrarPreviewFotos();
+
+        const txtDescricao = document.querySelector('#txtDescricao');
+
+        if (txtDescricao) {
+            txtDescricao.value = '';
+        }
+    });
+}
+
+/* ==========================================
+             PUBLICAR POST
+             ENVIO DEMONSTRATIVO
+========================================== */
+
+// Seleciona o botão de publicar
+const btnPublicar = document.querySelector('.btnPublicar');
+
+// Envio demonstrativo da publicação
+if (btnPublicar) {
+    btnPublicar.addEventListener('click', (event) => {
+        event.preventDefault();
+        alert('Publicação demonstrativa realizada com sucesso!');
+    });
+}
+
+/* ==========================================
+          HOME: MENU LATERAL TABLET
+          BOTÃO HAMBÚRGUER E X
+========================================== */
+
+// Seleciona os elementos do menu lateral
+const btnMenuTablet = document.querySelector('#btnMenuTablet');
+const btnFecharMenuTablet = document.querySelector('#btnFecharMenuTablet');
+const sidebarDireita = document.querySelector('.bordaDireita');
+
+// Verifica se os elementos existem
+if (btnMenuTablet && btnFecharMenuTablet && sidebarDireita) {
+
+    // Abre a barra lateral
+    function abrirSidebarDireita() {
+        sidebarDireita.classList.add('aberta');
+        btnMenuTablet.setAttribute('aria-expanded', 'true');
     }
 
+    // Fecha a barra lateral
+    function fecharSidebarDireita() {
+        sidebarDireita.classList.remove('aberta');
+        btnMenuTablet.setAttribute('aria-expanded', 'false');
+    }
+
+    // Abre ao clicar no botão hambúrguer
+    btnMenuTablet.addEventListener('click', (event) => {
+        event.stopPropagation();
+        abrirSidebarDireita();
+    });
+
+    // Fecha ao clicar no botão X
+    btnFecharMenuTablet.addEventListener('click', (event) => {
+        event.stopPropagation();
+        fecharSidebarDireita();
+    });
+
+    // Fecha ao clicar fora da barra lateral
+    document.addEventListener('click', (event) => {
+        const clicouNaSidebar = sidebarDireita.contains(event.target);
+        const clicouNoBotao = btnMenuTablet.contains(event.target);
+
+        if (!clicouNaSidebar && !clicouNoBotao) {
+            fecharSidebarDireita();
+        }
+    });
+
+    // Fecha ao pressionar ESC
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            fecharSidebarDireita();
+        }
+    });
+
+    // Fecha ao sair da resolução de tablet
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 744 || window.innerWidth < 467) {
+            fecharSidebarDireita();
+        }
+    });
 }
-
-
-/* ==========================================
-               SAIR DA CONTA
-========================================== */
-
-// Adicionaremos a função quando o botão de sair
-// estiver presente em uma das páginas.

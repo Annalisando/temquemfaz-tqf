@@ -4,124 +4,149 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tem Quem Faz</title>
+    <title>Cadastro | Tem Quem Faz</title>
     <link rel="icon" href="img/Logos-TQF (2).png" type="image/png">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css">
 </head>
-
-<body>
-  <main id="mainCadastro">
-    <div class="criarConta">
-      <i class="fa-solid fa-user-plus"></i>
-      <h1>Crie sua conta</h1>
-      <p>Você precisa, a gente conecta</p>
-    </div>
-    <div class="cardCadastro">
-      <form id="formCadastro">
-        <section class="tipoDePessoa">
-          <h2>Tipo de conta</h2>
-          <div class="inputsTipos">
-            <label class="tipos tipo1 ">
-              <input type="radio" name="tipoConta" value="cliente" required>
-              <i class="fa-regular fa-user"></i>
-              <p>Cliente</p>
-            </label>
-            <label class="tipos tipo2 ">
-              <input type="radio" name="tipoConta" value="profissional">
-              <i class="fa-solid fa-briefcase"></i>
-              <p>Profissional</p>
-            </label>
-            <label class="tipos tipo3 ">
-              <input type="radio" name="tipoConta" value="empresa">
-              <i class="fa-solid fa-building"></i>
-              <p>Empresa</p>
-            </label>
-          </div>
-        </section>
-        <div class="inputsForm">
-          <div class="inputNome inputsRetos">
-            <label for="txtNome">Nome Completo</label>
-            <i class="fa-regular fa-user"></i>
-            <input type="text" name="txtNome" id="txtNome" placeholder="Seu Nome" required>
-          </div>
-          <section class="dadosEmpresa" id="dadosEmpresa" hidden>
-            <div class="inputNomeEmpresa  inputsRetos">
-              <label for="txtNomeEmpresa">Nome da empresa</label>
-              <i class="fa-solid fa-building"></i>
-              <input type="text" name="txtNomeEmpresa" id="txtNomeEmpresa" placeholder="Empresa..." required>
-            </div>
-            <div class="inputCnpj inputsRetos">
-              <label for="txtCnpj">CNP-J da empresa</label>
-              <i class="fa-solid fa-file-lines"></i>
-              <input type="text" name="txtCnpj" id="txtCnpj" placeholder="00.000.000/0000-00" required>
-            </div>
-          </section>
-          <div class="inputEmail inputsRetos">
-            <label for="txtEmail">Email</label>
-            <i class="fa-solid fa-envelope"></i>
-            <input type="email" name="txtEmail" id="txtEmail" placeholder="@email.com" required>
-          </div>
-      <div class="inputsDuplo">
-        <div class="inputsDuplos">
-          <div class="inputTel inputDuploTel">
-            <label for="telFone">Telefone</label>
-            <i class="fa-solid fa-phone"></i>
-            <input type="tel" name="telFone" id="telFone" placeholder="(11) 99999-9999" required>
-          </div>
-  
-          <div class="inputCdd inputDuploCdd">
-            <label for="txtCidade">Cidade</label>
-            <i class="fa-solid fa-location-dot"></i>
-            <input type="text" name="txtCidade" id="txtCidade" placeholder="Sua cidade" required>
-          </div>
-       </div>
-       <section class="dadosProfissional" id="dadosProfissional" hidden>
-        <h3>Dados do profissional</h3>
-        <div class="inputProfissao">
-          <label for="txtProfissao">Profissao</label>
-          <input type="text" id="txtProfissao" name="txtProfissao" placeholder="Ex: Eletricista" required>
+ 
+<body class="paginaCadastro">
+    <main id="mainCadastro">
+        <header class="cadastroCabecalho">
+            <span class="cadastroIcone"><i class="fa-solid fa-user-plus"></i></span>
+            <h1>Crie sua conta</h1>
+            <p>Você precisa, a gente conecta</p>
+        </header>
+ 
+        <div class="cardCadastro">
+            <form id="formCadastro">
+                <section class="tipoDePessoa">
+                    <h2>Tipo de conta</h2>
+                    <div class="inputsTipos">
+                        <label class="tipos tipo1">
+                            <input type="radio" name="tipoConta" value="cliente" required>
+                            <i class="fa-regular fa-user"></i>
+                            <p>Cliente</p>
+                        </label>
+                        <label class="tipos tipo2">
+                            <input type="radio" name="tipoConta" value="profissional">
+                            <i class="fa-solid fa-briefcase"></i>
+                            <p>Profissional</p>
+                        </label>
+                        <label class="tipos tipo3">
+                            <input type="radio" name="tipoConta" value="empresa">
+                            <i class="fa-solid fa-building"></i>
+                            <p>Empresa</p>
+                        </label>
+                    </div>
+                </section>
+ 
+                <div class="inputNome campoCadastro">
+                    <label for="txtNome">Nome completo</label>
+                    <div class="campoInput">
+                        <i class="fa-regular fa-user"></i>
+                        <input type="text" name="txtNome" id="txtNome" placeholder="Seu nome" autocomplete="name" required>
+                    </div>
+                </div>
+ 
+                <section class="dadosEmpresa" id="dadosEmpresa" hidden>
+                    <div class="inputNomeEmpresa campoCadastro">
+                        <label for="txtNomeEmpresa">Nome da empresa</label>
+                        <div class="campoInput">
+                            <i class="fa-solid fa-building"></i>
+                            <input type="text" name="txtNomeEmpresa" id="txtNomeEmpresa" placeholder="Empresa..." required>
+                        </div>
+                    </div>
+                    <div class="inputCnpj campoCadastro">
+                        <label for="txtCnpj">CNPJ da empresa</label>
+                        <div class="campoInput">
+                            <i class="fa-solid fa-file-lines"></i>
+                            <input type="text" name="txtCnpj" id="txtCnpj" placeholder="00.000.000/0000-00" inputmode="numeric" required>
+                        </div>
+                    </div>
+                </section>
+ 
+                <div class="inputEmail campoCadastro">
+                    <label for="txtEmail">Email</label>
+                    <div class="campoInput">
+                        <i class="fa-solid fa-envelope"></i>
+                        <input type="email" name="txtEmail" id="txtEmail" placeholder="seu@email.com" autocomplete="email" required>
+                    </div>
+                </div>
+ 
+                <div class="linhaDupla">
+                    <div class="inputTel campoCadastro">
+                        <label for="telFone">Telefone</label>
+                        <div class="campoInput">
+                            <i class="fa-solid fa-phone"></i>
+                            <input type="tel" name="telFone" id="telFone" placeholder="(11) 99999-9999" autocomplete="tel" required>
+                        </div>
+                    </div>
+                    <div class="inputCdd campoCadastro">
+                        <label for="txtCidade">Cidade</label>
+                        <div class="campoInput">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <input type="text" name="txtCidade" id="txtCidade" placeholder="Sua cidade" autocomplete="address-level2" required>
+                        </div>
+                    </div>
+                </div>
+ 
+                <section class="dadosProfissional" id="dadosProfissional" hidden>
+                    <h3>Dados do profissional</h3>
+                    <div class="inputProfissao campoCadastro">
+                        <label for="txtProfissao">Profissão</label>
+                        <div class="campoInput semIcone">
+                            <input type="text" id="txtProfissao" name="txtProfissao" placeholder="Ex: Eletricista" required>
+                        </div>
+                    </div>
+                    <div class="inputEspecialidade campoCadastro">
+                        <label for="txtEspecialidades">Especialidades (separadas por vírgula)</label>
+                        <div class="campoInput semIcone">
+                            <input type="text" id="txtEspecialidades" name="txtEspecialidades" placeholder="Ex: Instalação, Manutenção" required>
+                        </div>
+                    </div>
+                    <div class="inputRegiao campoCadastro">
+                        <label for="txtRegiao">Região de atendimento</label>
+                        <div class="campoInput semIcone">
+                            <input type="text" id="txtRegiao" name="txtRegiao" placeholder="Ex: Zona Sul - São Paulo" required>
+                        </div>
+                    </div>
+                    <div class="inputDescricao campoCadastro">
+                        <label for="txtDescricao">Descrição profissional</label>
+                        <textarea name="txtDescricao" id="txtDescricao" placeholder="Conte sobre sua experiência" rows="4"></textarea>
+                    </div>
+                </section>
+ 
+                <div class="linhaDupla">
+                    <div class="senhas campoCadastro">
+                        <label for="inputSenha">Senha</label>
+                        <div class="campoInput">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" name="inputSenha" id="inputSenha" placeholder="Mínimo 8 caracteres" autocomplete="new-password" required minlength="8">
+                        </div>
+                    </div>
+                    <div class="senhas campoCadastro">
+                        <label for="inputConfSenha">Confirmar senha</label>
+                        <div class="campoInput">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" name="inputConfSenha" id="inputConfSenha" placeholder="Repita a senha" autocomplete="new-password" required minlength="8">
+                        </div>
+                    </div>
+                </div>
+ 
+                <button type="submit" class="btnCriarConta">Criar conta</button>
+ 
+                <div class="links">
+                    <p>Ao se cadastrar, você concorda com os
+                        <a href="docs/termos-de-uso-tqf.pdf" target="_blank" rel="noopener noreferrer">Termos de uso</a> e
+                        a <a href="docs/politica-de-privacidade-tqf.pdf" target="_blank" rel="noopener noreferrer">Política de privacidade</a>.
+                    </p>
+                </div>
+            </form>
         </div>
-        <div class="inputEspecialidade">
-          <label for="txtEspecialidades">Especialidades (separadas por virgula)</label>
-          <input type="text" id="txtEspecialidades" name="txtEspecialidades" placeholder="Ex: Instalação, Manutenção" required>
-        </div>
-        <div class="inputRegiao">
-          <label for="txtRegiao">Região de atendimento</label>
-          <input type="text" id="txtRegiao" name="txtRegiao" placeholder="Ex: Zona Sul - São Paulo" required>
-        </div>
-        <div class="inputDescricao">
-          <label for="txtDescricao">Descrição profissional</label>
-          <textarea name="txtDescricao" id="txtDescricao" placeholder="Conte sobre sua experiência" rows="4" cols="30" ></textarea>
-        </div>
-       </section>
-       <div class="inputsDuplos2">
-          <div class="senhas">
-            <label for="inputSenha">Senha</label>
-            <i class="fa-solid fa-lock"></i>
-            <input type="password" name="inputSenha" id="inputSenha" placeholder="********" required minlength="8">
-          </div>
-
-          <div class="senhas">
-            <label for="inputConfSenha">Confirmar senha</label>
-            <i class="fa-solid fa-lock"></i>
-            <input type="password" name="inputConfSenha" id="inputConfSenha" placeholder="********" required
-              minlength="8">
-          </div>
-         </div>
-     </div>
-        <button type="submit" class="btnCriarConta">Criar conta</button>
-        <div class="links">
-        <p>Ao se cadastrar, você concorda com os <a href="docs/termos-de-uso-tqf.pdf" target="_blank"
-            rel="noopener noreferrer">Termos de uso</a> e
-          a <a href="docs/politica-de-privacidade-tqf.pdf" target="_blank" rel="noopener noreferrer">Política de
-            privacidade.</a></p>
-            </div>
-      </form>
-
-    </div>
-  </main>
-  <script src="js/script.js"></script>
+    </main>
+    <script src="js/script.js"></script>
 </body>
-
+ 
 </html>
+ 
