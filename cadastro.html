@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cadastro | Tem Quem Faz</title>
-    <link rel="icon" href="img/Logos-TQF (2).png" type="image/png">
+    <link rel="icon" href="img/Logos-TQF%20(2).png" type="image/png">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css">
 </head>
@@ -26,17 +26,17 @@
                         <label class="tipos tipo1">
                             <input type="radio" name="tipoConta" value="cliente" required>
                             <i class="fa-regular fa-user"></i>
-                            <p>Cliente</p>
+                            <span>Cliente</span>
                         </label>
                         <label class="tipos tipo2">
                             <input type="radio" name="tipoConta" value="profissional">
                             <i class="fa-solid fa-briefcase"></i>
-                            <p>Profissional</p>
+                            <span>Profissional</span>
                         </label>
                         <label class="tipos tipo3">
                             <input type="radio" name="tipoConta" value="empresa">
                             <i class="fa-solid fa-building"></i>
-                            <p>Empresa</p>
+                            <span>Empresa</span>
                         </label>
                     </div>
                 </section>
@@ -49,7 +49,7 @@
                     </div>
                 </div>
  
-                <section class="dadosEmpresa" id="dadosEmpresa" hidden>
+                <div class="dadosEmpresa" id="dadosEmpresa" hidden>
                     <div class="inputNomeEmpresa campoCadastro">
                         <label for="txtNomeEmpresa">Nome da empresa</label>
                         <div class="campoInput">
@@ -64,7 +64,7 @@
                             <input type="text" name="txtCnpj" id="txtCnpj" placeholder="00.000.000/0000-00" inputmode="numeric" required>
                         </div>
                     </div>
-                </section>
+                </div>
  
                 <div class="inputEmail campoCadastro">
                     <label for="txtEmail">Email</label>
@@ -120,16 +120,22 @@
                 <div class="linhaDupla">
                     <div class="senhas campoCadastro">
                         <label for="inputSenha">Senha</label>
-                        <div class="campoInput">
+                        <div class="campoInput comVerSenha">
                             <i class="fa-solid fa-lock"></i>
                             <input type="password" name="inputSenha" id="inputSenha" placeholder="Mínimo 8 caracteres" autocomplete="new-password" required minlength="8">
+                            <button type="button" class="btnVerSenha" aria-label="Mostrar senha" aria-pressed="false">
+                                <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                            </button>
                         </div>
                     </div>
                     <div class="senhas campoCadastro">
                         <label for="inputConfSenha">Confirmar senha</label>
-                        <div class="campoInput">
+                        <div class="campoInput comVerSenha">
                             <i class="fa-solid fa-lock"></i>
                             <input type="password" name="inputConfSenha" id="inputConfSenha" placeholder="Repita a senha" autocomplete="new-password" required minlength="8">
+                            <button type="button" class="btnVerSenha" aria-label="Mostrar senha" aria-pressed="false">
+                                <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                            </button>
                         </div>
                     </div>
                 </div>

@@ -14,7 +14,7 @@
             <h1>Bem-vindo de volta!</h1>
             <p>Faça login para continuar usando o Tem Quem Faz</p>
         </header>
- 
+
         <form class="formLogin" id="formLogin">
             <div class="campoLogin">
                 <label for="txtEmailouTel">Email ou número de telefone</label>
@@ -23,15 +23,18 @@
                     <input type="text" name="txtEmailouTel" id="txtEmailouTel" placeholder="Digite seu email ou telefone" autocomplete="username" required>
                 </div>
             </div>
- 
+
             <div class="campoLogin">
                 <label for="txtSenhaLogin">Senha</label>
-                <div class="campoInput">
+                <div class="campoInput comVerSenha">
                     <i class="fa-solid fa-lock"></i>
                     <input type="password" name="txtSenhaLogin" id="txtSenhaLogin" placeholder="Digite sua senha" autocomplete="current-password" required>
+                    <button type="button" class="btnVerSenha" aria-label="Mostrar senha" aria-pressed="false">
+                        <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                    </button>
                 </div>
             </div>
- 
+
             <div class="lembrarSenha">
                 <label for="ckbLembrarSenha" class="lembrar">
                     <input type="checkbox" name="ckbLembrarSenha" id="ckbLembrarSenha">
@@ -39,16 +42,16 @@
                 </label>
                 <a href="#">Esqueceu sua senha?</a>
             </div>
- 
+
             <button id="btnLogar" type="submit">Entrar</button>
- 
+
             <span id="ou">ou</span>
- 
+
             <button type="button" class="btnGoogle">
                 <i class="fa-brands fa-google"></i>
                 <span>Entrar com Google</span>
             </button>
- 
+
             <div class="linkCriarConta">
                 <p>Ainda não tem uma conta? <a href="cadastro.html">Criar conta</a></p>
             </div>
@@ -57,4 +60,3 @@
     <script src="js/script.js"></script>
 </body>
 </html>
- 
