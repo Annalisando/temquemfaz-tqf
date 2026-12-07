@@ -19,6 +19,8 @@
     --yellow-primary: #FACC15;
     --yellow-secundary: #FEF3C7;
     --black: #000000;
+    --erro: #C62828;
+    --erro-fundo: #FDECEA;
     --aside-fechada: 100px;
     --aside-aberta: 270px;
     --aside-item: 200px;
@@ -1809,6 +1811,27 @@ body.paginaCadastro .tipos input {
     border-color: var(--orange-primary);
     box-shadow: 0 0 0 3px rgba(249,115,22,0.18);
 }
+/* CAMPO COM ERRO */
+.campoInput input.invalido {
+    border-color: var(--erro);
+}
+.campoInput input.invalido:focus {
+    border-color: var(--erro);
+    box-shadow: 0 0 0 3px rgba(198,40,40,0.18);
+}
+/* MENSAGEM DE ERRO DO CADASTRO */
+.msgErro {
+    margin: 0;
+    padding: 12px 14px;
+    border: 1px solid #F5B7B1;
+    border-left: 4px solid var(--erro);
+    border-radius: 10px;
+    background: var(--erro-fundo);
+    color: var(--erro);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+}
 /* DUAS COLUNAS */
 .linhaDupla {
     display: grid;
@@ -1911,6 +1934,9 @@ body.paginaCadastro .links p a:hover {
     }
     .dadosProfissional {
         padding: 16px 14px;
+    }
+    .msgErro {
+        font-size: 13px;
     }
     body.paginaCadastro .btnCriarConta {
         height: 48px;
@@ -2341,7 +2367,7 @@ body.paginaLogin .linkCriarConta p a:hover {
     .btnFecharMenuTablet i {
         font-size: 20px;
     }
-
+ 
     /* CONTEÚDO DA SIDEBAR (VERSÃO COMPACTA) */
     .bordaDireita .inputAside input,
     .bordaDireita .perfils,
@@ -2360,7 +2386,7 @@ body.paginaLogin .linkCriarConta p a:hover {
         top: 9px;
         font-size: 13px;
     }
-
+ 
     /* Lista de perfis */
     .bordaDireita .perfils {
         padding: 9px;
@@ -2387,7 +2413,7 @@ body.paginaLogin .linkCriarConta p a:hover {
         height: 19px;
         font-size: 11px;
     }
-
+ 
     /* Destaque da semana */
     .bordaDireita .destaqueSemana {
         margin-top: 24px;
@@ -2549,7 +2575,7 @@ body.paginaLogin .linkCriarConta p a:hover {
     .btnFecharMenuTablet i {
         font-size: 15px;
     }
-
+ 
     /* CONTEÚDO DA SIDEBAR (VERSÃO COMPACTA) */
     .bordaDireita .inputAside input,
     .bordaDireita .perfils,
@@ -2569,7 +2595,7 @@ body.paginaLogin .linkCriarConta p a:hover {
         top: 8px;
         font-size: 12px;
     }
-
+ 
     /* Lista de perfis */
     .bordaDireita .perfils {
         padding: 8px;
@@ -2596,7 +2622,7 @@ body.paginaLogin .linkCriarConta p a:hover {
         height: 18px;
         font-size: 10px;
     }
-
+ 
     /* Destaque da semana */
     .bordaDireita .destaqueSemana {
         margin-top: 20px;
@@ -2648,7 +2674,7 @@ body.paginaLogin .linkCriarConta p a:hover {
         font-size: 12px;
     }
 }
-
+ 
 /* ==========================================
    PÁGINA DE POST: AJUSTES E RESPONSIVO
 ========================================== */
@@ -2827,26 +2853,20 @@ body.paginaLogin .linkCriarConta p a:hover {
         height: 42px;
     }
 }
-
-
-
-
-
-
-
+ 
 /*====================================================
                         CHAT
 =====================================================*/
 /* CHAT */
-
+ 
 [hidden] {
     display: none !important;
 }
-
+ 
 body:has(.chat-container)::before {
     display: none;
 }
-
+ 
 main.chat-container:not(#mainPost) {
     display: flex;
     flex-direction: row;
@@ -2861,7 +2881,7 @@ main.chat-container:not(#mainPost) {
     overflow: hidden;
     background-color: var(--white);
 }
-
+ 
 .barraLat-contatos {
     flex: 0 0 535px;
     height: 100vh;
@@ -2871,7 +2891,7 @@ main.chat-container:not(#mainPost) {
     justify-content: flex-start;
     overflow: hidden;
 }
-
+ 
 .busca-contatos {
     background-color: var(--yellow-secundary);
     display: flex;
@@ -2883,12 +2903,12 @@ main.chat-container:not(#mainPost) {
     gap: 12px;
     flex-shrink: 0;
 }
-
+ 
 .campo-busca {
     position: relative;
     flex: 1;
 }
-
+ 
 .campo-busca i {
     position: absolute;
     top: 50%;
@@ -2898,7 +2918,7 @@ main.chat-container:not(#mainPost) {
     color: var(--orange-primary);
     pointer-events: none;
 }
-
+ 
 .campo-busca input {
     width: 100%;
     height: 30px;
@@ -2911,12 +2931,12 @@ main.chat-container:not(#mainPost) {
     -webkit-appearance: none;
     appearance: none;
 }
-
+ 
 .campo-busca input:focus {
     border-color: var(--orange-primary);
     box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.14);
 }
-
+ 
 .btn-adc-ctt {
     background-color: transparent;
     border: none;
@@ -2925,7 +2945,7 @@ main.chat-container:not(#mainPost) {
     cursor: pointer;
     flex-shrink: 0;
 }
-
+ 
 .btn-voltar-home {
     display: none;
     align-items: center;
@@ -2941,14 +2961,14 @@ main.chat-container:not(#mainPost) {
     flex-shrink: 0;
     transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
-
+ 
 .btn-voltar-home:hover {
     background-color: var(--orange-primary);
     border-color: var(--orange-primary);
     color: var(--white);
     transform: translateX(-2px);
 }
-
+ 
 .lista-contatos {
     background-color: var(--gray-light);
     list-style: none;
@@ -2959,7 +2979,7 @@ main.chat-container:not(#mainPost) {
     display: flex;
     flex-direction: column;
 }
-
+ 
 .card-contato {
     display: flex;
     padding: 15px;
@@ -2968,11 +2988,11 @@ main.chat-container:not(#mainPost) {
     box-shadow: 0 2px 4px -2px rgba(0, 0, 0, 0.12);
     cursor: pointer;
 }
-
+ 
 .card-contato.ativo {
     background-color: rgba(255, 255, 255, 0.6);
 }
-
+ 
 .card-contato img {
     width: 54px;
     height: 54px;
@@ -2980,19 +3000,19 @@ main.chat-container:not(#mainPost) {
     object-fit: cover;
     flex-shrink: 0;
 }
-
+ 
 .info-contato {
     margin-left: 0;
     flex: 1;
     min-width: 0;
 }
-
+ 
 .info-contato p {
     color: rgba(0, 0, 0, 0.5);
     font-size: 14px;
     margin-top: 2px;
 }
-
+ 
 .status-online {
     display: flex;
     align-items: center;
@@ -3005,11 +3025,11 @@ main.chat-container:not(#mainPost) {
     background-color: #D6FDE8;
     color: #57AD7D;
 }
-
+ 
 .status-online i {
     padding-right: 5px;
 }
-
+ 
 .status-offline {
     display: flex;
     align-items: center;
@@ -3022,19 +3042,19 @@ main.chat-container:not(#mainPost) {
     background-color: #fdb0b0;
     color: #FF5151;
 }
-
+ 
 .status-offline i {
     padding-right: 5px;
 }
-
+ 
 .info-contato h3 {
     color: var(--black);
 }
-
+ 
 .info-contato i {
     padding-left: 3px;
 }
-
+ 
 .aviso-lgpd {
     display: flex;
     align-items: center;
@@ -3047,11 +3067,11 @@ main.chat-container:not(#mainPost) {
     box-shadow: 0 -3px 4px -2px rgba(0, 0, 0, 0.12);
     flex-shrink: 0;
 }
-
+ 
 .aviso-lgpd i {
     color: var(--orange-primary);
 }
-
+ 
 .area-chat {
     flex: 1;
     min-width: 0;
@@ -3060,7 +3080,7 @@ main.chat-container:not(#mainPost) {
     flex-direction: column;
     overflow: hidden;
 }
-
+ 
 .topo-chat {
     position: relative;
     display: flex;
@@ -3071,7 +3091,7 @@ main.chat-container:not(#mainPost) {
     background-color: #f5f6f9;
     flex-shrink: 0;
 }
-
+ 
 #topo-foto {
     width: 72px;
     height: 72px;
@@ -3079,7 +3099,7 @@ main.chat-container:not(#mainPost) {
     object-fit: cover;
     flex-shrink: 0;
 }
-
+ 
 .status-online-section {
     display: inline-flex;
     align-items: center;
@@ -3094,11 +3114,11 @@ main.chat-container:not(#mainPost) {
     color: #15803D;
     margin-left: auto;
 }
-
+ 
 .status-online-section i {
     padding-right: 5px;
 }
-
+ 
 .status-offline-section {
     display: inline-flex;
     align-items: center;
@@ -3113,26 +3133,26 @@ main.chat-container:not(#mainPost) {
     color: #DC2626;
     margin-left: auto;
 }
-
+ 
 .status-offline-section i {
     padding-right: 5px;
 }
-
+ 
 .topo-chat img {
     width: 60px;
     height: 60px;
     border-radius: 50%;
     object-fit: cover;
 }
-
+ 
 .topo-chat .nome-contato {
     font-size: 22px;
 }
-
+ 
 .topo-chat .prof-contato {
     font-size: 14px;
 }
-
+ 
 .mensagens-chat {
     flex: 1;
     min-height: 0;
@@ -3142,11 +3162,11 @@ main.chat-container:not(#mainPost) {
     padding: 20px 30px;
     overflow-y: auto;
 }
-
+ 
 .mensagens-chat > :first-child {
     margin-top: auto;
 }
-
+ 
 .marcador-data {
     align-self: center;
     color: var(--orange-secundary);
@@ -3156,7 +3176,7 @@ main.chat-container:not(#mainPost) {
     padding: 4px 8px;
     margin-top: 10px;
 }
-
+ 
 .mensagem-enviada,
 .mensagem-recebida {
     position: relative;
@@ -3170,7 +3190,7 @@ main.chat-container:not(#mainPost) {
     word-break: break-word;
     white-space: pre-wrap;
 }
-
+ 
 .mensagem-enviada {
     background-color: #fff1e8;
     border: 1px solid #f5d5c2;
@@ -3178,7 +3198,7 @@ main.chat-container:not(#mainPost) {
     margin-left: auto;
     margin-right: 10px;
 }
-
+ 
 .mensagem-enviada::after {
     content: "";
     position: absolute;
@@ -3188,12 +3208,12 @@ main.chat-container:not(#mainPost) {
     height: 1px;
     background-color: #f5d5c2;
 }
-
+ 
 .img-mensagem-recebida {
     margin-left: 10px;
     margin-bottom: -10px;
 }
-
+ 
 .img-mensagem-recebida img {
     display: block;
     width: 40px;
@@ -3202,7 +3222,7 @@ main.chat-container:not(#mainPost) {
     object-fit: cover;
     cursor: zoom-in;
 }
-
+ 
 .mensagem-recebida {
     background-color: #FAFAFA;
     border: 1px solid #EDEDED;
@@ -3210,7 +3230,7 @@ main.chat-container:not(#mainPost) {
     margin-left: 10px;
     margin-right: auto;
 }
-
+ 
 .mensagem-recebida::after {
     content: "";
     position: absolute;
@@ -3220,11 +3240,11 @@ main.chat-container:not(#mainPost) {
     height: 1px;
     background-color: #FAFAFA;
 }
-
+ 
 .mensagem-midia {
     padding: 8px;
 }
-
+ 
 .anexo-imagem-chat {
     display: block;
     max-width: 100%;
@@ -3235,14 +3255,14 @@ main.chat-container:not(#mainPost) {
     object-fit: cover;
     cursor: zoom-in;
 }
-
+ 
 .anexo-video-chat {
     display: block;
     max-width: 100%;
     max-height: 280px;
     border-radius: 10px;
 }
-
+ 
 .status-orcamento {
     align-self: center;
     display: flex;
@@ -3255,32 +3275,32 @@ main.chat-container:not(#mainPost) {
     font-size: 15px;
     font-weight: 600;
 }
-
+ 
 .status-orcamento p {
     margin: 0;
 }
-
+ 
 .status-orcamento i {
     color: var(--orange-primary);
     font-size: 18px;
 }
-
+ 
 .status-orcamento.clicavel-documento {
     cursor: pointer;
     flex-direction: column;
     align-items: flex-start;
     gap: 4px;
 }
-
+ 
 .status-orcamento.clicavel-documento:hover {
     filter: brightness(0.97);
 }
-
+ 
 .subtexto-documento {
     font-size: 12px;
     opacity: 0.85;
 }
-
+ 
 .rodape-chat {
     flex-direction: row;
     background-color: #FBFBFB;
@@ -3295,7 +3315,7 @@ main.chat-container:not(#mainPost) {
     border-radius: 0;
     box-shadow: none;
 }
-
+ 
 .btn-anexar,
 .btn-orcamento {
     font-size: 25px;
@@ -3306,11 +3326,11 @@ main.chat-container:not(#mainPost) {
     justify-content: center;
     text-decoration: none;
 }
-
+ 
 .btn-orcamento:hover {
     color: var(--orange-primary);
 }
-
+ 
 #campo-msg {
     flex: 1;
     min-width: 0;
@@ -3323,12 +3343,12 @@ main.chat-container:not(#mainPost) {
     border: 1px solid rgba(107, 114, 128, 0.4);
     outline: none;
 }
-
+ 
 #campo-msg:focus {
     border-color: var(--orange-primary);
     box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.14);
 }
-
+ 
 .btn-enviar-msg {
     background: none;
     border: none;
@@ -3339,7 +3359,7 @@ main.chat-container:not(#mainPost) {
     align-items: center;
     justify-content: center;
 }
-
+ 
 .btn-voltar-contatos {
     display: inline-flex;
     align-items: center;
@@ -3355,7 +3375,7 @@ main.chat-container:not(#mainPost) {
     flex-shrink: 0;
     transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
-
+ 
 .btn-voltar-contatos:hover {
     background-color: var(--orange-primary);
     border-color: var(--orange-primary);
@@ -3363,15 +3383,15 @@ main.chat-container:not(#mainPost) {
     transform: translateX(-2px);
     box-shadow: 0 4px 10px rgba(249, 115, 22, 0.22);
 }
-
+ 
 .btn-voltar-contatos:active {
     transform: scale(0.95);
 }
-
+ 
 .controle-visao-chat {
     display: none;
 }
-
+ 
 .label-contato {
     display: flex;
     align-items: center;
@@ -3379,7 +3399,7 @@ main.chat-container:not(#mainPost) {
     width: 100%;
     cursor: pointer;
 }
-
+ 
 .btn-config-chat {
     width: 36px;
     height: 36px;
@@ -3394,12 +3414,12 @@ main.chat-container:not(#mainPost) {
     font-size: 16px;
     flex-shrink: 0;
 }
-
+ 
 .btn-config-chat:hover {
     background-color: #FEF3C7;
     color: #EA580C;
 }
-
+ 
 .painel-config-chat {
     position: absolute;
     top: calc(100% + 6px);
@@ -3412,13 +3432,13 @@ main.chat-container:not(#mainPost) {
     box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
     padding: 14px;
 }
-
+ 
 .painel-config-chat h3 {
     font-size: 15px;
     margin-bottom: 10px;
     color: #111827;
 }
-
+ 
 .item-config {
     display: flex;
     align-items: center;
@@ -3428,7 +3448,7 @@ main.chat-container:not(#mainPost) {
     padding: 6px 0;
     cursor: pointer;
 }
-
+ 
 .painel-adc-contato {
     margin: 0 16px 12px;
     padding: 14px;
@@ -3436,20 +3456,20 @@ main.chat-container:not(#mainPost) {
     border: 1px solid #FDE68A;
     border-radius: 12px;
 }
-
+ 
 .topo-adc-contato {
     display: flex;
     align-items: center;
     justify-content: space-between;
     margin-bottom: 10px;
 }
-
+ 
 .topo-adc-contato h2,
 .topo-adc-contato h3 {
     font-size: 14px;
     color: #111827;
 }
-
+ 
 .btn-fechar-adc {
     border: none;
     background: transparent;
@@ -3458,11 +3478,11 @@ main.chat-container:not(#mainPost) {
     font-size: 15px;
     padding: 4px;
 }
-
+ 
 .btn-fechar-adc:hover {
     color: #111827;
 }
-
+ 
 .form-adc-contato {
     display: flex;
     flex-direction: column;
@@ -3474,13 +3494,13 @@ main.chat-container:not(#mainPost) {
     border-radius: 0;
     box-shadow: none;
 }
-
+ 
 .form-adc-contato label {
     font-size: 12px;
     font-weight: 600;
     color: #374151;
 }
-
+ 
 .form-adc-contato input {
     height: 36px;
     padding: 0 10px;
@@ -3489,13 +3509,13 @@ main.chat-container:not(#mainPost) {
     font-size: 13px;
     background-color: #FFFFFF;
 }
-
+ 
 .msg-feedback-adc {
     font-size: 12px;
     color: #DC2626;
     min-height: 16px;
 }
-
+ 
 .btn-confirmar-adc {
     height: 38px;
     border: none;
@@ -3506,11 +3526,11 @@ main.chat-container:not(#mainPost) {
     font-weight: 600;
     cursor: pointer;
 }
-
+ 
 .btn-confirmar-adc:hover {
     background-color: #EA580C;
 }
-
+ 
 .menu-contexto-chat {
     position: fixed;
     z-index: 9999;
@@ -3521,7 +3541,7 @@ main.chat-container:not(#mainPost) {
     padding: 6px;
     min-width: 175px;
 }
-
+ 
 .acao-menu-chat {
     width: 100%;
     border: none;
@@ -3534,17 +3554,17 @@ main.chat-container:not(#mainPost) {
     cursor: pointer;
     display: block;
 }
-
+ 
 .acao-menu-chat:hover {
     background-color: #FEF3C7;
     color: #EA580C;
 }
-
+ 
 .acao-menu-chat.perigo:hover {
     background-color: #FEE2E2;
     color: #DC2626;
 }
-
+ 
 .previa-midia-chat {
     position: fixed;
     left: 0;
@@ -3556,7 +3576,7 @@ main.chat-container:not(#mainPost) {
     padding: 0 16px;
     pointer-events: none;
 }
-
+ 
 .caixa-previa-midia {
     pointer-events: auto;
     position: relative;
@@ -3569,7 +3589,7 @@ main.chat-container:not(#mainPost) {
     width: 100%;
     text-align: center;
 }
-
+ 
 .btn-fechar-previa {
     position: absolute;
     top: 8px;
@@ -3582,7 +3602,7 @@ main.chat-container:not(#mainPost) {
     color: #FFFFFF;
     cursor: pointer;
 }
-
+ 
 .conteudo-previa-midia img,
 .conteudo-previa-midia video {
     max-width: 100%;
@@ -3591,14 +3611,14 @@ main.chat-container:not(#mainPost) {
     margin: 6px auto 0;
     display: block;
 }
-
+ 
 .legenda-previa-midia {
     margin-top: 8px;
     font-size: 12px;
     color: #FDE68A;
     word-break: break-word;
 }
-
+ 
 .modal-visualizador {
     position: fixed;
     inset: 0;
@@ -3608,13 +3628,13 @@ main.chat-container:not(#mainPost) {
     justify-content: center;
     padding: 16px;
 }
-
+ 
 .backdrop-visualizador {
     position: fixed;
     inset: 0;
     background: rgba(0, 0, 0, 0.72);
 }
-
+ 
 .painel-visualizador {
     position: relative;
     z-index: 2;
@@ -3628,7 +3648,7 @@ main.chat-container:not(#mainPost) {
     overflow: hidden;
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
 }
-
+ 
 .topo-visualizador {
     display: flex;
     align-items: center;
@@ -3638,13 +3658,13 @@ main.chat-container:not(#mainPost) {
     border-bottom: 1px solid #E5E7EB;
     font-weight: 700;
 }
-
+ 
 .acoes-visualizador {
     display: flex;
     align-items: center;
     gap: 8px;
 }
-
+ 
 .btn-acao-vis {
     border: none;
     border-radius: 8px;
@@ -3655,11 +3675,11 @@ main.chat-container:not(#mainPost) {
     font-weight: 600;
     cursor: pointer;
 }
-
+ 
 .btn-acao-vis:hover {
     background: #EA580C;
 }
-
+ 
 .btn-fechar-vis {
     width: 34px;
     height: 34px;
@@ -3669,12 +3689,12 @@ main.chat-container:not(#mainPost) {
     color: #111827;
     cursor: pointer;
 }
-
+ 
 .corpo-visualizador {
     padding: 18px;
     overflow-y: auto;
 }
-
+ 
 .imagem-ampliada-full {
     display: block;
     max-width: 100%;
@@ -3682,34 +3702,34 @@ main.chat-container:not(#mainPost) {
     margin: 0 auto;
     border-radius: 10px;
 }
-
+ 
 .documento-orcamento-folha {
     border: 1px solid #E5E7EB;
     border-radius: 10px;
     padding: 18px;
     background: #FFFDF9;
 }
-
+ 
 .documento-orcamento-folha h4 {
     font-size: 18px;
     margin-bottom: 12px;
     color: #EA580C;
 }
-
+ 
 .documento-orcamento-folha p {
     margin-bottom: 8px;
     font-size: 14px;
     line-height: 1.45;
     overflow-wrap: anywhere;
 }
-
+ 
 .galeria-doc-midias {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
     gap: 10px;
     margin-top: 12px;
 }
-
+ 
 .galeria-doc-midias img,
 .galeria-doc-midias video {
     width: 100%;
@@ -3718,22 +3738,22 @@ main.chat-container:not(#mainPost) {
     border-radius: 8px;
     cursor: zoom-in;
 }
-
+ 
 @media print {
     body > :not(#modal-visualizador) {
         display: none !important;
     }
-
+ 
     #modal-visualizador {
         position: static;
         padding: 0;
     }
-
+ 
     .backdrop-visualizador,
     .topo-visualizador .acoes-visualizador {
         display: none !important;
     }
-
+ 
     .painel-visualizador {
         max-height: none;
         box-shadow: none;
@@ -3741,7 +3761,7 @@ main.chat-container:not(#mainPost) {
         width: 100%;
     }
 }
-
+ 
 .pagina-orcamento {
     display: flex;
     min-height: 100vh;
@@ -3749,7 +3769,7 @@ main.chat-container:not(#mainPost) {
     color: var(--black);
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
-
+ 
 .pagina-orcamento main {
     width: calc(100% - var(--aside-fechada));
     margin-left: var(--aside-fechada);
@@ -3759,7 +3779,7 @@ main.chat-container:not(#mainPost) {
     flex-direction: column;
     gap: 24px;
 }
-
+ 
 .topo-orcamento {
     width: 100%;
     background-color: var(--white);
@@ -3771,7 +3791,7 @@ main.chat-container:not(#mainPost) {
     gap: 8px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
-
+ 
 .voltar-feed {
     display: inline-flex;
     align-items: center;
@@ -3789,7 +3809,7 @@ main.chat-container:not(#mainPost) {
     margin-bottom: 4px;
     transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
-
+ 
 .voltar-feed:hover {
     background-color: var(--orange-primary);
     border-color: var(--orange-primary);
@@ -3797,23 +3817,23 @@ main.chat-container:not(#mainPost) {
     transform: translateX(-2px);
     box-shadow: 0 4px 10px rgba(249, 115, 22, 0.22);
 }
-
+ 
 .voltar-feed:active {
     transform: scale(0.97);
 }
-
+ 
 .topo-orcamento h1 {
     font-size: 28px;
     font-weight: 700;
     color: var(--black);
 }
-
+ 
 .topo-orcamento p {
     font-size: 15px;
     color: var(--gray);
     line-height: 1.45;
 }
-
+ 
 .card-profissional {
     width: 100%;
     background-color: var(--white);
@@ -3825,7 +3845,7 @@ main.chat-container:not(#mainPost) {
     gap: 20px;
     box-shadow: 0 2px 8px rgba(249, 115, 22, 0.06);
 }
-
+ 
 .foto-profissional {
     width: 76px;
     height: 76px;
@@ -3834,7 +3854,7 @@ main.chat-container:not(#mainPost) {
     border: 2px solid var(--orange-primary);
     flex-shrink: 0;
 }
-
+ 
 .info-profissional {
     display: flex;
     flex-direction: column;
@@ -3842,30 +3862,30 @@ main.chat-container:not(#mainPost) {
     min-width: 0;
     flex: 1;
 }
-
+ 
 .nome-certificado {
     display: flex;
     align-items: center;
     gap: 8px;
 }
-
+ 
 .nome-certificado h2 {
     font-size: 20px;
     font-weight: 700;
     color: var(--black);
 }
-
+ 
 .nome-certificado i {
     color: var(--orange-primary);
     font-size: 18px;
 }
-
+ 
 .especialidade {
     font-size: 15px;
     font-weight: 600;
     color: var(--orange-secundary);
 }
-
+ 
 .detalhes-profissionais {
     display: flex;
     align-items: center;
@@ -3875,21 +3895,21 @@ main.chat-container:not(#mainPost) {
     font-size: 14px;
     color: var(--gray);
 }
-
+ 
 .detalhes-profissionais span {
     display: inline-flex;
     align-items: center;
     gap: 6px;
 }
-
+ 
 .detalhes-profissionais .fa-location-dot {
     color: var(--orange-primary);
 }
-
+ 
 .detalhes-profissionais .fa-star {
     color: var(--yellow-primary);
 }
-
+ 
 .form-orcamento {
     width: 100%;
     background-color: var(--white);
@@ -3901,7 +3921,7 @@ main.chat-container:not(#mainPost) {
     gap: 22px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
-
+ 
 .campo-form {
     display: flex;
     flex-direction: column;
@@ -3909,14 +3929,14 @@ main.chat-container:not(#mainPost) {
     flex: 1;
     min-width: 0;
 }
-
+ 
 .campo-form label,
 .titulo-campo {
     font-size: 14px;
     font-weight: 600;
     color: #374151;
 }
-
+ 
 .campo-form input[type="text"],
 .campo-form input[type="date"],
 .campo-form input[type="time"],
@@ -3934,7 +3954,7 @@ main.chat-container:not(#mainPost) {
     outline: none;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
-
+ 
 .campo-form textarea {
     height: auto;
     padding: 12px 14px;
@@ -3942,7 +3962,7 @@ main.chat-container:not(#mainPost) {
     min-height: 100px;
     line-height: 1.45;
 }
-
+ 
 .campo-form input[type="text"]:focus,
 .campo-form input[type="date"]:focus,
 .campo-form input[type="time"]:focus,
@@ -3951,14 +3971,14 @@ main.chat-container:not(#mainPost) {
     border-color: var(--orange-primary);
     box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.14);
 }
-
+ 
 .linha-dupla {
     display: flex;
     align-items: flex-start;
     gap: 20px;
     width: 100%;
 }
-
+ 
 .area-upload {
     width: 100%;
     display: flex;
@@ -3977,17 +3997,17 @@ main.chat-container:not(#mainPost) {
     text-align: center;
     transition: background-color 0.2s ease, border-color 0.2s ease;
 }
-
+ 
 .area-upload i {
     font-size: 22px;
     color: var(--orange-primary);
 }
-
+ 
 .area-upload:hover {
     background-color: #FFF0E5;
     border-color: var(--orange-primary);
 }
-
+ 
 .previa-orcamento-midias {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
@@ -3998,7 +4018,7 @@ main.chat-container:not(#mainPost) {
     background: rgba(254, 243, 199, 0.45);
     border: 1px dashed #F59E0B;
 }
-
+ 
 .item-previa-orcamento {
     position: relative;
     border-radius: 8px;
@@ -4008,11 +4028,11 @@ main.chat-container:not(#mainPost) {
     aspect-ratio: 1 / 1;
     background: #F3F4F6;
 }
-
+ 
 .item-previa-orcamento:hover {
     opacity: 0.95;
 }
-
+ 
 .item-previa-orcamento img,
 .item-previa-orcamento video {
     width: 100%;
@@ -4020,7 +4040,7 @@ main.chat-container:not(#mainPost) {
     object-fit: cover;
     display: block;
 }
-
+ 
 .erro-orcamento-validacao {
     margin-top: 10px;
     padding: 10px 12px;
@@ -4031,7 +4051,7 @@ main.chat-container:not(#mainPost) {
     font-size: 13px;
     font-weight: 600;
 }
-
+ 
 .enviar-orca {
     width: 100%;
     height: 48px;
@@ -4048,68 +4068,68 @@ main.chat-container:not(#mainPost) {
     cursor: pointer;
     transition: background-color 0.2s ease, transform 0.15s ease;
 }
-
+ 
 .enviar-orca:hover {
     background-color: var(--orange-secundary);
 }
-
+ 
 .enviar-orca:active {
     transform: scale(0.99);
 }
-
+ 
 @media (max-width: 1366px) {
     .barraLat-contatos {
         flex: 0 0 420px;
         max-width: 40%;
     }
-
+ 
     .campo-busca input {
         width: 100%;
     }
-
+ 
     .topo-chat,
     .mensagens-chat,
     .rodape-chat {
         padding-left: 24px;
         padding-right: 24px;
     }
-
+ 
     .mensagem-enviada,
     .mensagem-recebida {
         max-width: 380px;
     }
-
+ 
     .pagina-orcamento main {
         padding: 24px 32px;
     }
 }
-
+ 
 @media (max-width: 1100px) {
     .barraLat-contatos {
         flex: 0 0 340px;
         max-width: 38%;
     }
-
+ 
     .mensagem-enviada,
     .mensagem-recebida {
         max-width: 320px;
     }
-
+ 
     .pagina-orcamento main {
         padding: 20px 24px;
     }
-
+ 
     .linha-dupla {
         flex-wrap: wrap;
     }
 }
-
+ 
 @media (min-width: 1025px) {
     .btn-voltar-contatos {
         display: none;
     }
 }
-
+ 
 @media (max-width: 1024px) {
     /* CORRIGIDO: antes essas duas regras valiam para o site inteiro e
        escondiam o menu lateral, o logo e a barra de baixo na home.
@@ -4118,18 +4138,18 @@ main.chat-container:not(#mainPost) {
     .pagina-orcamento {
         --aside-fechada: 0px;
     }
-
+ 
     body:has(.chat-container) .asideEsquerda,
     .pagina-orcamento .asideEsquerda {
         display: none;
     }
-
+ 
     main.chat-container:not(#mainPost) {
         width: 100%;
         margin: 0;
         height: 100dvh;
     }
-
+ 
     .barraLat-contatos {
         display: flex;
         flex: 1 1 100%;
@@ -4138,364 +4158,364 @@ main.chat-container:not(#mainPost) {
         height: 100dvh;
         border-right: none;
     }
-
+ 
     .area-chat {
         display: none;
         flex: 1 1 100%;
         width: 100%;
         height: 100dvh;
     }
-
+ 
     #ver-conversa:checked ~ .barraLat-contatos {
         display: none;
     }
-
+ 
     #ver-conversa:checked ~ .area-chat {
         display: flex;
     }
-
+ 
     .btn-voltar-contatos {
         display: inline-flex;
     }
-
+ 
     .busca-contatos {
         padding: 22px 20px;
         height: auto;
         gap: 10px;
     }
-
+ 
     .btn-voltar-home {
         display: inline-flex;
         width: 38px;
         height: 38px;
         font-size: 15px;
     }
-
+ 
     .campo-busca input {
         width: 100%;
         height: 32px;
         font-size: 13px;
     }
-
+ 
     .topo-chat {
         padding: 14px 20px;
         gap: 10px;
     }
-
+ 
     #topo-foto {
         width: 54px;
         height: 54px;
     }
-
+ 
     .topo-chat .nome-contato {
         font-size: 18px;
     }
-
+ 
     .painel-config-chat {
         right: 12px;
         max-width: calc(100% - 24px);
     }
-
+ 
     .mensagens-chat {
         padding: 18px 20px;
     }
-
+ 
     .mensagem-enviada,
     .mensagem-recebida {
         width: auto;
         max-width: 82%;
         font-size: 15px;
     }
-
+ 
     .rodape-chat {
         padding: 12px 16px;
         gap: 10px;
         height: auto;
     }
-
+ 
     #campo-msg {
         width: auto;
         flex: 1;
         min-width: 0;
         height: 40px;
     }
-
+ 
     .pagina-orcamento main {
         width: 100%;
         margin-left: 0;
         padding: 24px 20px;
         gap: 18px;
     }
-
+ 
     .topo-orcamento,
     .card-profissional,
     .form-orcamento {
         padding: 20px;
     }
-
+ 
     .topo-orcamento h1 {
         font-size: 24px;
     }
-
+ 
     .linha-dupla {
         gap: 14px;
     }
 }
-
+ 
 @media (max-width: 600px) {
     .card-contato {
         padding: 12px 16px;
     }
-
+ 
     .card-contato img {
         width: 48px;
         height: 48px;
     }
-
+ 
     .info-contato h3 {
         font-size: 15px;
     }
-
+ 
     .status-online,
     .status-offline {
         width: 64px;
         font-size: 11px;
     }
-
+ 
     .status-online-section,
     .status-offline-section {
         width: auto;
         padding: 0 10px;
         font-size: 12px;
     }
-
+ 
     .mensagem-enviada,
     .mensagem-recebida {
         max-width: 88%;
         font-size: 14px;
     }
-
+ 
     .pagina-orcamento main {
         padding: 16px 14px;
         gap: 14px;
     }
-
+ 
     .topo-orcamento,
     .card-profissional,
     .form-orcamento {
         padding: 16px;
         border-radius: 12px;
     }
-
+ 
     .topo-orcamento h1 {
         font-size: 21px;
     }
-
+ 
     .card-profissional {
         gap: 14px;
     }
-
+ 
     .foto-profissional {
         width: 60px;
         height: 60px;
     }
-
+ 
     .linha-dupla {
         flex-direction: column;
         gap: 14px;
     }
-
+ 
     .enviar-orca {
         height: 44px;
         font-size: 14px;
     }
 }
-
+ 
 /* ==========================================================
    CHAT: AJUSTES PARA CELULAR
    (fica no final para sobrescrever as regras anteriores)
 ========================================================== */
 @media (max-width: 600px) {
-
+ 
     /* ---------- LISTA DE CONTATOS ---------- */
     .busca-contatos {
         height: auto;
         padding: 16px 12px;
         gap: 8px;
     }
-
+ 
     .btn-voltar-home {
         width: 32px;
         height: 32px;
         font-size: 13px;
     }
-
+ 
     .campo-busca i {
         left: 9px;
         font-size: 12px;
     }
-
+ 
     .campo-busca input {
         height: 28px;
         padding: 0 8px 0 28px;
         border-radius: 8px;
         font-size: 12px;
     }
-
+ 
     .btn-adc-ctt {
         font-size: 15px;
     }
-
+ 
     .painel-adc-contato {
         margin: 0 12px 8px;
         padding: 10px;
         border-radius: 10px;
     }
-
+ 
     .topo-adc-contato {
         margin-bottom: 6px;
     }
-
+ 
     .topo-adc-contato h2,
     .topo-adc-contato h3 {
         font-size: 12px;
     }
-
+ 
     .form-adc-contato {
         gap: 6px;
     }
-
+ 
     .form-adc-contato label {
         font-size: 11px;
     }
-
+ 
     .form-adc-contato input {
         height: 32px;
         font-size: 12px;
     }
-
+ 
     .btn-confirmar-adc {
         height: 32px;
         font-size: 12px;
     }
-
+ 
     /* cards não esticam mais para preencher a tela */
     .card-contato {
         flex: 0 0 auto;
         padding: 8px 12px;
     }
-
+ 
     .label-contato {
         gap: 10px;
     }
-
+ 
     .card-contato img {
         width: 38px;
         height: 38px;
     }
-
+ 
     .info-contato h3 {
         font-size: 13px;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
     }
-
+ 
     .info-contato p {
         margin-top: 1px;
         font-size: 11px;
         line-height: 1.3;
     }
-
+ 
     /* localização em linha própria, evita quebrar no meio */
     .prof-contato .localizacao-ctt {
         display: block;
         font-size: 10px;
     }
-
+ 
     .info-contato i {
         padding-left: 0;
         padding-right: 2px;
     }
-
+ 
     .status-online,
     .status-offline {
         width: 54px;
         height: 17px;
         font-size: 9px;
     }
-
+ 
     .status-online i,
     .status-offline i {
         padding-right: 3px;
         font-size: 6px;
     }
-
+ 
     .aviso-lgpd {
         gap: 6px;
         padding: 8px 12px;
         font-size: 10px;
     }
-
+ 
     /* ---------- TOPO DA CONVERSA ---------- */
     .topo-chat {
         gap: 8px;
         padding: 8px 12px;
     }
-
+ 
     .btn-voltar-contatos {
         width: 30px;
         height: 30px;
         font-size: 12px;
     }
-
+ 
     .topo-chat #topo-foto,
     .topo-chat img {
         width: 38px;
         height: 38px;
     }
-
+ 
     .topo-chat .nome-contato {
         font-size: 14px;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
     }
-
+ 
     .topo-chat .prof-contato {
         font-size: 11px;
         line-height: 1.3;
     }
-
+ 
     .topo-chat .prof-contato .localizacao-ctt {
         font-size: 10px;
     }
-
+ 
     .status-online-section,
     .status-offline-section {
         height: 22px;
         padding: 0 8px;
         font-size: 10px;
     }
-
+ 
     .status-online-section i,
     .status-offline-section i {
         padding-right: 2px;
         font-size: 6px;
     }
-
+ 
     /* ---------- MENSAGENS ---------- */
     .mensagens-chat {
         gap: 12px;
         padding: 12px;
     }
-
+ 
     .marcador-data {
         margin-top: 4px;
         padding: 3px 8px;
         font-size: 11px;
     }
-
+ 
     .mensagem-enviada,
     .mensagem-recebida {
         max-width: 85%;
@@ -4504,191 +4524,191 @@ main.chat-container:not(#mainPost) {
         font-size: 13px;
         line-height: 1.35;
     }
-
+ 
     .mensagem-recebida {
         border-radius: 18px 18px 18px 0;
     }
-
+ 
     .mensagem-enviada,
     .mensagem-recebida {
         margin-right: 4px;
     }
-
+ 
     .mensagem-recebida {
         margin-left: 4px;
         margin-right: auto;
     }
-
+ 
     .mensagem-enviada {
         margin-left: auto;
     }
-
+ 
     .mensagem-midia {
         padding: 5px;
     }
-
+ 
     .anexo-imagem-chat,
     .anexo-video-chat {
         max-height: 180px;
     }
-
+ 
     .img-mensagem-recebida {
         margin-left: 4px;
         margin-bottom: -6px;
     }
-
+ 
     .img-mensagem-recebida img {
         width: 28px;
         height: 28px;
     }
-
+ 
     .status-orcamento {
         gap: 6px;
         padding: 6px 10px;
         border-radius: 8px;
         font-size: 11px;
     }
-
+ 
     .status-orcamento i {
         font-size: 13px;
     }
-
+ 
     .subtexto-documento {
         font-size: 10px;
     }
-
+ 
     /* ---------- RODAPÉ (DIGITAR MENSAGEM) ---------- */
     .rodape-chat {
         height: auto;
         padding: 8px 12px;
         gap: 8px;
     }
-
+ 
     .btn-anexar,
     .btn-orcamento,
     .btn-enviar-msg {
         font-size: 20px;
     }
-
+ 
     #campo-msg {
         height: 34px;
         padding: 0 12px;
         border-radius: 12px;
         font-size: 13px;
     }
-
+ 
     /* ---------- PRÉVIA E VISUALIZADOR ---------- */
     .previa-midia-chat {
         bottom: 58px;
         padding: 0 12px;
     }
-
+ 
     .caixa-previa-midia {
         max-width: 280px;
         padding: 10px 12px;
     }
-
+ 
     .conteudo-previa-midia img,
     .conteudo-previa-midia video {
         max-height: 150px;
     }
-
+ 
     .legenda-previa-midia {
         font-size: 11px;
     }
-
+ 
     .modal-visualizador {
         padding: 10px;
     }
-
+ 
     .topo-visualizador {
         padding: 10px 14px;
         font-size: 13px;
     }
-
+ 
     .corpo-visualizador {
         padding: 12px;
     }
-
+ 
     .documento-orcamento-folha {
         padding: 12px;
     }
-
+ 
     .documento-orcamento-folha h4 {
         font-size: 14px;
     }
-
+ 
     .documento-orcamento-folha p {
         font-size: 12px;
     }
-
+ 
     .btn-acao-vis {
         padding: 6px 10px;
         font-size: 11px;
     }
-
+ 
     .menu-contexto-chat {
         min-width: 150px;
     }
-
+ 
     .acao-menu-chat {
         padding: 8px 10px;
         font-size: 12px;
     }
 }
-
+ 
 /* celulares bem pequenos */
 @media (max-width: 380px) {
     .prof-contato .localizacao-ctt {
         font-size: 9px;
     }
-
+ 
     .info-contato h3 {
         font-size: 12px;
     }
-
+ 
     .mensagem-enviada,
     .mensagem-recebida {
         max-width: 90%;
         font-size: 12px;
     }
-
+ 
     .status-online-section,
     .status-offline-section {
         font-size: 9px;
         padding: 0 6px;
     }
 }
-
+ 
 /* ==========================================================
    AJUSTES DO TABLET (467px a 744px), igual ao Figma
 ========================================================== */
 @media (min-width: 467px) and (max-width: 744px) {
-
+ 
     /* alinha a linha do topo (busca + hambúrguer) com o logo */
     main:not(#mainPost) {
         padding-top: 35px;
     }
-
+ 
     .topoMain .searchMain {
         height: 40px;
     }
-
+ 
     .btnMenuTablet {
         width: 40px;
         height: 40px;
     }
-
+ 
     .btnMenuTablet i {
         font-size: 18px;
     }
-
+ 
     /* feed mais estreito e centralizado */
     main:not(#mainPost) > .navFiltro,
     main:not(#mainPost) > .cardPost {
         max-width: 460px;
     }
-
+ 
     /* parte de baixo da lateral: botão laranja de baixar + perfil */
     .asideEsquerda .baixarApp,
     .asideEsquerda:hover .baixarApp {
@@ -4700,7 +4720,7 @@ main.chat-container:not(#mainPost) {
         border-radius: 12px;
         box-shadow: none;
     }
-
+ 
     .asideEsquerda .perfil,
     .asideEsquerda:hover .perfil,
     .asideEsquerda:not(:hover) .perfil {
@@ -4711,7 +4731,7 @@ main.chat-container:not(#mainPost) {
         border: none;
         justify-content: center;
     }
-
+ 
     .asideEsquerda .perfil img {
         width: 40px;
         height: 40px;
@@ -4719,13 +4739,13 @@ main.chat-container:not(#mainPost) {
         border-radius: 50%;
     }
 }
-
+ 
 /* ==========================================================
    ORÇAMENTO: RESPONSIVO (TABLET E CELULAR)
    Fica no FINAL do arquivo para sobrescrever as regras globais
    de main:not(#mainPost) que vazavam para esta página.
 ========================================================== */
-
+ 
 /* ---------- BASE (neutraliza regras globais que vazavam) ---------- */
 body.pagina-orcamento {
     display: block;
@@ -4734,12 +4754,12 @@ body.pagina-orcamento {
     min-height: 100dvh;
     overflow-x: hidden;
 }
-
+ 
 /* remove a barra branca fixa do topo (body::before do celular) */
 body.pagina-orcamento::before {
     display: none;
 }
-
+ 
 body.pagina-orcamento #conteudo-orcamento {
     display: flex;
     flex-direction: column;
@@ -4754,14 +4774,14 @@ body.pagina-orcamento #conteudo-orcamento {
     padding: 32px 24px 48px;
     box-sizing: border-box;
 }
-
+ 
 body.pagina-orcamento #conteudo-orcamento > * {
     grid-column: auto;
     width: 100%;
     max-width: 100%;
     min-width: 0;
 }
-
+ 
 body.pagina-orcamento .campo-form input[type="date"] {
     -webkit-appearance: none;
     appearance: none;
@@ -4771,11 +4791,11 @@ body.pagina-orcamento .campo-form input[type="date"] {
     min-height: 44px;
     text-align: left;
 }
-
+ 
 body.pagina-orcamento .linha-dupla > .campo-form {
     flex: 1 1 240px;
 }
-
+ 
 body.pagina-orcamento .enviar-orca {
     height: auto;
     min-height: 48px;
@@ -4783,12 +4803,12 @@ body.pagina-orcamento .enviar-orca {
     line-height: 1.25;
     text-align: center;
 }
-
+ 
 body.pagina-orcamento .nome-certificado h2,
 body.pagina-orcamento .especialidade {
     overflow-wrap: anywhere;
 }
-
+ 
 /* ---------- TABLET (601px a 1024px) ---------- */
 @media (max-width: 1024px) {
     body.pagina-orcamento #conteudo-orcamento {
@@ -4798,108 +4818,108 @@ body.pagina-orcamento .especialidade {
         margin-right: auto;
         padding: 28px 32px 44px;
     }
-
+ 
     body.pagina-orcamento .topo-orcamento,
     body.pagina-orcamento .card-profissional {
         padding: 22px 26px;
     }
-
+ 
     body.pagina-orcamento .form-orcamento {
         padding: 28px;
         gap: 20px;
     }
-
+ 
     body.pagina-orcamento .topo-orcamento h1 {
         font-size: 24px;
     }
 }
-
+ 
 /* ---------- TABLET PEQUENO (até 744px) ---------- */
 @media (max-width: 744px) {
     body.pagina-orcamento #conteudo-orcamento {
         padding: 24px 24px 40px;
     }
-
+ 
     body.pagina-orcamento .previa-orcamento-midias {
         grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
     }
 }
-
+ 
 /* ---------- CELULAR (até 600px) ---------- */
 @media (max-width: 600px) {
     body.pagina-orcamento #conteudo-orcamento {
         gap: 14px;
         padding: 16px 14px calc(32px + env(safe-area-inset-bottom));
     }
-
+ 
     body.pagina-orcamento .topo-orcamento,
     body.pagina-orcamento .card-profissional,
     body.pagina-orcamento .form-orcamento {
         padding: 16px;
         border-radius: 12px;
     }
-
+ 
     body.pagina-orcamento .topo-orcamento {
         gap: 6px;
     }
-
+ 
     body.pagina-orcamento .topo-orcamento h1 {
         font-size: 21px;
     }
-
+ 
     body.pagina-orcamento .topo-orcamento p {
         font-size: 14px;
     }
-
+ 
     body.pagina-orcamento .voltar-feed {
         padding: 7px 14px;
         font-size: 13px;
     }
-
+ 
     /* card do profissional */
     body.pagina-orcamento .card-profissional {
         gap: 14px;
     }
-
+ 
     body.pagina-orcamento .foto-profissional {
         width: 60px;
         height: 60px;
     }
-
+ 
     body.pagina-orcamento .nome-certificado h2 {
         font-size: 17px;
     }
-
+ 
     body.pagina-orcamento .nome-certificado i {
         font-size: 15px;
     }
-
+ 
     body.pagina-orcamento .especialidade {
         font-size: 13px;
     }
-
+ 
     body.pagina-orcamento .detalhes-profissionais {
         gap: 6px 14px;
         font-size: 13px;
     }
-
+ 
     /* formulário */
     body.pagina-orcamento .form-orcamento {
         gap: 16px;
     }
-
+ 
     body.pagina-orcamento .linha-dupla {
         flex-direction: column;
         align-items: stretch;
         gap: 16px;
     }
-
+ 
     body.pagina-orcamento .linha-dupla > .campo-form,
     body.pagina-orcamento .campo-form {
         flex: 0 0 auto;
         width: 100%;
     }
-
+ 
     /* 16px evita o zoom automático dos campos no iPhone */
     body.pagina-orcamento .campo-form input[type="text"],
     body.pagina-orcamento .campo-form input[type="date"],
@@ -4908,60 +4928,61 @@ body.pagina-orcamento .especialidade {
     body.pagina-orcamento .campo-form textarea {
         font-size: 16px;
     }
-
+ 
     body.pagina-orcamento .campo-form textarea {
         min-height: 96px;
     }
-
+ 
     body.pagina-orcamento .area-upload {
         padding: 20px 12px;
         font-size: 13px;
     }
-
+ 
     body.pagina-orcamento .area-upload i {
         font-size: 20px;
     }
-
+ 
     body.pagina-orcamento .previa-orcamento-midias {
         grid-template-columns: repeat(3, 1fr);
         gap: 8px;
         padding: 8px;
     }
-
+ 
     body.pagina-orcamento .enviar-orca {
         font-size: 14px;
     }
 }
-
+ 
 /* ---------- CELULAR PEQUENO (até 380px) ---------- */
 @media (max-width: 380px) {
     body.pagina-orcamento #conteudo-orcamento {
         padding-left: 10px;
         padding-right: 10px;
     }
-
+ 
     body.pagina-orcamento .topo-orcamento,
     body.pagina-orcamento .card-profissional,
     body.pagina-orcamento .form-orcamento {
         padding: 14px;
     }
-
+ 
     body.pagina-orcamento .card-profissional {
         flex-direction: column;
         text-align: center;
     }
-
+ 
     body.pagina-orcamento .info-profissional {
         align-items: center;
         width: 100%;
     }
-
+ 
     body.pagina-orcamento .nome-certificado,
     body.pagina-orcamento .detalhes-profissionais {
         justify-content: center;
     }
-
+ 
     body.pagina-orcamento .previa-orcamento-midias {
         grid-template-columns: repeat(2, 1fr);
     }
 }
+ 
