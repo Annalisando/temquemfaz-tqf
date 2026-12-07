@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guillherme Andrade | Perfil</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+     
+    <aside class="asideEsquerda">
+        <!-- LOGO -->
+        <div class="logo">
+            <img src="img/Logos-TQF (2).png" alt="Símbolo Tem Quem Faz">
+            <img src="img/escrita-tqf.png" alt="Tem Quem Faz">
+        </div>
+ 
+        <!-- MENU DE NAVEGAÇÃO -->
+        <nav class="menuNavegacao">
+ 
+            <a href="index.html" class="itemMenu ativo">
+                <i class="fa-solid fa-house" aria-hidden="true"></i>
+                <span class="textoMenu">Home</span>
+            </a>
+ 
+            <a href="categorias.html" class="itemMenu">
+                <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                <span class="textoMenu">Categorias</span>
+            </a>
+ 
+            <a href="post.html" class="itemMenu">
+                <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                <span class="textoMenu">Criar Post</span>
+            </a>
+ 
+            <a href="chat.html" class="itemMenu">
+                <i class="fa-regular fa-comments" aria-hidden="true"></i>
+                <span class="textoMenu">Mensagens</span>
+            </a>
+ 
+            <a href="planos.html" class="itemMenu">
+                <i class="fa-solid fa-tags" aria-hidden="true"></i>
+                <span class="textoMenu">Planos</span>
+            </a>
+        </nav>
+ 
+        <!-- BAIXAR APLICATIVO -->
+        <section class="baixarApp">
+            <i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i>
+            <h2>Leve a Tem Quem Faz no bolso</h2>
+            <p>
+                Baixe o app, publique serviços e acompanhe seus profissionais onde estiver.
+            </p>
+            <button type="button" id="btnBaixar">
+                <i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i>
+                Baixar
+            </button>
+        </section>
+ 
+        <!-- PERFIL DO USUÁRIO -->
+        <div class="perfil">
+ 
+            <a href="perfil.html">
+                <img src="img/icon-login.png" alt="Foto de perfil login">
+                <span>Entrar</span>
+            </a>
+ 
+            <button type="button" aria-label="Editar perfil">
+                <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+            </button>
+        </div>
+    </aside>
+ 
+    <main class="cardPerfil">
+
+        <!-- Capa e foto de perfil -->
+        <header class="capaPerfil">
+            <div class="fotoPerfil">
+                <img src="img/perfil-post-eletricista.png" alt="Foto de Guillherme Andrade">
+                <span class="seloFoto" title="Perfil verificado">
+                    <i class="fa-solid fa-certificate" aria-hidden="true"></i>
+                </span>
+            </div>
+        </header>
+
+        <!-- Identificação -->
+        <section class="infoPerfil">
+            <h1 class="nomePerfil">
+                Guillherme Andrade
+                <i class="fa-solid fa-certificate" aria-label="Perfil verificado"></i>
+            </h1>
+            <span class="usuarioPerfil">@guillhermeeletricista223</span>
+
+            <p class="bioPerfil">
+                Eletricista residencial e montadora de móveis. Há 8 anos cuidando de pequenos e grandes reparos com
+                acabamento caprichado. Envio orçamento no mesmo dia, sem enrolação.
+            </p>
+
+            <div class="acoesPerfil">
+                <button type="button" class="btnEditar" id="btnEditarPerfil">
+                    <i class="fa-solid fa-pencil" aria-hidden="true"></i>
+                    Editar perfil
+                </button>
+
+                <button type="button" class="btnCompartilhar" data-requer-login>
+                    <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
+                    Compartilhar perfil
+                </button>
+
+                <button type="button" class="btnMais" aria-label="Mais opções" data-requer-login>
+                    <i class="fa-solid fa-ellipsis" aria-hidden="true"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Estatísticas -->
+        <section class="estatisticas" aria-label="Estatísticas do perfil">
+            <div class="estatistica">
+                <strong>6</strong>
+                <span>Publicação</span>
+            </div>
+            <div class="estatistica">
+                <strong>1,5 mil</strong>
+                <span>Seguidores</span>
+            </div>
+            <div class="estatistica">
+                <strong>24</strong>
+                <span>Serviços</span>
+            </div>
+        </section>
+
+        <!-- Serviços oferecidos -->
+        <section class="secaoPerfil">
+            <div class="caixaSecao">
+                <div class="topoSecao">
+                    <h2>
+                        <i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i>
+                        Serviços oferecidos
+                    </h2>
+                    <a href="#" class="linkEditar">Editar</a>
+                </div>
+
+                <ul class="listaServicos">
+                    <li>Montagem de móveis</li>
+                    <li>Elétrica residencial</li>
+                    <li>Instalação e fixação</li>
+                    <li>Pequenos reparos</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Área de atendimento -->
+        <section class="secaoPerfil">
+            <div class="caixaSecao">
+                <div class="topoSecao">
+                    <h2>
+                        <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                        Área de atendimento
+                    </h2>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Barra+da+Tijuca,+Rio+de+Janeiro+-+RJ" target="_blank" rel="noopener noreferrer" class="linkEditar">
+                        Abrir no Maps <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                    </a>
+                </div>
+
+                <div class="mapaArea">
+                    <iframe 
+                        src="https://maps.google.com/maps?q=Barra%20da%20Tijuca,%20Rio%20de%20Janeiro%20-%20RJ&t=&z=12&ie=UTF8&iwloc=&output=embed"
+                        title="Mapa da área de atendimento - Rio de Janeiro, RJ"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+
+                <h3 class="cidadeArea">Rio de Janeiro, RJ</h3>
+                <p class="descricaoArea">
+                    Atende Barra da Tijuca, Recreio dos Bandeirantes e Zona Oeste.<br>
+                    Visitas técnicas sem custo em um raio de 15 km.
+                </p>
+            </div>
+        </section>
+
+        <!-- Rodapé -->
+        <footer class="rodapePerfil">
+            <span class="seloVerificado">
+                <i class="fa-solid fa-certificate" aria-hidden="true"></i>
+                Verificado
+            </span>
+            <span class="membroDesde">
+                <i class="fa-solid fa-calendar-days" aria-hidden="true"></i>
+                Membro desde Dezembro de 2026
+            </span>
+        </footer>
+
+    </main>
+    <script src="js/script.js"></script>
+</body>
+</html>

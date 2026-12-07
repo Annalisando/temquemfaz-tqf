@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tem Quem Faz</title>
+    <link rel="icon" href="img/favicon_tf.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="pagina-orcamento">
+    <main id="conteudo-orcamento">
+        <div class="topo-orcamento">
+            <a href="index.html" class="voltar-feed">
+                <i class="fa-solid fa-arrow-left"></i>
+            </a>
+
+            <h1>Solicitar Orçamento</h1>
+            <p>Conte o que você precisa e receba uma proposta do profissional.</p>
+        </div>
+        <div class="card-profissional">
+            <img src="img/foto-fernanda.svg" alt="Foto de Fernanda" class="foto-profissional">
+            <div class="info-profissional">
+                <div class="nome-certificado">
+                    <h2>Fernanda Zappolino</h2>
+                    <i class="fa-solid fa-award"></i>
+                </div>
+                <p class="especialidade">Pintura Residencial</p>
+                <div class="detalhes-profissionais">
+                    <span><i class="fa-solid fa-location-dot"></i> São Paulo, SP</span>
+                    <span><i class="fa-solid fa-star"></i> 4.9</span>
+                </div>
+            </div>
+        </div>
+        <form class="form-orcamento">
+            <div class="campo-form">
+                <label for="servico">Qual serviço você precisa?</label>
+                <select name="servico" id="servico">
+                    <option value="pintura">Pintura</option>
+                    <option value="eletrica">Elétrica</option>
+                    <option value="encanacao">Encanação</option>
+                    <option value="seguranca">Sistemas de segurança</option>
+                </select>
+            </div>
+            <div class="campo-form">
+                <label for="descricao">Descreva o serviço</label>
+                <textarea name="descricao" id="descricao" rows="4"
+                    placeholder="Ex: Pintura da sala e dois quartos, paredes em bom estado, sem necessidade de massa..."></textarea>
+            </div>
+            <div class="campo-form">
+                <label for="endereco">Onde será realizado o serviço?</label>
+                <input type="text" id="endereco" name="endereco" placeholder="Endereço, bairro ou cidade">
+            </div>
+            <div class="linha-dupla">
+                <div class="campo-form">
+                    <label for="data">Quando você precisa do serviço?</label>
+                    <input type="date" id="data" name="data">
+                </div>
+                <div class="campo-form">
+                    <label for="horario">Horário preferencial</label>
+                    <select name="horario" id="horario">
+                        <option value="qualquer">Qualquer horário</option>
+                        <option value="manha">Manhã (08h às 12h)</option>
+                        <option value="tarde">Tarde (12h às 18h)</option>
+                        <option value="noite">Noite (após 18h)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="campo-form">
+                <span class="titulo-campo">Envie fotos ou vídeos</span>
+                <label for="anexos" class="area-upload">
+                    <i class="fa-solid fa-arrow-up-from-bracket"></i>
+                    <span>Clique para anexar (até 4)</span>
+                </label>
+                <input type="file" id="anexos" name="anexos" multiple accept="image/*,video/*" hidden>
+            </div>
+            <div class="campo-form">
+                <label for="complemento">Observações adicionais</label>
+                <textarea name="complemento" id="complemento" rows="3"
+                    placeholder="Informações complementares, acesso ao local, restrições..."></textarea>
+            </div>
+            <div class="campo-form">
+                <button type="submit" class="enviar-orca" id="btnEnviarOrca"><i class="fa-solid fa-paperclip"></i>
+                    Enviar solicitação de orçamento</button>
+            </div>
+        </form>
+    </main>
+    <script src="js/script.js" defer></script>
+</body>
+
+</html>

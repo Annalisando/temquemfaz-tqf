@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tem Quem Faz</title>
+    <link rel="icon" href="img/favicon_tf.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+    <main class="chat-container">
+        <!-- Título da página (visível apenas para leitores de tela) -->
+        <h1 class="sr-only">Mensagens - Tem Quem Faz</h1>
+
+        <input type="radio" name="visao-chat" id="ver-contatos" class="controle-visao-chat" checked>
+        <input type="radio" name="visao-chat" id="ver-conversa" class="controle-visao-chat">
+
+        <aside class="barraLat-contatos" aria-label="Lista de conversas">
+            <div class="busca-contatos">
+                <a href="index.html" class="btn-voltar-home" aria-label="Voltar para a home" title="Voltar para a home">
+                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                </a>
+                <div class="campo-busca">
+                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                    <input type="search" id="busca-ctt" aria-label="Procurar por ID, nome ou serviço" placeholder="Procurar ou começar uma nova conversa...">
+                </div>
+                <button type="button" class="btn-adc-ctt" id="btn-adc-ctt" aria-label="Adicionar contato por ID" title="Adicionar por ID">
+                    <i class="fa-solid fa-user-plus" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <div class="painel-adc-contato" id="painel-adc-contato" hidden>
+                <div class="topo-adc-contato">
+                    <h2>Adicionar por ID de perfil</h2>
+                    <button type="button" class="btn-fechar-adc" id="btn-fechar-adc" aria-label="Fechar painel de adicionar contato">
+                        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <form class="form-adc-contato" id="form-adc-contato">
+                    <label for="input-id-perfil">ID fixo do perfil</label>
+                    <input type="text" id="input-id-perfil" placeholder="ID do usuario" required>
+                    <p class="msg-feedback-adc" id="msg-feedback-adc" aria-live="polite"></p>
+                    <button type="submit" class="btn-confirmar-adc">Adicionar contato</button>
+                </form>
+            </div>
+
+            <ul class="lista-contatos">
+                <li class="card-contato ativo" data-id-perfil="PRF-001">
+                    <div class="label-contato">
+                        <img src="img/foto-fernanda.svg" alt="Foto de Fernanda Zappolino">
+                        <div class="info-contato">
+                            <h3 class="nome-contato">Fernanda Zappolino</h3>
+                            <p class="prof-contato">Pintura Residencial <span class="localizacao-ctt"><i
+                                        class="fa-solid fa-location-dot" aria-hidden="true"></i> São Paulo, SP</span></p>
+                        </div>
+                        <span class="status-online"><i class="fa-solid fa-circle" aria-hidden="true"></i> Online</span>
+                    </div>
+                </li>
+                <li class="card-contato" data-id-perfil="PRF-002">
+                    <div class="label-contato">
+                        <img src="img/foto-carlos.svg" alt="Foto de Carlos Mendes">
+                        <div class="info-contato">
+                            <h3 class="nome-contato">Carlos Mendes</h3>
+                            <p class="prof-contato">Encanação Residencial <span class="localizacao-ctt"><i
+                                        class="fa-solid fa-location-dot" aria-hidden="true"></i> São Paulo, SP</span></p>
+                        </div>
+                        <span class="status-offline"><i class="fa-solid fa-circle" aria-hidden="true"></i> Offline</span>
+                    </div>
+                </li>
+                <li class="card-contato" data-id-perfil="PRF-003">
+                    <div class="label-contato">
+                        <img src="img/foto-vania.svg" alt="Foto de Vânia Costa">
+                        <div class="info-contato">
+                            <h3 class="nome-contato">Vânia Costa</h3>
+                            <p class="prof-contato">Encanação Residencial <span class="localizacao-ctt"><i
+                                        class="fa-solid fa-location-dot" aria-hidden="true"></i> São Paulo, SP</span></p>
+                        </div>
+                        <span class="status-offline"><i class="fa-solid fa-circle" aria-hidden="true"></i> Offline</span>
+                    </div>
+                </li>
+                <li class="card-contato" data-id-perfil="PRF-004">
+                    <div class="label-contato">
+                        <img src="img/foto-ricardo.svg" alt="Foto de Ricardo Silva">
+                        <div class="info-contato">
+                            <h3 class="nome-contato">Ricardo Silva</h3>
+                            <p class="prof-contato">Elétrica Residencial <span class="localizacao-ctt"><i
+                                        class="fa-solid fa-location-dot" aria-hidden="true"></i> São Paulo, SP</span></p>
+                        </div>
+                        <span class="status-online"><i class="fa-solid fa-circle" aria-hidden="true"></i> Online</span>
+                    </div>
+                </li>
+                <li class="card-contato" data-id-perfil="PRF-005">
+                    <div class="label-contato">
+                        <img src="img/foto-patricia.svg" alt="Foto de Patrícia Oliveira">
+                        <div class="info-contato">
+                            <h3 class="nome-contato">Patrícia Oliveira</h3>
+                            <p class="prof-contato">Organização de Interiores <span class="localizacao-ctt"><i
+                                        class="fa-solid fa-location-dot" aria-hidden="true"></i> São Paulo, SP</span></p>
+                        </div>
+                        <span class="status-online"><i class="fa-solid fa-circle" aria-hidden="true"></i> Online</span>
+                    </div>
+                </li>
+                <li class="card-contato" data-id-perfil="PRF-006">
+                    <div class="label-contato">
+                        <img src="img/foto-roberto.svg" alt="Foto de Roberto Almeida">
+                        <div class="info-contato">
+                            <h3 class="nome-contato">Roberto Almeida</h3>
+                            <p class="prof-contato">Marceneiro <span class="localizacao-ctt"><i
+                                        class="fa-solid fa-location-dot" aria-hidden="true"></i> São Paulo, SP</span></p>
+                        </div>
+                        <span class="status-offline"><i class="fa-solid fa-circle" aria-hidden="true"></i> Offline</span>
+                    </div>
+                </li>
+                <li class="card-contato" data-id-perfil="PRF-007">
+                    <div class="label-contato">
+                        <img src="img/foto-camila.svg" alt="Foto de Camila Rodrigues">
+                        <div class="info-contato">
+                            <h3 class="nome-contato">Camila Rodrigues</h3>
+                            <p class="prof-contato">Automação Residencial <span class="localizacao-ctt"><i
+                                        class="fa-solid fa-location-dot" aria-hidden="true"></i> São Paulo, SP</span></p>
+                        </div>
+                        <span class="status-online"><i class="fa-solid fa-circle" aria-hidden="true"></i> Online</span>
+                    </div>
+                </li>
+                <li class="card-contato" data-id-perfil="PRF-008">
+                    <div class="label-contato">
+                        <img src="img/foto-isabel.svg" alt="Foto de Isabela Dias">
+                        <div class="info-contato">
+                            <h3 class="nome-contato">Isabela Dias</h3>
+                            <p class="prof-contato">Manutenção Preventiva <span class="localizacao-ctt"><i
+                                        class="fa-solid fa-location-dot" aria-hidden="true"></i> São Paulo, SP</span></p>
+                        </div>
+                        <span class="status-offline"><i class="fa-solid fa-circle" aria-hidden="true"></i> Offline</span>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="aviso-lgpd">
+                <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                <span>Seus dados e mensagens estão protegidos (LGPD)</span>
+            </div>
+        </aside>
+
+        <div class="area-chat" role="region" aria-label="Área da conversa">
+            <header class="topo-chat">
+                <label for="ver-contatos" class="btn-voltar-contatos" id="btn-voltar-contatos" title="Voltar para contatos">
+                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                </label>
+                <img src="img/foto-fernanda.svg" alt="Foto de Fernanda Zappolino" id="topo-foto">
+                <div class="info-contato">
+                    <h2 class="nome-contato" id="topo-nome">Fernanda Zappolino</h2>
+                    <p class="prof-contato" id="topo-prof">Pintura Residencial <span class="localizacao-ctt"><i
+                                class="fa-solid fa-location-dot" aria-hidden="true"></i> São Paulo, SP</span></p>
+                </div>
+                <span class="status-online-section" id="topo-status"><i class="fa-solid fa-circle" aria-hidden="true"></i> Online</span>
+            </header>
+
+            <div class="mensagens-chat" id="mensagens-chat" aria-live="polite">
+                <div class="marcador-data">Ontem</div>
+                <div class="mensagem-enviada">Olá! Gostaria de saber se você pode fazer a pintura de um apartamento de 2 quartos.</div>
+                <div class="img-mensagem-recebida"><img src="img/foto-fernanda.svg" alt="Fernanda Zappolino"></div>
+                <div class="mensagem-recebida">Olá! Sim, consigo. Posso analisar as fotos e passar uma estimativa.</div>
+                <div class="mensagem-enviada">Perfeito. Vou enviar algumas fotos do ambiente.</div>
+                <div class="status-orcamento">
+                    <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
+                    <p>Solicitação de orçamento enviada.</p>
+                </div>
+            </div>
+
+            <form class="rodape-chat" id="form-chat">
+                <label for="anexo-chat" class="btn-anexar" title="Anexar foto ou vídeo">
+                    <i class="fa-solid fa-paperclip" aria-hidden="true"></i>
+                </label>
+                <input type="file" id="anexo-chat" accept="image/*,video/*" hidden>
+                <a href="orcamento.html" class="btn-orcamento" aria-label="Solicitar orçamento" title="Solicitar orçamento">
+                    <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
+                </a>
+                <input type="text" id="campo-msg" aria-label="Escreva uma mensagem" placeholder="Escreva uma mensagem...">
+                <button type="submit" class="btn-enviar-msg" id="btn-enviar-msg" aria-label="Enviar mensagem" title="Enviar">
+                    <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <!-- Prévia estilo WhatsApp antes de enviar foto/vídeo no chat -->
+    <div class="previa-midia-chat" id="previa-midia-chat" hidden>
+        <div class="caixa-previa-midia">
+            <button type="button" class="btn-fechar-previa" id="btn-fechar-previa" aria-label="Cancelar anexo">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+            <div class="conteudo-previa-midia" id="conteudo-previa-midia"></div>
+            <p class="legenda-previa-midia" id="legenda-previa-midia"></p>
+        </div>
+    </div>
+
+    <!-- Modal de visualização ampliada de imagem e documento do orçamento -->
+    <div class="modal-visualizador" id="modal-visualizador" hidden>
+        <div class="backdrop-visualizador" id="backdrop-visualizador"></div>
+        <div class="painel-visualizador" role="dialog" aria-modal="true" aria-label="Visualizador">
+            <div class="topo-visualizador">
+                <span id="titulo-visualizador">Visualização</span>
+                <div class="acoes-visualizador">
+                    <button type="button" class="btn-acao-vis" id="btn-imprimir-doc" hidden>Salvar / Imprimir PDF</button>
+                    <button type="button" class="btn-fechar-vis" id="btn-fechar-vis" aria-label="Fechar">
+                        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="corpo-visualizador" id="corpo-visualizador"></div>
+        </div>
+    </div>
+    <script src="js/script.js" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tem Quem Faz</title>
+    <link rel="icon" href="img/Logos-TQF%20(2).png" type="image/png">
+    <link rel="stylesheet" href="css/style.css">
+     <link rel="icon" href="img/favicon_tf.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css">
+</head>
+
+<body class="tqf-app" data-protegida="true">
+    <!-- MENU LATERAL ESQUERDO -->
+    <aside class="asideEsquerda">
+        <div class="logo">
+            <img src="img/Logos-TQF%20(2).png" alt="Símbolo Tem Quem Faz">
+            <img src="img/escrita-tqf.png" alt="Tem Quem Faz">
+        </div>
+        <nav class="menuNavegacao">
+            <a href="index.html" class="itemMenu">
+                <i class="fa-solid fa-house" aria-hidden="true"></i>
+                <span class="textoMenu">Home</span>
+            </a>
+            <a href="categoria.html" class="itemMenu">
+                <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                <span class="textoMenu">Categorias</span>
+            </a>
+            <a href="post.html" data-requer-login class="itemMenu">
+                <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                <span class="textoMenu">Criar Post</span>
+            </a>
+            <a href="chat.html" data-requer-login class="itemMenu">
+                <i class="fa-regular fa-comments" aria-hidden="true"></i>
+                <span class="textoMenu">Mensagens</span>
+            </a>
+            <a href="planos.html" class="itemMenu">
+                <i class="fa-solid fa-tags" aria-hidden="true"></i>
+                <span class="textoMenu">Planos</span>
+            </a>
+        </nav>
+        <section class="baixarApp">
+            <i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i>
+            <h2>Leve a Tem Quem Faz no bolso</h2>
+            <p>Baixe o app, publique serviços e acompanhe seus profissionais onde estiver.</p>
+            <button type="button" id="btnBaixar">
+                <i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i>
+                Baixar
+            </button>
+        </section>
+        <div class="perfil">
+            <a href="login.html" id="linkPerfil">
+                <img src="img/icon-login.png" alt="Ícone de login" id="fotoPerfil">
+                <span id="textoPerfil">Entrar</span>
+            </a>
+            <button type="button" id="btnEditarPerfil" aria-label="Editar perfil">
+                <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+            </button>
+        </div>
+    </aside>
+
+    <main id="mainPost">
+        <!-- PESQUISA (APARECE SÓ NO CELULAR) -->
+        <div class="searchMobilePost">
+            <input type="search" id="searchMobilePost" placeholder="Buscar profissionais ou serviços...">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        </div>
+
+        <!-- PERFIL -->
+        <section class="perfilDoPost">
+            <img src="img/foto-destaque.png" alt="Foto de perfil de Guillherme Andrade">
+            <div class="nomePerfil">
+                <h1>Guillherme Andrade</h1>
+                <!-- <i>icon de verificado</i> -->
+                <p>@guillhermeeletricista223</p>
+            </div>
+        </section>
+
+        <div class="informacoPost">
+            <!-- DICAS -->
+            <aside class="dicasPost">
+                <div class="dicasTitulo">
+                    <i class="fa-regular fa-lightbulb" aria-hidden="true"></i>
+                    <h2>Dicas</h2>
+                </div>
+                <div class="dicas dica1">
+                    <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                    <p>Descreva bem o serviço para atrair mais clientes.</p>
+                </div>
+                <div class="dicas dica2">
+                    <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                    <p>Adicione fotos de qualidade do seu trabalho</p>
+                </div>
+                <div class="dicas dica3">
+                    <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                    <p>Mantenha suas informações sempre atualizadas</p>
+                </div>
+            </aside>
+
+            <!-- FORMULÁRIO DE PUBLICAÇÃO -->
+            <section class="detalhesPost">
+                <h2>Publicar Serviço</h2>
+                <p>Descreva seu serviço e adicione fotos para mostrar seu trabalho.</p>
+
+                <div class="textoDescricao">
+                    <div class="descricaoTopo">
+                        <h3>Descrição do serviço</h3>
+                        <span id="qtdCarac">0/500</span>
+                    </div>
+                    <textarea name="txtDescricao" id="txtDescricao" maxlength="500"
+                        placeholder="Ex: Montagem de guarda-roupa, instalação de prateleiras, etc."></textarea>
+                </div>
+
+                <div class="imagensPost">
+                    <h3>Fotos do trabalho</h3>
+                    <p>Adicione até 6 imagens do serviço.</p>
+                    <input type="file" id="inputFotos" accept="image/png, image/jpeg" multiple hidden>
+
+                    <div class="cardUpload">
+                        <div class="uploadFotos">
+                            <i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i>
+                            <p>Arraste as fotos ou clique para adicionar</p>
+                            <span>JPG ou PNG • até 6 imagens</span>
+                        </div>
+                        <div class="previewFotos" id="previewFotos"></div>
+                    </div>
+                </div>
+
+                <div class="btns">
+                    <button type="button" class="btnCancelar">
+                        <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
+                        Cancelar
+                    </button>
+                    <button type="button" class="btnPublicar">
+                        <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                        Publicar
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+    <script src="js/script.js"></script>
+</body>
+
+</html>
