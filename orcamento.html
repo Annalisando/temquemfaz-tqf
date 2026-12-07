@@ -1,32 +1,36 @@
-span<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-br">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tem Quem Faz - Orçamento</title>
+    <title>Tem Quem Faz</title>
+    <link rel="icon" href="img/favicon_tf.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
-<body data-protegida="true">
-    <main>
+<body class="pagina-orcamento">
+    <main id="conteudo-orcamento">
         <div class="topo-orcamento">
-            <a href="#" class="voltar-feed">
+            <a href="index.html" class="voltar-feed">
                 <i class="fa-solid fa-arrow-left"></i>
-                <span>Voltar ao Feed</span>
             </a>
 
             <h1>Solicitar Orçamento</h1>
             <p>Conte o que você precisa e receba uma proposta do profissional.</p>
         </div>
         <div class="card-profissional">
-            <img src="imgorcamento/Ellipse 1.svg" alt="Foto de Juliana Santos" class="foto-profissional">
+            <img src="img/foto-fernanda.svg" alt="Foto de Fernanda" class="foto-profissional">
             <div class="info-profissional">
                 <div class="nome-certificado">
-                    <h2>Juliana Santos</h2>
+                    <h2>Fernanda Zappolino</h2>
                     <i class="fa-solid fa-award"></i>
                 </div>
-                <p class="especialidade">Sistemas de segurança residencial</p>
+                <p class="especialidade">Pintura Residencial</p>
                 <div class="detalhes-profissionais">
                     <span><i class="fa-solid fa-location-dot"></i> São Paulo, SP</span>
                     <span><i class="fa-solid fa-star"></i> 4.9</span>
@@ -35,7 +39,7 @@ span<!DOCTYPE html>
         </div>
         <form class="form-orcamento">
             <div class="campo-form">
-                <label for="servico">Qual serviço você precisa ?</label>
+                <label for="servico">Qual serviço você precisa?</label>
                 <select name="servico" id="servico">
                     <option value="pintura">Pintura</option>
                     <option value="eletrica">Elétrica</option>
@@ -49,12 +53,12 @@ span<!DOCTYPE html>
                     placeholder="Ex: Pintura da sala e dois quartos, paredes em bom estado, sem necessidade de massa..."></textarea>
             </div>
             <div class="campo-form">
-                <label for="endereco">Onde será realizado o serviço ?</label>
+                <label for="endereco">Onde será realizado o serviço?</label>
                 <input type="text" id="endereco" name="endereco" placeholder="Endereço, bairro ou cidade">
             </div>
             <div class="linha-dupla">
                 <div class="campo-form">
-                    <label for="data">Quando você precisa do serviço ?</label>
+                    <label for="data">Quando você precisa do serviço?</label>
                     <input type="date" id="data" name="data">
                 </div>
                 <div class="campo-form">
@@ -75,17 +79,18 @@ span<!DOCTYPE html>
                 </label>
                 <input type="file" id="anexos" name="anexos" multiple accept="image/*,video/*" hidden>
             </div>
-
             <div class="campo-form">
                 <label for="complemento">Observações adicionais</label>
                 <textarea name="complemento" id="complemento" rows="3"
                     placeholder="Informações complementares, acesso ao local, restrições..."></textarea>
             </div>
-            <button type="submit" class="enviar-orca" id="btnEnviarOrca"><i class="fa-solid fa-paperclip"></i>
-                Enviar solicitação de orçamento</button>
+            <div class="campo-form">
+                <button type="submit" class="enviar-orca" id="btnEnviarOrca"><i class="fa-solid fa-paperclip"></i>
+                    Enviar solicitação de orçamento</button>
+            </div>
         </form>
     </main>
-    <script src="js/script.js"></script>
+    <script src="js/script.js" defer></script>
 </body>
 
 </html>
