@@ -1,7 +1,14 @@
 /* ==========================================
+   CONFIGURAÇÕES GLOBAIS E ROTAS
+========================================== */
+const ROTAS = {
+    CHAT: 'chat.html',
+    ORCAMENTO: 'solicitar-orcamento.html',
+    PERFIL: 'perfil.html'
+};
+
+/* ==========================================
    AUTORES (dados demonstrativos)
-   Fica no começo do arquivo, porque o bloco
-   "INTERAÇÕES DO FEED" (no final) usa isto.
 ========================================== */
 window.TQFAutores = (() => {
     const AUTORES = [
@@ -13,7 +20,7 @@ window.TQFAutores = (() => {
             localCard: 'Rio de Janeiro, RJ',
             foto: 'img/perfil-post-eletricista.png',
             verificado: true,
-            bio: 'Eletricista residencial e montadora de móveis. Há 8 anos cuidando de pequenos e grandes reparos com acabamento caprichado. Envio orçamento no mesmo dia, sem enrolação.',
+            bio: 'Eletricista residencial e montador de móveis. Há 8 anos cuidando de pequenos e grandes reparos com acabamento caprichado. Envio orçamento no mesmo dia, sem enrolação.',
             estatisticas: { publicacoes: 6, seguidores: 1500, servicos: 24 },
             servicos: ['Montagem de móveis', 'Elétrica residencial', 'Instalação e fixação', 'Pequenos reparos'],
             atendimento: {
@@ -33,7 +40,7 @@ window.TQFAutores = (() => {
             verificado: true,
             bio: 'Encanador residencial. Vazamentos, instalações e reparos hidráulicos com garantia do serviço.',
             estatisticas: { publicacoes: 8, seguidores: 132, servicos: 54 },
-            servicos: ['Reparo de vazamentos', 'Instalação de torneiras e chuveiros', 'Desentupimento', 'Troca de caixa d\'água'],
+            servicos: ['Reparo de vazamentos', 'Instalação de torneiras e chuveiros', 'Desentupimento', "Troca de caixa d'água"],
             atendimento: {
                 mapa: 'São Paulo, SP',
                 cidade: 'São Paulo, SP',
@@ -115,7 +122,6 @@ window.TQFAutores = (() => {
         }
     ];
 
-    // Se um post tiver data-post-id, ligue-o aqui ao autor. Exemplo: { '2': 'AUT-002' }
     const POSTS = {};
 
     const normalizar = (t) => String(t || '')
@@ -125,7 +131,6 @@ window.TQFAutores = (() => {
     const porId = (id) => AUTORES.find((a) => a.id === String(id || '').toUpperCase()) || null;
     const padrao = () => AUTORES[0];
 
-    // Acha o autor pelo data-post-id; se não houver, pelo nome que aparece no card
     function autorDoPost(postId, nomeCard) {
         if (postId && POSTS[postId]) return porId(POSTS[postId]);
 
@@ -141,25 +146,19 @@ window.TQFAutores = (() => {
         const dados = new URLSearchParams({ id });
         if (foto) dados.set('foto', foto);
         if (nome) dados.set('nome', nome);
-        return `perfil.html?${dados}`;
+        return `${ROTAS.PERFIL}?${dados}`;
     };
 
     return { AUTORES, porId, padrao, autorDoPost, urlPerfil };
 })();
 
 /* ==========================================
-        AVISO DE VERSÃO DEMONSTRATIVA
-   (site somente front-end, sem back-end)
+   AVISO DE VERSÃO DEMONSTRATIVA
 ========================================== */
-
-// Mensagem padrão exibida em todos os botões ainda não concluídos
 const MENSAGEM_PADRAO = 'Esta funcionalidade ainda não está disponível, pois o site está em desenvolvimento.';
-
-// Controla o tempo de exibição do aviso
 let avisoTimer = null;
 let avisoElemento = null;
 
-// Cria os estilos do aviso (assim não depende do CSS)
 function criarEstilosAviso() {
     if (document.querySelector('#estiloAvisoDemo')) return;
 
@@ -234,18 +233,13 @@ function criarEstilosAviso() {
                 top: 12px;
                 padding: 12px 14px;
             }
-            .avisoDemo strong {
-                font-size: 13px;
-            }
-            .avisoDemo p {
-                font-size: 12px;
-            }
+            .avisoDemo strong { font-size: 13px; }
+            .avisoDemo p { font-size: 12px; }
         }
     `;
     document.head.appendChild(estilo);
 }
 
-// Cria o elemento do aviso uma única vez
 function obterAviso() {
     if (avisoElemento) return avisoElemento;
 
@@ -265,29 +259,21 @@ function obterAviso() {
             '<i class="fa-solid fa-xmark" aria-hidden="true"></i>' +
         '</button>';
 
-    // Fecha ao clicar no X
     avisoElemento.querySelector('.btnFecharAviso').addEventListener('click', esconderAviso);
-
-    // Evita que cliques no aviso fechem outros menus
-    avisoElemento.addEventListener('click', (event) => {
-        event.stopPropagation();
-    });
+    avisoElemento.addEventListener('click', (event) => event.stopPropagation());
 
     document.body.appendChild(avisoElemento);
     return avisoElemento;
 }
 
-// Esconde o aviso
 function esconderAviso() {
     if (!avisoElemento) return;
     avisoElemento.classList.remove('visivel');
     clearTimeout(avisoTimer);
 }
 
-// Mostra o aviso com uma mensagem
 function mostrarAviso(mensagem = MENSAGEM_PADRAO) {
     const aviso = obterAviso();
-
     aviso.querySelector('p').textContent = mensagem;
     aviso.classList.add('visivel');
 
@@ -295,610 +281,471 @@ function mostrarAviso(mensagem = MENSAGEM_PADRAO) {
     avisoTimer = setTimeout(esconderAviso, 4500);
 }
 
-// Botões e links que ainda não têm função real
-const seletoresDemonstrativos = [
-    'button[data-requer-login]',
-    '.baixarApp',
-    '#btnEditarPerfil',
-    '.btnGoogle',
-    '.lembrarSenha a',
-    '.searchMain i',
-    '.searchMobilePost i',
-    '.inputAside i',
-    '.enviar-orca',
-    'a[href="#"]'
-].join(',');
+(() => {
+    const seletoresDemonstrativos = [
+        'button[data-requer-login]',
+        '.baixarApp',
+        '#btnEditarPerfil',
+        '.btnGoogle',
+        '.lembrarSenha a',
+        '.searchMain i',
+        '.searchMobilePost i',
+        '.inputAside i',
+        '.enviar-orca',
+        'a[href="#"]'
+    ].join(',');
 
-// Mostra o aviso ao clicar em qualquer um deles
-document.addEventListener('click', (event) => {
-    const alvo = event.target.closest(seletoresDemonstrativos);
+    document.addEventListener('click', (event) => {
+        const alvo = event.target.closest(seletoresDemonstrativos);
+        if (!alvo) return;
+        event.preventDefault();
+        mostrarAviso();
+    });
 
-    if (!alvo) return;
+    ['#searchMain', '#searchAside', '#searchMobilePost'].forEach((seletor) => {
+        const campo = document.querySelector(seletor);
+        if (!campo) return;
+        campo.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                mostrarAviso();
+            }
+        });
+    });
 
-    event.preventDefault();
-    mostrarAviso();
-});
-
-// Mostra o aviso ao pesquisar (Enter)
-['#searchMain', '#searchAside', '#searchMobilePost'].forEach((seletor) => {
-    const campo = document.querySelector(seletor);
-
-    if (!campo) return;
-
-    campo.addEventListener('keydown', (event) => {
-        if (event.key === 'Enter') {
+    const formLogin = document.querySelector('.formLogin');
+    if (formLogin) {
+        formLogin.addEventListener('submit', (event) => {
             event.preventDefault();
             mostrarAviso();
-        }
-    });
-});
-
-// Envio demonstrativo do login
-const formLogin = document.querySelector('.formLogin');
-
-if (formLogin) {
-    formLogin.addEventListener('submit', (event) => {
-        event.preventDefault();
-        mostrarAviso();
-    });
-}
-
-/* ==========================================
-                CADASTRO
-========================================== */
-
-// Seleciona os tipos de conta
-const tiposConta = document.querySelectorAll('input[name="tipoConta"]');
-
-// Seleciona as seções adicionais e o que muda conforme o tipo
-const dadosEmpresa = document.querySelector('#dadosEmpresa');
-const dadosProfissional = document.querySelector('#dadosProfissional');
-const lblEmail = document.querySelector('#lblEmail');
-const msgErroCadastro = document.querySelector('#msgErro');
-
-// Mostra ou esconde um bloco e ativa/desativa os campos dentro dele
-// (campo desativado não é validado nem enviado)
-function ativarBloco(bloco, ativo) {
-    if (!bloco) return;
-
-    bloco.hidden = !ativo;
-
-    bloco.querySelectorAll('input, textarea').forEach((campo) => {
-        campo.disabled = !ativo;
-    });
-}
-
-// Atualiza os campos conforme o tipo de conta
-function atualizarCampos() {
-    const tipoSelecionado = document.querySelector('input[name="tipoConta"]:checked');
-    const tipo = tipoSelecionado ? tipoSelecionado.value : null;
-
-    ativarBloco(dadosEmpresa, tipo === 'empresa');
-    ativarBloco(dadosProfissional, tipo === 'profissional');
-
-    if (lblEmail) {
-        lblEmail.textContent = tipo === 'empresa' ? 'E-mail da empresa' : 'E-mail';
-    }
-}
-
-tiposConta.forEach((tipo) => {
-    tipo.addEventListener('change', atualizarCampos);
-});
-
-// Estado inicial (nenhum tipo selecionado: tudo escondido e desativado)
-atualizarCampos();
-
-// Máscara do CNPJ
-const campoCnpj = document.querySelector('#txtCnpj');
-
-if (campoCnpj) {
-    campoCnpj.addEventListener('input', () => {
-        let v = campoCnpj.value.replace(/\D/g, '').slice(0, 14);
-        v = v.replace(/^(\d{2})(\d)/, '$1.$2');
-        v = v.replace(/^(\d{2})\.(\d{3})(\d)/, '$1.$2.$3');
-        v = v.replace(/\.(\d{3})(\d)/, '.$1/$2');
-        v = v.replace(/(\d{4})(\d)/, '$1-$2');
-        campoCnpj.value = v;
-    });
-}
-
-// Máscara do telefone
-const campoTelefone = document.querySelector('#telFone');
-
-if (campoTelefone) {
-    campoTelefone.addEventListener('input', () => {
-        let v = campoTelefone.value.replace(/\D/g, '').slice(0, 11);
-
-        if (v.length > 10) {
-            v = v.replace(/^(\d{2})(\d{5})(\d{0,4}).*/, '($1) $2-$3');
-        } else if (v.length > 6) {
-            v = v.replace(/^(\d{2})(\d{4})(\d{0,4}).*/, '($1) $2-$3');
-        } else if (v.length > 2) {
-            v = v.replace(/^(\d{2})(\d{0,5})/, '($1) $2');
-        } else if (v.length > 0) {
-            v = v.replace(/^(\d{0,2})/, '($1');
-        }
-
-        campoTelefone.value = v;
-    });
-}
-
-// Confere os dígitos verificadores do CNPJ
-function cnpjValido(valor) {
-    const cnpj = valor.replace(/\D/g, '');
-
-    if (cnpj.length !== 14 || /^(\d)\1+$/.test(cnpj)) return false;
-
-    const calcular = (quantidade) => {
-        const pesos = quantidade === 12
-            ? [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]
-            : [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
-        const soma = pesos.reduce((total, peso, i) => total + Number(cnpj[i]) * peso, 0);
-        const resto = soma % 11;
-        return resto < 2 ? 0 : 11 - resto;
-    };
-
-    return calcular(12) === Number(cnpj[12]) && calcular(13) === Number(cnpj[13]);
-}
-
-// Consulta o CNPJ na Receita Federal (via BrasilAPI)
-// Retorna { ok: true, dados } ou { ok: false, motivo }
-async function consultarCnpjReceita(valor) {
-    const cnpj = valor.replace(/\D/g, '');
-
-    const controle = new AbortController();
-    const limite = setTimeout(() => controle.abort(), 8000); // 8 segundos
-
-    try {
-        const resposta = await fetch(`https://brasilapi.com.br/api/cnpj/v1/${cnpj}`, {
-            signal: controle.signal
         });
-
-        if (resposta.status === 404 || resposta.status === 400) {
-            return { ok: false, motivo: 'CNPJ não encontrado na Receita Federal.' };
-        }
-
-        if (!resposta.ok) {
-            return { ok: false, motivo: 'Não foi possível consultar a Receita Federal agora. Tente novamente em instantes.' };
-        }
-
-        const dados = await resposta.json();
-
-        // 2 = ATIVA | 1 = NULA | 3 = SUSPENSA | 4 = INAPTA | 8 = BAIXADA
-        if (Number(dados.situacao_cadastral) !== 2) {
-            const situacao = dados.descricao_situacao_cadastral || 'irregular';
-            return { ok: false, motivo: `Este CNPJ está com situação "${situacao}" na Receita Federal. Só é possível cadastrar empresas ativas.` };
-        }
-
-        return { ok: true, dados };
-    } catch (erro) {
-        const motivo = erro.name === 'AbortError'
-            ? 'A consulta à Receita Federal demorou demais. Tente novamente.'
-            : 'Não foi possível consultar a Receita Federal. Verifique sua conexão e tente de novo.';
-        return { ok: false, motivo };
-    } finally {
-        clearTimeout(limite);
     }
-}
+})();
 
-// Mensagens de erro do cadastro
-function mostrarErroCadastro(texto, campo) {
-    if (!msgErroCadastro) return;
+/* ==========================================
+   CADASTRO E LOGIN (SENHA / CNPJ)
+========================================== */
+(() => {
+    const tiposConta = document.querySelectorAll('input[name="tipoConta"]');
+    const dadosEmpresa = document.querySelector('#dadosEmpresa');
+    const dadosProfissional = document.querySelector('#dadosProfissional');
+    const lblEmail = document.querySelector('#lblEmail');
+    const msgErroCadastro = document.querySelector('#msgErro');
 
-    msgErroCadastro.textContent = texto;
-    msgErroCadastro.hidden = false;
-
-    if (campo) {
-        campo.classList.add('invalido');
-        campo.focus();
+    function ativarBloco(bloco, ativo) {
+        if (!bloco) return;
+        bloco.hidden = !ativo;
+        bloco.querySelectorAll('input, textarea').forEach((campo) => {
+            campo.disabled = !ativo;
+        });
     }
-}
 
-function limparErroCadastro() {
-    if (msgErroCadastro) msgErroCadastro.hidden = true;
-
-    document.querySelectorAll('#formCadastro .invalido').forEach((campo) => {
-        campo.classList.remove('invalido');
-    });
-}
-
-// Envio demonstrativo do cadastro (valida, consulta o CNPJ e mostra o aviso padrão)
-const formCadastro = document.querySelector('#formCadastro');
-let consultandoCnpj = false;
-
-if (formCadastro) {
-    formCadastro.addEventListener('input', limparErroCadastro);
-
-    formCadastro.addEventListener('submit', async (event) => {
-        event.preventDefault();
-        if (consultandoCnpj) return; // evita cliques repetidos
-        limparErroCadastro();
-
+    function atualizarCampos() {
         const tipoSelecionado = document.querySelector('input[name="tipoConta"]:checked');
+        const tipo = tipoSelecionado ? tipoSelecionado.value : null;
 
-        if (!tipoSelecionado) {
-            mostrarErroCadastro('Escolha o tipo de conta: Cliente, Profissional ou Empresa.');
-            return;
+        ativarBloco(dadosEmpresa, tipo === 'empresa');
+        ativarBloco(dadosProfissional, tipo === 'profissional');
+
+        if (lblEmail) {
+            lblEmail.textContent = tipo === 'empresa' ? 'E-mail da empresa' : 'E-mail';
         }
-
-        if (!formCadastro.checkValidity()) {
-            formCadastro.reportValidity();
-            return;
-        }
-
-        const senha = document.querySelector('#inputSenha');
-        const confirmar = document.querySelector('#inputConfSenha');
-
-        if (senha && confirmar && senha.value !== confirmar.value) {
-            mostrarErroCadastro('As senhas não são iguais.', confirmar);
-            return;
-        }
-
-        if (tipoSelecionado.value === 'empresa' && campoCnpj) {
-            // 1º: confere os dígitos (rápido, sem internet)
-            if (!cnpjValido(campoCnpj.value)) {
-                mostrarErroCadastro('CNPJ inválido. Confira os números e tente de novo.', campoCnpj);
-                return;
-            }
-
-            // 2º: confere na Receita Federal
-            const botaoEnviar = formCadastro.querySelector('[type="submit"]');
-            const textoOriginal = botaoEnviar ? botaoEnviar.textContent : '';
-
-            consultandoCnpj = true;
-            if (botaoEnviar) {
-                botaoEnviar.disabled = true;
-                botaoEnviar.textContent = 'Verificando CNPJ...';
-            }
-
-            const resultado = await consultarCnpjReceita(campoCnpj.value);
-
-            consultandoCnpj = false;
-            if (botaoEnviar) {
-                botaoEnviar.disabled = false;
-                botaoEnviar.textContent = textoOriginal;
-            }
-
-            if (!resultado.ok) {
-                mostrarErroCadastro(resultado.motivo, campoCnpj);
-                return;
-            }
-
-            // Dados oficiais da empresa (úteis para o back-end no futuro)
-            console.log('Empresa verificada:', resultado.dados.razao_social, resultado.dados.nome_fantasia);
-        }
-
-        mostrarAviso();
-    });
-}
-
-// Botão de mostrar/ocultar senha
-document.querySelectorAll('.btnVerSenha').forEach((botao) => {
-    botao.addEventListener('click', () => {
-        const campo = botao.closest('.campoInput').querySelector('input');
-        const icone = botao.querySelector('i');
-        const mostrar = campo.type === 'password';
-
-        campo.type = mostrar ? 'text' : 'password';
-        botao.setAttribute('aria-pressed', String(mostrar));
-        botao.setAttribute('aria-label', mostrar ? 'Ocultar senha' : 'Mostrar senha');
-        icone.classList.toggle('fa-eye', !mostrar);
-        icone.classList.toggle('fa-eye-slash', mostrar);
-    });
-});
-
-/* ==========================================
-                  HOME
-           MENU LATERAL ESQUERDO
-========================================== */
-
-// Seleciona o menu lateral esquerdo
-const asideEsquerda = document.querySelector('.asideEsquerda');
-
-// Expande o menu ao passar o mouse
-if (asideEsquerda) {
-    asideEsquerda.addEventListener('mouseenter', () => {
-        asideEsquerda.classList.add('expandida');
-    });
-
-    // Recolhe o menu ao retirar o mouse
-    asideEsquerda.addEventListener('mouseleave', () => {
-        asideEsquerda.classList.remove('expandida');
-    });
-}
-
-/* ==========================================
-            MENU: PÁGINA ATUAL
-========================================== */
-
-// Identifica o nome da página atual
-const nomePagina = window.location.pathname.split('/').pop();
-
-// Marca o item correspondente à página atual
-function marcarPaginaAtual() {
-    const itensMenu = document.querySelectorAll('.menuNavegacao .itemMenu');
-
-    itensMenu.forEach((item) => {
-        const link = item.getAttribute('href');
-
-        if (!link) return;
-
-        const paginaLink = link.split('/').pop();
-
-        if (paginaLink === nomePagina) {
-            item.classList.add('ativo');
-        } else {
-            item.classList.remove('ativo');
-        }
-    });
-}
-
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', marcarPaginaAtual);
-} else {
-    marcarPaginaAtual();
-}
-
-/* ==========================================
-             PUBLICAR POST
-            PRÉ-VISUALIZAÇÃO
-========================================== */
-
-// Seleciona os elementos de publicação
-const inputFotos = document.querySelector('#inputFotos');
-const previewFotos = document.querySelector('#previewFotos');
-const cardUpload = document.querySelector('.cardUpload');
-const btnCancelar = document.querySelector('.btnCancelar');
-
-// Armazena as fotos selecionadas
-let arquivosSelecionados = [];
-
-// Atualiza o input com os arquivos selecionados
-function atualizarInputFotos() {
-    if (!inputFotos) return;
-
-    const transferencia = new DataTransfer();
-
-    arquivosSelecionados.forEach((arquivo) => {
-        transferencia.items.add(arquivo);
-    });
-
-    inputFotos.files = transferencia.files;
-}
-
-// Exibe as fotos selecionadas
-function mostrarPreviewFotos() {
-    if (!previewFotos) return;
-
-    previewFotos.innerHTML = '';
-
-    // Esconde o texto de upload quando já existem fotos
-    if (cardUpload) {
-        cardUpload.classList.toggle('temFotos', arquivosSelecionados.length > 0);
     }
 
-    arquivosSelecionados.forEach((arquivo, indice) => {
-        const container = document.createElement('div');
-        container.classList.add('fotoPreview');
+    tiposConta.forEach((tipo) => tipo.addEventListener('change', atualizarCampos));
+    atualizarCampos();
 
-        const imagem = document.createElement('img');
-        imagem.alt = 'Foto selecionada';
+    const campoCnpj = document.querySelector('#txtCnpj');
+    if (campoCnpj) {
+        campoCnpj.addEventListener('input', () => {
+            let v = campoCnpj.value.replace(/\D/g, '').slice(0, 14);
+            v = v.replace(/^(\d{2})(\d)/, '$1.$2');
+            v = v.replace(/^(\d{2})\.(\d{3})(\d)/, '$1.$2.$3');
+            v = v.replace(/\.(\d{3})(\d)/, '.$1/$2');
+            v = v.replace(/(\d{4})(\d)/, '$1-$2');
+            campoCnpj.value = v;
+        });
+    }
 
-        const leitor = new FileReader();
+    const campoTelefone = document.querySelector('#telFone');
+    if (campoTelefone) {
+        campoTelefone.addEventListener('input', () => {
+            let v = campoTelefone.value.replace(/\D/g, '').slice(0, 11);
+            if (v.length > 10) {
+                v = v.replace(/^(\d{2})(\d{5})(\d{0,4}).*/, '($1) $2-$3');
+            } else if (v.length > 6) {
+                v = v.replace(/^(\d{2})(\d{4})(\d{0,4}).*/, '($1) $2-$3');
+            } else if (v.length > 2) {
+                v = v.replace(/^(\d{2})(\d{0,5})/, '($1) $2');
+            } else if (v.length > 0) {
+                v = v.replace(/^(\d{0,2})/, '($1');
+            }
+            campoTelefone.value = v;
+        });
+    }
 
-        leitor.onload = (event) => {
-            imagem.src = event.target.result;
+    function cnpjValido(valor) {
+        const cnpj = valor.replace(/\D/g, '');
+        if (cnpj.length !== 14 || /^(\d)\1+$/.test(cnpj)) return false;
+
+        const calcular = (quantidade) => {
+            const pesos = quantidade === 12
+                ? [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]
+                : [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
+            const soma = pesos.reduce((total, peso, i) => total + Number(cnpj[i]) * peso, 0);
+            const resto = soma % 11;
+            return resto < 2 ? 0 : 11 - resto;
         };
 
-        leitor.readAsDataURL(arquivo);
+        return calcular(12) === Number(cnpj[12]) && calcular(13) === Number(cnpj[13]);
+    }
 
-        const btnRemover = document.createElement('button');
-        btnRemover.type = 'button';
-        btnRemover.classList.add('btnRemoverFoto');
-        btnRemover.innerHTML = '<i class="fa-solid fa-xmark" aria-hidden="true"></i>';
-        btnRemover.setAttribute('aria-label', 'Remover foto');
+    async function consultarCnpjReceita(valor) {
+        const cnpj = valor.replace(/\D/g, '');
+        const controle = new AbortController();
+        const limite = setTimeout(() => controle.abort(), 8000);
 
-        btnRemover.addEventListener('click', () => {
-            arquivosSelecionados.splice(indice, 1);
-            atualizarInputFotos();
-            mostrarPreviewFotos();
+        try {
+            const resposta = await fetch(`https://brasilapi.com.br/api/cnpj/v1/${cnpj}`, {
+                signal: controle.signal
+            });
+
+            if (resposta.status === 404 || resposta.status === 400) {
+                return { ok: false, motivo: 'CNPJ não encontrado na Receita Federal.' };
+            }
+            if (!resposta.ok) {
+                return { ok: false, motivo: 'Não foi possível consultar a Receita Federal agora. Tente novamente em instantes.' };
+            }
+
+            const dados = await resposta.json();
+            if (Number(dados.situacao_cadastral) !== 2) {
+                const situacao = dados.descricao_situacao_cadastral || 'irregular';
+                return { ok: false, motivo: `Este CNPJ está com situação "${situacao}" na Receita Federal. Só é possível cadastrar empresas ativas.` };
+            }
+
+            return { ok: true, dados };
+        } catch (erro) {
+            const motivo = erro.name === 'AbortError'
+                ? 'A consulta à Receita Federal demorou demais. Tente novamente.'
+                : 'Não foi possível consultar a Receita Federal. Verifique sua conexão e tente de novo.';
+            return { ok: false, motivo };
+        } finally {
+            clearTimeout(limite);
+        }
+    }
+
+    function mostrarErroCadastro(texto, campo) {
+        if (!msgErroCadastro) return;
+        msgErroCadastro.textContent = texto;
+        msgErroCadastro.hidden = false;
+        if (campo) {
+            campo.classList.add('invalido');
+            campo.focus();
+        }
+    }
+
+    function limparErroCadastro() {
+        if (msgErroCadastro) msgErroCadastro.hidden = true;
+        document.querySelectorAll('#formCadastro .invalido').forEach((campo) => {
+            campo.classList.remove('invalido');
+        });
+    }
+
+    const formCadastro = document.querySelector('#formCadastro');
+    let consultandoCnpj = false;
+
+    if (formCadastro) {
+        formCadastro.addEventListener('input', limparErroCadastro);
+        formCadastro.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            if (consultandoCnpj) return;
+            limparErroCadastro();
+
+            const tipoSelecionado = document.querySelector('input[name="tipoConta"]:checked');
+            if (!tipoSelecionado) {
+                mostrarErroCadastro('Escolha o tipo de conta: Cliente, Profissional ou Empresa.');
+                return;
+            }
+
+            if (!formCadastro.checkValidity()) {
+                formCadastro.reportValidity();
+                return;
+            }
+
+            const senha = document.querySelector('#inputSenha');
+            const confirmar = document.querySelector('#inputConfSenha');
+            if (senha && confirmar && senha.value !== confirmar.value) {
+                mostrarErroCadastro('As senhas não são iguais.', confirmar);
+                return;
+            }
+
+            if (tipoSelecionado.value === 'empresa' && campoCnpj) {
+                if (!cnpjValido(campoCnpj.value)) {
+                    mostrarErroCadastro('CNPJ inválido. Confira os números e tente de novo.', campoCnpj);
+                    return;
+                }
+
+                const botaoEnviar = formCadastro.querySelector('[type="submit"]');
+                const textoOriginal = botaoEnviar ? botaoEnviar.textContent : '';
+
+                consultandoCnpj = true;
+                if (botaoEnviar) {
+                    botaoEnviar.disabled = true;
+                    botaoEnviar.textContent = 'Verificando CNPJ...';
+                }
+
+                const resultado = await consultarCnpjReceita(campoCnpj.value);
+
+                consultandoCnpj = false;
+                if (botaoEnviar) {
+                    botaoEnviar.disabled = false;
+                    botaoEnviar.textContent = textoOriginal;
+                }
+
+                if (!resultado.ok) {
+                    mostrarErroCadastro(resultado.motivo, campoCnpj);
+                    return;
+                }
+
+                console.log('Empresa verificada:', resultado.dados.razao_social, resultado.dados.nome_fantasia);
+            }
+
+            mostrarAviso();
+        });
+    }
+
+    document.querySelectorAll('.btnVerSenha').forEach((botao) => {
+        botao.addEventListener('click', () => {
+            const campo = botao.closest('.campoInput')?.querySelector('input');
+            const icone = botao.querySelector('i');
+            if (!campo || !icone) return;
+
+            const mostrar = campo.type === 'password';
+            campo.type = mostrar ? 'text' : 'password';
+            botao.setAttribute('aria-pressed', String(mostrar));
+            botao.setAttribute('aria-label', mostrar ? 'Ocultar senha' : 'Mostrar senha');
+            icone.classList.toggle('fa-eye', !mostrar);
+            icone.classList.toggle('fa-eye-slash', mostrar);
+        });
+    });
+})();
+
+/* ==========================================
+   NAVEGAÇÃO E MENUS LATERAIS
+========================================== */
+const nomePagina = window.location.pathname.split('/').pop() || '';
+
+(() => {
+    const asideEsquerda = document.querySelector('.asideEsquerda');
+    if (asideEsquerda) {
+        asideEsquerda.addEventListener('mouseenter', () => asideEsquerda.classList.add('expandida'));
+        asideEsquerda.addEventListener('mouseleave', () => asideEsquerda.classList.remove('expandida'));
+    }
+
+    function marcarPaginaAtual() {
+        document.querySelectorAll('.menuNavegacao .itemMenu').forEach((item) => {
+            const link = item.getAttribute('href');
+            if (!link) return;
+            const paginaLink = link.split('/').pop();
+            item.classList.toggle('ativo', paginaLink === nomePagina);
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', marcarPaginaAtual);
+    } else {
+        marcarPaginaAtual();
+    }
+
+    const btnMenuTablet = document.querySelector('#btnMenuTablet');
+    const btnFecharMenuTablet = document.querySelector('#btnFecharMenuTablet');
+    const sidebarDireita = document.querySelector('.bordaDireita');
+
+    if (btnMenuTablet && btnFecharMenuTablet && sidebarDireita) {
+        const abrirSidebarDireita = () => {
+            sidebarDireita.classList.add('aberta');
+            btnMenuTablet.setAttribute('aria-expanded', 'true');
+        };
+        const fecharSidebarDireita = () => {
+            sidebarDireita.classList.remove('aberta');
+            btnMenuTablet.setAttribute('aria-expanded', 'false');
+        };
+
+        btnMenuTablet.addEventListener('click', (event) => {
+            event.stopPropagation();
+            abrirSidebarDireita();
+        });
+        btnFecharMenuTablet.addEventListener('click', (event) => {
+            event.stopPropagation();
+            fecharSidebarDireita();
+        });
+        document.addEventListener('click', (event) => {
+            if (!sidebarDireita.contains(event.target) && !btnMenuTablet.contains(event.target)) {
+                fecharSidebarDireita();
+            }
+        });
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') fecharSidebarDireita();
+        });
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 744) fecharSidebarDireita();
+        });
+    }
+})();
+
+/* ==========================================
+   PUBLICAR POST (PRÉ-VISUALIZAÇÃO)
+========================================== */
+(() => {
+    const inputFotos = document.querySelector('#inputFotos');
+    const previewFotos = document.querySelector('#previewFotos');
+    const cardUpload = document.querySelector('.cardUpload');
+    const btnCancelar = document.querySelector('.btnCancelar');
+    const btnPublicar = document.querySelector('.btnPublicar');
+    const campoDescricao = document.querySelector('#txtDescricao');
+    const qtdCarac = document.querySelector('#qtdCarac');
+
+    let arquivosSelecionados = [];
+
+    function atualizarInputFotos() {
+        if (!inputFotos) return;
+        const transferencia = new DataTransfer();
+        arquivosSelecionados.forEach((arquivo) => transferencia.items.add(arquivo));
+        inputFotos.files = transferencia.files;
+    }
+
+    function mostrarPreviewFotos() {
+        if (!previewFotos) return;
+        previewFotos.innerHTML = '';
+
+        if (cardUpload) {
+            cardUpload.classList.toggle('temFotos', arquivosSelecionados.length > 0);
+        }
+
+        arquivosSelecionados.forEach((arquivo, indice) => {
+            const container = document.createElement('div');
+            container.classList.add('fotoPreview');
+
+            const imagem = document.createElement('img');
+            imagem.alt = 'Foto selecionada';
+
+            const leitor = new FileReader();
+            leitor.onload = (event) => { imagem.src = event.target.result; };
+            leitor.readAsDataURL(arquivo);
+
+            const btnRemover = document.createElement('button');
+            btnRemover.type = 'button';
+            btnRemover.classList.add('btnRemoverFoto');
+            btnRemover.innerHTML = '<i class="fa-solid fa-xmark" aria-hidden="true"></i>';
+            btnRemover.setAttribute('aria-label', 'Remover foto');
+
+            btnRemover.addEventListener('click', () => {
+                arquivosSelecionados.splice(indice, 1);
+                atualizarInputFotos();
+                mostrarPreviewFotos();
+            });
+
+            container.append(imagem, btnRemover);
+            previewFotos.appendChild(container);
         });
 
-        container.appendChild(imagem);
-        container.appendChild(btnRemover);
-        previewFotos.appendChild(container);
-    });
-
-    // Botão para adicionar mais fotos (até 6)
-    if (arquivosSelecionados.length > 0 && arquivosSelecionados.length < 6) {
-        const btnAdicionar = document.createElement('button');
-        btnAdicionar.type = 'button';
-        btnAdicionar.classList.add('addMaisFoto');
-        btnAdicionar.innerHTML = '<i class="fa-solid fa-plus" aria-hidden="true"></i><span>Adicionar</span>';
-        previewFotos.appendChild(btnAdicionar);
-    }
-}
-
-// Adiciona as fotos selecionadas
-function adicionarFotos(arquivos) {
-    const arquivosValidos = Array.from(arquivos).filter((arquivo) => {
-        return arquivo.type === 'image/png' || arquivo.type === 'image/jpeg';
-    });
-
-    arquivosValidos.forEach((arquivo) => {
-        if (arquivosSelecionados.length < 6) {
-            arquivosSelecionados.push(arquivo);
+        if (arquivosSelecionados.length > 0 && arquivosSelecionados.length < 6) {
+            const btnAdicionar = document.createElement('button');
+            btnAdicionar.type = 'button';
+            btnAdicionar.classList.add('addMaisFoto');
+            btnAdicionar.innerHTML = '<i class="fa-solid fa-plus" aria-hidden="true"></i><span>Adicionar</span>';
+            previewFotos.appendChild(btnAdicionar);
         }
-    });
+    }
 
-    atualizarInputFotos();
-    mostrarPreviewFotos();
-}
+    function adicionarFotos(arquivos) {
+        const arquivosValidos = Array.from(arquivos).filter(
+            (arquivo) => arquivo.type === 'image/png' || arquivo.type === 'image/jpeg'
+        );
 
-// Evento de seleção de fotos
-if (inputFotos) {
-    inputFotos.addEventListener('change', (event) => {
-        adicionarFotos(event.target.files);
-    });
-}
+        arquivosValidos.forEach((arquivo) => {
+            if (arquivosSelecionados.length < 6) {
+                arquivosSelecionados.push(arquivo);
+            }
+        });
 
-// Abre o seletor de arquivos ao clicar no espaço de upload
-if (cardUpload && inputFotos) {
-    cardUpload.addEventListener('click', (event) => {
-        if (event.target.closest('.btnRemoverFoto')) return;
-
-        // Com fotos já adicionadas, só o botão "Adicionar" abre o seletor
-        if (arquivosSelecionados.length > 0 && !event.target.closest('.addMaisFoto')) return;
-
-        inputFotos.click();
-    });
-}
-
-// Permite arrastar e soltar fotos
-if (cardUpload) {
-    cardUpload.addEventListener('dragover', (event) => {
-        event.preventDefault();
-        cardUpload.classList.add('arrastando');
-    });
-
-    cardUpload.addEventListener('dragleave', () => {
-        cardUpload.classList.remove('arrastando');
-    });
-
-    cardUpload.addEventListener('drop', (event) => {
-        event.preventDefault();
-        cardUpload.classList.remove('arrastando');
-        adicionarFotos(event.dataTransfer.files);
-    });
-}
-
-// Contador de caracteres da descrição
-const campoDescricao = document.querySelector('#txtDescricao');
-const qtdCarac = document.querySelector('#qtdCarac');
-
-function atualizarContador() {
-    if (!campoDescricao || !qtdCarac) return;
-    const limite = campoDescricao.maxLength > 0 ? campoDescricao.maxLength : 500;
-    qtdCarac.textContent = campoDescricao.value.length + '/' + limite;
-}
-
-if (campoDescricao) {
-    campoDescricao.addEventListener('input', atualizarContador);
-    atualizarContador();
-}
-
-// Cancela a publicação e limpa os campos
-if (btnCancelar) {
-    btnCancelar.addEventListener('click', () => {
-        arquivosSelecionados = [];
         atualizarInputFotos();
         mostrarPreviewFotos();
+    }
 
-        if (campoDescricao) {
-            campoDescricao.value = '';
-        }
+    if (inputFotos) {
+        inputFotos.addEventListener('change', (event) => adicionarFotos(event.target.files));
+    }
 
+    if (cardUpload && inputFotos) {
+        cardUpload.addEventListener('click', (event) => {
+            if (event.target.closest('.btnRemoverFoto')) return;
+            if (arquivosSelecionados.length > 0 && !event.target.closest('.addMaisFoto')) return;
+            inputFotos.click();
+        });
+
+        cardUpload.addEventListener('dragover', (event) => {
+            event.preventDefault();
+            cardUpload.classList.add('arrastando');
+        });
+        cardUpload.addEventListener('dragleave', () => cardUpload.classList.remove('arrastando'));
+        cardUpload.addEventListener('drop', (event) => {
+            event.preventDefault();
+            cardUpload.classList.remove('arrastando');
+            adicionarFotos(event.dataTransfer.files);
+        });
+    }
+
+    function atualizarContador() {
+        if (!campoDescricao || !qtdCarac) return;
+        const limite = campoDescricao.maxLength > 0 ? campoDescricao.maxLength : 500;
+        qtdCarac.textContent = `${campoDescricao.value.length}/${limite}`;
+    }
+
+    if (campoDescricao) {
+        campoDescricao.addEventListener('input', atualizarContador);
         atualizarContador();
-    });
-}
+    }
+
+    if (btnCancelar) {
+        btnCancelar.addEventListener('click', () => {
+            arquivosSelecionados = [];
+            atualizarInputFotos();
+            mostrarPreviewFotos();
+            if (campoDescricao) campoDescricao.value = '';
+            atualizarContador();
+        });
+    }
+
+    if (btnPublicar) {
+        btnPublicar.addEventListener('click', (event) => {
+            event.preventDefault();
+            mostrarAviso();
+        });
+    }
+})();
 
 /* ==========================================
-             PUBLICAR POST
-             ENVIO DEMONSTRATIVO
+   CHAT
 ========================================== */
-
-// Seleciona o botão de publicar
-const btnPublicar = document.querySelector('.btnPublicar');
-
-// Envio demonstrativo da publicação
-if (btnPublicar) {
-    btnPublicar.addEventListener('click', (event) => {
-        event.preventDefault();
-        mostrarAviso();
-    });
-}
-
-/* ==========================================
-     HOME: MENU LATERAL DIREITO (TABLET/CELULAR)
-          BOTÃO HAMBÚRGUER E X
-========================================== */
-
-// Seleciona os elementos do menu lateral
-const btnMenuTablet = document.querySelector('#btnMenuTablet');
-const btnFecharMenuTablet = document.querySelector('#btnFecharMenuTablet');
-const sidebarDireita = document.querySelector('.bordaDireita');
-
-// Abre a barra lateral
-function abrirSidebarDireita() {
-    sidebarDireita.classList.add('aberta');
-    btnMenuTablet.setAttribute('aria-expanded', 'true');
-}
-
-// Fecha a barra lateral
-function fecharSidebarDireita() {
-    sidebarDireita.classList.remove('aberta');
-    btnMenuTablet.setAttribute('aria-expanded', 'false');
-}
-
-// Verifica se os elementos existem
-if (btnMenuTablet && btnFecharMenuTablet && sidebarDireita) {
-
-    // Abre ao clicar no botão hambúrguer
-    btnMenuTablet.addEventListener('click', (event) => {
-        event.stopPropagation();
-        abrirSidebarDireita();
-    });
-
-    // Fecha ao clicar no botão X
-    btnFecharMenuTablet.addEventListener('click', (event) => {
-        event.stopPropagation();
-        fecharSidebarDireita();
-    });
-
-    // Fecha ao clicar fora da barra lateral
-    document.addEventListener('click', (event) => {
-        const clicouNaSidebar = sidebarDireita.contains(event.target);
-        const clicouNoBotao = btnMenuTablet.contains(event.target);
-
-        if (!clicouNaSidebar && !clicouNoBotao) {
-            fecharSidebarDireita();
-        }
-    });
-
-    // Fecha ao pressionar ESC
-    document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') {
-            fecharSidebarDireita();
-        }
-    });
-
-    // Fecha ao ir para a resolução de desktop
-    window.addEventListener('resize', () => {
-        if (window.innerWidth > 744) {
-            fecharSidebarDireita();
-        }
-    });
-}
-
-/*================================================
-                    CHAT
-================================================*/
 document.addEventListener("DOMContentLoaded", () => {
-    // Só roda na página do chat (nas outras páginas não existe .chat-container)
     if (!document.querySelector(".chat-container")) return;
 
-    const URL_PAGINA_PERFIL = "perfil.html";
-    // v5: muda a chave para as conversas de exemplo novas aparecerem (o localStorage antigo seria reaproveitado)
-    const CHAVE_HISTORICOS = "temQuemFaz_chats_por_id_v6";
+    const CHAVE_HISTORICOS = "temQuemFaz_chats_por_id_v4";
     const CHAVE_CONFIGS = "temQuemFaz_config_chat_v4";
     const CHAVE_PERFIL_SELECIONADO = "temQuemFaz_profissional_selecionado";
+    const CHAVE_CONTATOS_EXTRA = "temQuemFaz_contatos_extra_v4";
+    const CHAVE_CONTATOS_OCULTOS = "temQuemFaz_contatos_ocultos_v4";
+    const CHAVE_PERFIS_SISTEMA = "temQuemFaz_perfis_sistema";
 
     const listaContatosEl = document.querySelector(".lista-contatos");
+    const barraLatContatos = document.querySelector(".barraLat-contatos");
+    const areaChatEl = document.querySelector(".area-chat");
     const inputBusca = document.getElementById("busca-ctt");
-    const formChat = document.getElementById("form-chat");
+    const formChat = document.getElementById("form-chat") || document.querySelector(".form-chat");
     const campoMsg = document.getElementById("campo-msg");
     const inputAnexo = document.getElementById("anexo-chat");
-    const areaMensagens = document.getElementById("mensagens-chat");
+    const areaMensagens = document.getElementById("mensagens-chat") || document.querySelector(".mensagens-chat");
 
     const previaMidiaChat = document.getElementById("previa-midia-chat");
     const btnFecharPrevia = document.getElementById("btn-fechar-previa");
@@ -924,38 +771,15 @@ document.addEventListener("DOMContentLoaded", () => {
     const topoNome = document.getElementById("topo-nome");
     const topoProf = document.getElementById("topo-prof");
     const topoStatus = document.getElementById("topo-status");
-
-    const btnConfig = document.getElementById("btn-config-chat");
-    const painelConfig = document.getElementById("painel-config-chat");
-    const cfgConfirmarApagar = document.getElementById("cfg-confirmar-apagar");
-    const cfgEnterEnvia = document.getElementById("cfg-enter-envia");
-    const cfgAvisoServico = document.getElementById("cfg-aviso-servico");
+    const btnConfigLegado = document.getElementById("btn-config-chat");
+    const painelConfigLegado = document.getElementById("painel-config-chat");
 
     const radioConversa = document.getElementById("ver-conversa");
     const radioContatos = document.getElementById("ver-contatos");
     const btnVoltar = document.getElementById("btn-voltar-contatos");
 
-    const DIRETORIO_PERFIS = {
-        "PRF-001": { nome: "Fernanda Zappolino", profissao: "Pintura Residencial", localizacao: "São Paulo, SP", foto: "imgchat/foto de perfil.svg", isOnline: true },
-        "PRF-002": { nome: "Carlos Mendes", profissao: "Encanação Residencial", localizacao: "São Paulo, SP", foto: "imgchat/foto de perfil(1).svg", isOnline: false },
-        "PRF-003": { nome: "Vânia Costa", profissao: "Encanação Residencial", localizacao: "São Paulo, SP", foto: "imgchat/foto de perfil(2).svg", isOnline: false },
-        "PRF-004": { nome: "Ricardo Silva", profissao: "Elétrica Residencial", localizacao: "São Paulo, SP", foto: "imgchat/foto de perfil(3).svg", isOnline: true },
-        "PRF-005": { nome: "Patrícia Oliveira", profissao: "Organização de Interiores", localizacao: "São Paulo, SP", foto: "imgchat/foto de perfil(4).svg", isOnline: true },
-        "PRF-006": { nome: "Roberto Almeida", profissao: "Marceneiro", localizacao: "São Paulo, SP", foto: "imgchat/foto de perfil(5).svg", isOnline: false },
-        "PRF-007": { nome: "Camila Rodrigues", profissao: "Automação Residencial", localizacao: "São Paulo, SP", foto: "imgchat/foto de perfil(6).svg", isOnline: true },
-        "PRF-008": { nome: "Isabela Dias", profissao: "Manutenção Preventiva", localizacao: "São Paulo, SP", foto: "imgchat/foto de perfil(7).svg", isOnline: false }
-    };
-
-    // Escapa texto antes de colocar em innerHTML (evita injeção de HTML vinda do localStorage)
-    function esc(valor) {
-        return String(valor ?? "").replace(/[&<>"']/g, (c) => ({
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#39;"
-        }[c]));
-    }
+    if (btnConfigLegado) btnConfigLegado.remove();
+    if (painelConfigLegado) painelConfigLegado.remove();
 
     function lerJSON(chave, padrao) {
         try {
@@ -974,6 +798,69 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    function escaparHTML(valor) {
+        return String(valor ?? "").replace(/[&<>"']/g, (c) => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        }[c]));
+    }
+
+    function normalizarIdNumerico(valor) {
+        const limpo = String(valor ?? "").replace(/\D+/g, "");
+        return /^\d{4,}$/.test(limpo) ? limpo : "";
+    }
+
+    const DIRETORIO_PERFIS = {
+        "PRF-001": { idNumerico: "10000000001", nome: "Fernanda Zappolino", profissao: "Pintura Residencial", localizacao: "São Paulo, SP", foto: "imgchat/foto de perfil.svg", isOnline: true },
+        "PRF-002": { idNumerico: "10000000002", nome: "Carlos Mendes", profissao: "Encanação Residencial", localizacao: "São Paulo, SP", foto: "imgchat/foto de perfil(1).svg", isOnline: false },
+        "PRF-003": { idNumerico: "10000000003", nome: "Vânia Costa", profissao: "Encanação Residencial", localizacao: "São Paulo, SP", foto: "imgchat/foto de perfil(2).svg", isOnline: false },
+        "PRF-004": { idNumerico: "10000000004", nome: "Ricardo Silva", profissao: "Elétrica Residencial", localizacao: "São Paulo, SP", foto: "imgchat/foto de perfil(3).svg", isOnline: true },
+        "PRF-005": { idNumerico: "10000000005", nome: "Patrícia Oliveira", profissao: "Organização de Interiores", localizacao: "São Paulo, SP", foto: "imgchat/foto de perfil(4).svg", isOnline: true },
+        "PRF-006": { idNumerico: "10000000006", nome: "Roberto Almeida", profissao: "Marceneiro", localizacao: "São Paulo, SP", foto: "imgchat/foto de perfil(5).svg", isOnline: false },
+        "PRF-007": { idNumerico: "10000000007", nome: "Camila Rodrigues", profissao: "Automação Residencial", localizacao: "São Paulo, SP", foto: "imgchat/foto de perfil(6).svg", isOnline: true },
+        "PRF-008": { idNumerico: "10000000008", nome: "Isabela Dias", profissao: "Manutenção Preventiva", localizacao: "São Paulo, SP", foto: "imgchat/foto de perfil(7).svg", isOnline: false }
+    };
+
+    const ORDEM_BASE = ["PRF-001", "PRF-002", "PRF-003", "PRF-004", "PRF-005", "PRF-006", "PRF-007", "PRF-008"];
+
+    function obterDiretorioCompleto() {
+        const mapa = {};
+
+        Object.entries(DIRETORIO_PERFIS).forEach(([chave, perfil]) => {
+            const idNum = normalizarIdNumerico(perfil.idNumerico || chave);
+            const dados = { ...perfil, idPerfil: chave.toUpperCase(), idNumerico: idNum || perfil.idNumerico || "" };
+            mapa[chave.toUpperCase()] = dados;
+            if (idNum) mapa[idNum] = dados;
+        });
+
+        const sistema = lerJSON(CHAVE_PERFIS_SISTEMA, {});
+        if (sistema && typeof sistema === "object") {
+            const entradas = Array.isArray(sistema) ? sistema.map((v, i) => [String(i), v]) : Object.entries(sistema);
+            entradas.forEach(([chave, item]) => {
+                if (!item || typeof item !== "object") return;
+                const idNum = normalizarIdNumerico(item.idNumerico || item.id || item.codigo || item.userId || item.perfilId || chave);
+                const idChave = idNum || String(chave).trim().toUpperCase();
+                if (!idChave) return;
+                const dados = {
+                    idPerfil: idChave,
+                    idNumerico: idNum || "",
+                    nome: item.nome || item.name || `Usuário ${idChave}`,
+                    profissao: item.profissao || item.especialidade || item.servico || "Prestação de Serviço",
+                    localizacao: item.localizacao || item.cidade || "São Paulo, SP",
+                    foto: item.foto || item.avatar || "imgchat/foto de perfil.svg",
+                    isOnline: Boolean(item.isOnline ?? item.online ?? false)
+                };
+                mapa[idChave] = dados;
+                if (idNum) mapa[idNum] = dados;
+            });
+        }
+
+        return mapa;
+    }
+
     let configs = {
         confirmarApagar: true,
         enterEnvia: true,
@@ -982,9 +869,108 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     let historicos = lerJSON(CHAVE_HISTORICOS, {});
+    let contatosExtra = lerJSON(CHAVE_CONTATOS_EXTRA, []);
+    let contatosOcultos = lerJSON(CHAVE_CONTATOS_OCULTOS, []);
+
     let contatoAtual = null;
     let alvoContextoId = null;
     let midiaPendente = null;
+
+    function atualizarBotaoEnviar() {
+        const btnEnviar = document.getElementById("btn-enviar-msg");
+        if (!btnEnviar) return;
+        btnEnviar.disabled = !(campoMsg?.value.trim() || midiaPendente);
+    }
+
+    if (!document.getElementById("estiloEnviarMsg")) {
+        const estiloEnviar = document.createElement("style");
+        estiloEnviar.id = "estiloEnviarMsg";
+        estiloEnviar.textContent = `.btn-enviar-msg:disabled { opacity: 0.45; cursor: not-allowed; }`;
+        document.head.appendChild(estiloEnviar);
+    }
+
+    function criarBotaoSolicitarOrcamento() {
+        if (!formChat || document.getElementById("btn-solicitar-orcamento")) return;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.id = "btn-solicitar-orcamento";
+        btn.className = "btn-solicitar-orcamento";
+        btn.title = "Solicitar orçamento";
+        btn.setAttribute("aria-label", "Solicitar orçamento");
+        btn.innerHTML = `<i class="fa-solid fa-file-lines" aria-hidden="true"></i><span>Solicitar orçamento</span>`;
+
+        btn.addEventListener("click", () => {
+            if (contatoAtual) gravarJSON(CHAVE_PERFIL_SELECIONADO, contatoAtual);
+            window.location.href = ROTAS.ORCAMENTO;
+        });
+
+        const labelAnexo = inputAnexo
+            ? formChat.querySelector(`label[for="${inputAnexo.id}"]`) || inputAnexo.closest("label")
+            : null;
+
+        if (labelAnexo && labelAnexo.parentNode === formChat) {
+            labelAnexo.insertAdjacentElement("afterend", btn);
+        } else if (inputAnexo && inputAnexo.parentNode === formChat) {
+            inputAnexo.insertAdjacentElement("afterend", btn);
+        } else if (campoMsg && campoMsg.parentNode === formChat) {
+            campoMsg.insertAdjacentElement("afterend", btn);
+        } else {
+            formChat.appendChild(btn);
+        }
+    }
+
+    criarBotaoSolicitarOrcamento();
+
+    const acoesPreviaMidia = document.createElement("div");
+    acoesPreviaMidia.className = "acoes-previa-midia";
+    acoesPreviaMidia.innerHTML = `
+        <button type="button" class="btn-previa-acao cancelar" id="btn-cancelar-previa">Cancelar</button>
+        <button type="button" class="btn-previa-acao enviar" id="btn-enviar-previa">
+            <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Enviar
+        </button>
+    `;
+    const caixaPrevia = previaMidiaChat?.querySelector(".caixa-previa-midia") || previaMidiaChat;
+    if (caixaPrevia) caixaPrevia.appendChild(acoesPreviaMidia);
+
+    const btnCancelarPrevia = document.getElementById("btn-cancelar-previa");
+    const btnEnviarPrevia = document.getElementById("btn-enviar-previa");
+
+    const avisoVazioAside = document.createElement("div");
+    avisoVazioAside.className = "aviso-sem-conversas-aside";
+    avisoVazioAside.hidden = true;
+    avisoVazioAside.innerHTML = `
+        <div class="conteudo-aviso-vazio">
+            <div class="icone-aviso-vazio"><i class="fa-regular fa-comments" aria-hidden="true"></i></div>
+            <h3>Sem conversas por aqui</h3>
+            <p>Nenhuma conversa ativa no momento.</p>
+            <span>Use o botão + para iniciar uma conversa com seus contatos.</span>
+        </div>
+    `;
+    barraLatContatos?.insertBefore(avisoVazioAside, listaContatosEl ? listaContatosEl.nextSibling : null);
+
+    const avisoVazioSection = document.createElement("div");
+    avisoVazioSection.className = "aviso-sem-conversas-section";
+    avisoVazioSection.hidden = true;
+    avisoVazioSection.innerHTML = `
+        <div class="conteudo-aviso-vazio">
+            <div class="icone-aviso-vazio"><i class="fa-regular fa-paper-plane" aria-hidden="true"></i></div>
+            <h3>Nenhuma conversa ativa</h3>
+            <p>Todas as conversas foram removidas da lista.</p>
+            <span>Adicione ou reative um contato no botão + para iniciar uma conversa.</span>
+        </div>
+    `;
+    if (areaChatEl) {
+        if (formChat && formChat.parentNode === areaChatEl) {
+            areaChatEl.insertBefore(avisoVazioSection, formChat);
+        } else {
+            areaChatEl.appendChild(avisoVazioSection);
+        }
+    }
+
+    const listaContatosPainelEl = document.createElement("div");
+    listaContatosPainelEl.className = "lista-contatos-painel";
+    if (painelAdcContato) painelAdcContato.appendChild(listaContatosPainelEl);
 
     const menuPerfil = document.createElement("div");
     menuPerfil.className = "menu-contexto-chat";
@@ -996,8 +982,8 @@ document.addEventListener("DOMContentLoaded", () => {
     menuConversa.className = "menu-contexto-chat";
     menuConversa.hidden = true;
     menuConversa.innerHTML = `
+        <button type="button" class="acao-menu-chat" id="acao-limpar-conversa">Limpar conversa</button>
         <button type="button" class="acao-menu-chat perigo" id="acao-apagar-conversa">Apagar conversa</button>
-        <button type="button" class="acao-menu-chat perigo" id="acao-apagar-contato">Apagar contato</button>
     `;
     document.body.appendChild(menuConversa);
 
@@ -1009,44 +995,57 @@ document.addEventListener("DOMContentLoaded", () => {
     function abrirMenuEm(menu, x, y) {
         fecharMenus();
         menu.hidden = false;
-        const maxX = window.innerWidth - (menu.offsetWidth || 170) - 10;
-        const maxY = window.innerHeight - (menu.offsetHeight || 70) - 10;
+        const maxX = window.innerWidth - (menu.offsetWidth || 175) - 10;
+        const maxY = window.innerHeight - (menu.offsetHeight || 80) - 10;
         menu.style.left = `${Math.max(10, Math.min(x, maxX))}px`;
         menu.style.top = `${Math.max(10, Math.min(y, maxY))}px`;
     }
 
+    function irParaPerfilAtual() {
+        if (!contatoAtual) return;
+        gravarJSON(CHAVE_PERFIL_SELECIONADO, contatoAtual);
+        window.location.href = ROTAS.PERFIL;
+    }
+
     function abrirImagemAmpliada(src, alt = "Imagem ampliada") {
-        if (!modalVisualizador || !corpoVisualizador) return;
+        if (!modalVisualizador || !corpoVisualizador || !src) return;
         if (btnImprimirDoc) btnImprimirDoc.hidden = true;
         if (tituloVisualizador) tituloVisualizador.textContent = alt;
-        corpoVisualizador.innerHTML = `<img src="${esc(src)}" alt="${esc(alt)}" class="imagem-ampliada-full">`;
+
+        corpoVisualizador.innerHTML = "";
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = alt;
+        img.className = "imagem-ampliada-full";
+        corpoVisualizador.appendChild(img);
+
         modalVisualizador.hidden = false;
     }
 
     function abrirDocumentoOrcamento(doc, profissionalNome) {
         if (!modalVisualizador || !corpoVisualizador || !doc) return;
         if (btnImprimirDoc) btnImprimirDoc.hidden = false;
-        if (tituloVisualizador) tituloVisualizador.textContent = `Documento de Solicitação — ${profissionalNome || "Profissional"}`;
+        if (tituloVisualizador) {
+            tituloVisualizador.textContent = `Documento de Solicitação — ${profissionalNome || "Profissional"}`;
+        }
 
         const linhasCampos = Array.isArray(doc.campos)
-            ? doc.campos.map((c) => `<p><strong>${esc(c.rotulo)}:</strong> ${esc(c.valor)}</p>`).join("")
+            ? doc.campos.map((c) => `<p><strong>${escaparHTML(c.rotulo)}:</strong> ${escaparHTML(c.valor)}</p>`).join("")
             : "";
 
         const midiasHtml = Array.isArray(doc.midias) && doc.midias.length
-            ? `<div class="galeria-doc-midias">${doc.midias
-                  .map((m) =>
-                      (m.tipo || "").startsWith("video/")
-                          ? `<video src="${esc(m.dataUrl)}" controls></video>`
-                          : `<img src="${esc(m.dataUrl)}" alt="${esc(m.nome || "Foto do serviço")}" class="img-doc-ampliavel">`
-                  )
-                  .join("")}</div>`
+            ? `<div class="galeria-doc-midias">${doc.midias.map((m) =>
+                (m.tipo || "").startsWith("video/")
+                    ? `<video src="${escaparHTML(m.dataUrl)}" controls></video>`
+                    : `<img src="${escaparHTML(m.dataUrl)}" alt="${escaparHTML(m.nome || "Foto do serviço")}" class="img-doc-ampliavel">`
+            ).join("")}</div>`
             : "";
 
         corpoVisualizador.innerHTML = `
             <div class="documento-orcamento-folha">
-                <h4>Solicitação de Serviço e Orçamento (${esc(doc.idDoc || "DOC")})</h4>
-                <p><strong>Data prevista do serviço:</strong> ${esc(doc.dataServico || "-")}</p>
-                <p><strong>Horário:</strong> ${esc(doc.horarioServico || "-")}</p>
+                <h4>Solicitação de Serviço e Orçamento (${escaparHTML(doc.idDoc || "DOC")})</h4>
+                <p><strong>Data prevista do serviço:</strong> ${escaparHTML(doc.dataServico || "-")}</p>
+                <p><strong>Horário:</strong> ${escaparHTML(doc.horarioServico || "-")}</p>
                 ${linhasCampos}
                 ${midiasHtml}
             </div>
@@ -1073,6 +1072,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (e.key === "Escape") {
             fecharVisualizador();
             fecharMenus();
+            if (midiaPendente) limparPreviaMidia();
         }
     });
 
@@ -1082,10 +1082,14 @@ document.addEventListener("DOMContentLoaded", () => {
         if (conteudoPreviaMidia) conteudoPreviaMidia.innerHTML = "";
         if (legendaPreviaMidia) legendaPreviaMidia.textContent = "";
         if (previaMidiaChat) previaMidiaChat.hidden = true;
-        if (typeof atualizarBotaoEnviar === "function") atualizarBotaoEnviar();
+        atualizarBotaoEnviar();
     }
 
     btnFecharPrevia?.addEventListener("click", limparPreviaMidia);
+    btnCancelarPrevia?.addEventListener("click", limparPreviaMidia);
+    btnEnviarPrevia?.addEventListener("click", () => {
+        if (midiaPendente) enviarMensagem();
+    });
 
     inputAnexo?.addEventListener("change", () => {
         const arquivo = inputAnexo.files?.[0];
@@ -1115,10 +1119,10 @@ document.addEventListener("DOMContentLoaded", () => {
                     img.alt = arquivo.name;
                     conteudoPreviaMidia.appendChild(img);
                 }
-                legendaPreviaMidia.textContent = `${arquivo.name} — clique em enviar ou aperte Enter`;
+                legendaPreviaMidia.textContent = arquivo.name;
                 previaMidiaChat.hidden = false;
             }
-            if (typeof atualizarBotaoEnviar === "function") atualizarBotaoEnviar();
+            atualizarBotaoEnviar();
         };
         reader.readAsDataURL(arquivo);
     });
@@ -1141,28 +1145,134 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function rolarFim() {
-        if (areaMensagens) {
-            areaMensagens.scrollTop = areaMensagens.scrollHeight;
-        }
+        if (areaMensagens) areaMensagens.scrollTop = areaMensagens.scrollHeight;
+    }
+
+    function obterChaveHistorico(contato) {
+        return contato?.idPerfil || contato?.id || contato?.idNumerico || "";
     }
 
     function obterHistorico(contato) {
-        if (!historicos[contato.id]) {
+        const chave = obterChaveHistorico(contato);
+        if (!chave) return [];
+        if (!historicos[chave]) {
             if (contato.ehPrimeiro) {
-                // Conversa de exemplo igual ao design
                 const ontem = Date.now() - 24 * 60 * 60 * 1000;
-                historicos[contato.id] = [
-                    { tipo: "enviada", texto: "Olá! Gostaria de saber se você pode fazer a pintura de um apartamento de 2 quartos.", timestamp: ontem },
-                    { tipo: "recebida", foto: contato.foto, nome: contato.nome, texto: "Olá! Sim, consigo. Posso analisar as fotos e passar uma estimativa.", timestamp: ontem + 60000 },
-                    { tipo: "enviada", texto: "Perfeito. Vou enviar algumas fotos do ambiente.", timestamp: ontem + 120000 },
-                    { tipo: "orcamento", documento: null, timestamp: ontem + 180000 }
+                historicos[chave] = [
+                    { tipo: "enviada", texto: "Olá! Gostaria de saber se você pode fazer uma pintura residencial.", timestamp: ontem },
+                    { tipo: "recebida", foto: contato.foto, nome: contato.nome, texto: "Olá! Sim, consigo. Pode me enviar fotos ou detalhes do ambiente.", timestamp: ontem + 60000 }
                 ];
             } else {
-                historicos[contato.id] = [];
+                historicos[chave] = [];
             }
             gravarJSON(CHAVE_HISTORICOS, historicos);
         }
-        return historicos[contato.id];
+        return historicos[chave];
+    }
+
+    function estaAtivoNaLista(idPerfil, idNumerico = "") {
+        const card = listaContatosEl?.querySelector(
+            `.card-contato[data-id-perfil="${idPerfil}"]${idNumerico ? `, .card-contato[data-id-numerico="${idNumerico}"]` : ""}`
+        );
+        return Boolean(card && card.dataset.oculto !== "1" && card.style.display !== "none");
+    }
+
+    function renderizarListaContatosNoPainel() {
+        if (!listaContatosPainelEl) return;
+        const dir = obterDiretorioCompleto();
+        const idsDisponiveis = Array.from(new Set([...ORDEM_BASE, ...contatosExtra]));
+
+        const ativosHtml = [];
+        const inativosHtml = [];
+
+        idsDisponiveis.forEach((idChave) => {
+            const info = dir[idChave] || dir[String(idChave).toUpperCase()];
+            if (!info) return;
+            const idPerfil = info.idPerfil || String(idChave).toUpperCase();
+            const idNum = info.idNumerico || normalizarIdNumerico(idChave) || "";
+            const ativo = estaAtivoNaLista(idPerfil, idNum);
+
+            if (ativo) {
+                ativosHtml.push(`
+                    <div class="item-contato-painel ativo-item" data-id-alvo="${escaparHTML(idPerfil)}">
+                        <img src="${escaparHTML(info.foto)}" alt="${escaparHTML(info.nome)}">
+                        <div class="info-contato-painel">
+                            <strong>${escaparHTML(info.nome)}</strong>
+                            <span>${escaparHTML(info.profissao)}</span>
+                        </div>
+                        <span class="tag-status-painel adicionada">Na conversa</span>
+                    </div>
+                `);
+            } else {
+                inativosHtml.push(`
+                    <button type="button" class="item-contato-painel inativo-item" data-id-alvo="${escaparHTML(idPerfil)}">
+                        <img src="${escaparHTML(info.foto)}" alt="${escaparHTML(info.nome)}">
+                        <div class="info-contato-painel">
+                            <strong>${escaparHTML(info.nome)}</strong>
+                            <span>${escaparHTML(info.profissao)}</span>
+                        </div>
+                        <span class="tag-status-painel iniciar">Iniciar chat</span>
+                    </button>
+                `);
+            }
+        });
+
+        listaContatosPainelEl.innerHTML = `
+            <div class="grupo-painel-contatos">
+                <span class="titulo-grupo-painel">Contatos inativos (${inativosHtml.length})</span>
+                ${inativosHtml.length ? inativosHtml.join("") : `<p class="vazio-grupo-painel">Todos os contatos já estão nas conversas ativas.</p>`}
+            </div>
+            <div class="grupo-painel-contatos">
+                <span class="titulo-grupo-painel">Conversas ativas (${ativosHtml.length})</span>
+                ${ativosHtml.length ? ativosHtml.join("") : `<p class="vazio-grupo-painel">Nenhuma conversa ativa.</p>`}
+            </div>
+        `;
+
+        listaContatosPainelEl.querySelectorAll(".inativo-item").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const idAlvo = btn.dataset.idAlvo;
+                if (idAlvo) {
+                    ativarContatoNaConversa(idAlvo, true);
+                    if (painelAdcContato) painelAdcContato.hidden = true;
+                }
+            });
+        });
+    }
+
+    function mostrarAreaConversaNormal() {
+        areaChatEl?.classList.remove("sem-conversas");
+        if (listaContatosEl) listaContatosEl.hidden = false;
+        if (avisoVazioAside) avisoVazioAside.hidden = true;
+        if (topoChat) { topoChat.hidden = false; topoChat.style.display = ""; }
+        if (areaMensagens) { areaMensagens.hidden = false; areaMensagens.style.display = ""; }
+        if (formChat) { formChat.hidden = false; formChat.style.display = ""; }
+        if (avisoVazioSection) avisoVazioSection.hidden = true;
+        if (topoStatus) { topoStatus.hidden = false; topoStatus.style.display = ""; }
+    }
+
+    function ativarEstadoSemConversas() {
+        contatoAtual = null;
+        limparPreviaMidia();
+        areaChatEl?.classList.add("sem-conversas");
+
+        if (listaContatosEl) listaContatosEl.hidden = true;
+        if (avisoVazioAside) avisoVazioAside.hidden = false;
+        if (topoChat) { topoChat.hidden = true; topoChat.style.display = "none"; }
+        if (areaMensagens) { areaMensagens.hidden = true; areaMensagens.style.display = "none"; }
+        if (formChat) { formChat.hidden = true; formChat.style.display = "none"; }
+        if (avisoVazioSection) avisoVazioSection.hidden = false;
+
+        if (topoFoto) { topoFoto.removeAttribute("src"); topoFoto.alt = ""; }
+        if (topoNome) topoNome.textContent = "";
+        if (topoProf) topoProf.innerHTML = "";
+        if (topoStatus) {
+            topoStatus.className = "";
+            topoStatus.innerHTML = "";
+            topoStatus.hidden = true;
+            topoStatus.style.display = "none";
+        }
+        if (areaMensagens) areaMensagens.innerHTML = "";
+        renderizarListaContatosNoPainel();
     }
 
     function renderizarConversa() {
@@ -1237,18 +1347,16 @@ document.addEventListener("DOMContentLoaded", () => {
                 areaMensagens.appendChild(div);
             } else if (m.tipo === "orcamento") {
                 const div = document.createElement("div");
-                div.className = "status-orcamento" + (m.documento ? " clicavel-documento" : "");
-                div.innerHTML = m.documento
-                    ? `
+                div.className = "status-orcamento clicavel-documento";
+                div.title = "Clique para abrir o documento da solicitação";
+                div.innerHTML = `
                     <div style="display:flex;align-items:center;gap:8px;">
-                        <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
+                        <i class="fa-solid fa-file" aria-hidden="true"></i>
                         <p>Solicitação de orçamento enviada.</p>
                     </div>
                     <span class="subtexto-documento">Clique para visualizar documento / PDF</span>
-                `
-                    : `<i class="fa-solid fa-file-lines" aria-hidden="true"></i><p>Solicitação de orçamento enviada.</p>`;
+                `;
                 if (m.documento) {
-                    div.title = "Clique para abrir o documento da solicitação";
                     div.addEventListener("click", () => abrirDocumentoOrcamento(m.documento, contatoAtual.nome));
                 }
                 areaMensagens.appendChild(div);
@@ -1260,9 +1368,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function lerDadosCard(li, idx) {
         const idPerfil = (li.dataset.idPerfil || `PRF-${String(idx + 1).padStart(3, "0")}`).toUpperCase();
+        const idNumerico = normalizarIdNumerico(li.dataset.idNumerico || DIRETORIO_PERFIS[idPerfil]?.idNumerico || "");
         const nome = li.querySelector(".nome-contato")?.textContent.trim() || `Profissional ${idx + 1}`;
-
-        // Pega só a profissão, sem o trecho da localização
         const profEl = li.querySelector(".prof-contato");
         let profTexto = "Prestação de Serviço";
         if (profEl) {
@@ -1270,13 +1377,13 @@ document.addEventListener("DOMContentLoaded", () => {
             clone.querySelector(".localizacao-ctt")?.remove();
             profTexto = clone.textContent.trim() || profTexto;
         }
-
         const img = li.querySelector("img");
         const isOnline = Boolean(li.querySelector(".status-online"));
 
         return {
-            id: li.dataset.contatoId || `${idPerfil}-${idx}`,
+            id: li.dataset.contatoId || idPerfil,
             idPerfil,
+            idNumerico,
             nome,
             profissao: profTexto,
             localizacao: "São Paulo, SP",
@@ -1292,6 +1399,8 @@ document.addEventListener("DOMContentLoaded", () => {
         const idx = todosCards.indexOf(li);
         if (idx === -1) return;
 
+        mostrarAreaConversaNormal();
+
         todosCards.forEach((c) => c.classList.remove("ativo"));
         li.classList.add("ativo");
 
@@ -1299,13 +1408,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (topoNome) topoNome.textContent = contatoAtual.nome;
         if (topoProf) {
-            topoProf.innerHTML = `${esc(contatoAtual.profissao)} <span class="localizacao-ctt"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> ${esc(contatoAtual.localizacao)}</span>`;
+            topoProf.innerHTML = `${escaparHTML(contatoAtual.profissao)} <span class="localizacao-ctt"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> ${escaparHTML(contatoAtual.localizacao)}</span>`;
         }
         if (topoFoto) {
             topoFoto.src = contatoAtual.foto;
             topoFoto.alt = contatoAtual.alt;
         }
         if (topoStatus) {
+            topoStatus.hidden = false;
             topoStatus.className = contatoAtual.isOnline ? "status-online-section" : "status-offline-section";
             topoStatus.innerHTML = `<i class="fa-solid fa-circle" aria-hidden="true"></i> ${contatoAtual.isOnline ? "Online" : "Offline"}`;
         }
@@ -1339,35 +1449,130 @@ document.addEventListener("DOMContentLoaded", () => {
         li.addEventListener("contextmenu", (e) => {
             e.preventDefault();
             selecionarCard(li, false);
-            alvoContextoId = contatoAtual?.id || null;
+            alvoContextoId = li.dataset.idPerfil || li.dataset.contatoId || li.dataset.idNumerico || null;
             abrirMenuEm(menuConversa, e.clientX, e.clientY);
         });
     }
 
+    function criarCardExtra(chaveId, info) {
+        const idPerfil = (info.idPerfil || String(chaveId)).toUpperCase();
+        const idNum = normalizarIdNumerico(info.idNumerico || chaveId);
+        const li = document.createElement("li");
+        li.className = "card-contato";
+        li.dataset.idPerfil = idPerfil;
+        if (idNum) li.dataset.idNumerico = idNum;
+        li.dataset.contatoId = idPerfil;
+        li.dataset.extra = "1";
+
+        const clsStatus = info.isOnline ? "status-online" : "status-offline";
+        const txtStatus = info.isOnline ? "Online" : "Offline";
+
+        li.innerHTML = `
+            <label for="ver-conversa" class="label-contato" tabindex="0">
+                <img src="${escaparHTML(info.foto || "imgchat/foto de perfil.svg")}" alt="Foto de ${escaparHTML(info.nome)}">
+                <div class="info-contato">
+                    <h3 class="nome-contato">${escaparHTML(info.nome)}</h3>
+                    <p class="prof-contato">${escaparHTML(info.profissao || "Prestação de Serviço")} <span class="localizacao-ctt"><i
+                                class="fa-solid fa-location-dot" aria-hidden="true"></i> ${escaparHTML(info.localizacao || "São Paulo, SP")}</span></p>
+                </div>
+                <span class="${clsStatus}"><i class="fa-solid fa-circle" aria-hidden="true"></i> ${txtStatus}</span>
+            </label>
+        `;
+
+        listaContatosEl.appendChild(li);
+        configurarEventosCard(li);
+        return li;
+    }
+
     const cardsIniciais = Array.from(listaContatosEl?.querySelectorAll(".card-contato") || []);
     cardsIniciais.forEach((li, idx) => {
-        li.dataset.contatoId = `ctt-${idx}`;
+        const idPerfil = (li.dataset.idPerfil || `PRF-${String(idx + 1).padStart(3, "0")}`).toUpperCase();
+        const idNum = normalizarIdNumerico(li.dataset.idNumerico || DIRETORIO_PERFIS[idPerfil]?.idNumerico || "");
+        li.dataset.idPerfil = idPerfil;
+        if (idNum) li.dataset.idNumerico = idNum;
+        li.dataset.contatoId = idPerfil;
+        if (contatosOcultos.includes(idPerfil) || (idNum && contatosOcultos.includes(idNum))) {
+            li.dataset.oculto = "1";
+            li.style.display = "none";
+        }
         configurarEventosCard(li);
     });
 
-    if (cardsIniciais[0]) {
-        selecionarCard(cardsIniciais[0], false);
+    if (Array.isArray(contatosExtra) && listaContatosEl) {
+        const dir = obterDiretorioCompleto();
+        contatosExtra.forEach((idExtra) => {
+            const chave = String(idExtra).toUpperCase();
+            if (dir[chave] && !contatosOcultos.includes(chave)) {
+                criarCardExtra(chave, dir[chave]);
+            }
+        });
     }
+
+    const primeiroVisivel = Array.from(listaContatosEl?.querySelectorAll(".card-contato") || []).find(
+        (c) => c.dataset.oculto !== "1" && c.style.display !== "none"
+    );
+    if (primeiroVisivel) {
+        selecionarCard(primeiroVisivel, false);
+    } else {
+        ativarEstadoSemConversas();
+    }
+    renderizarListaContatosNoPainel();
 
     if (inputBusca) {
         inputBusca.addEventListener("input", () => {
             const termo = inputBusca.value.trim().toLowerCase();
+            const somenteDigitos = termo.replace(/\D+/g, "");
+            const dir = obterDiretorioCompleto();
             const cards = Array.from(listaContatosEl?.querySelectorAll(".card-contato") || []);
+
             cards.forEach((li) => {
                 if (li.dataset.oculto === "1") {
                     li.style.display = "none";
                     return;
                 }
-                const texto = li.textContent.toLowerCase();
                 const idP = (li.dataset.idPerfil || "").toLowerCase();
-                li.style.display = !termo || texto.includes(termo) || idP.includes(termo) ? "" : "none";
+                const idNum = (li.dataset.idNumerico || dir[li.dataset.idPerfil]?.idNumerico || "").toLowerCase();
+                const nome = (li.querySelector(".nome-contato")?.textContent || "").toLowerCase();
+                const prof = (li.querySelector(".prof-contato")?.textContent || "").toLowerCase();
+
+                const bateTexto = !termo || nome.includes(termo) || prof.includes(termo) || idP.includes(termo) || idNum.includes(termo);
+                const bateIdNum = Boolean(somenteDigitos && idNum.includes(somenteDigitos));
+
+                li.style.display = bateTexto || bateIdNum ? "" : "none";
             });
         });
+    }
+
+    function ativarContatoNaConversa(chaveBusca, abrirConversa = true) {
+        if (!listaContatosEl) return false;
+        const dir = obterDiretorioCompleto();
+        const info = dir[chaveBusca];
+        if (!info) return false;
+
+        const idPerfil = info.idPerfil || chaveBusca;
+        const idNum = info.idNumerico || normalizarIdNumerico(chaveBusca) || "";
+
+        contatosOcultos = contatosOcultos.filter((id) => id !== idPerfil && id !== idNum && id !== chaveBusca);
+        gravarJSON(CHAVE_CONTATOS_OCULTOS, contatosOcultos);
+
+        let li = listaContatosEl.querySelector(
+            `.card-contato[data-id-perfil="${idPerfil}"]${idNum ? `, .card-contato[data-id-numerico="${idNum}"]` : ""}`
+        );
+
+        if (li) {
+            li.dataset.oculto = "0";
+            li.style.display = "";
+        } else {
+            li = criarCardExtra(idPerfil, info);
+            if (!ORDEM_BASE.includes(idPerfil) && !contatosExtra.includes(idPerfil)) {
+                contatosExtra.push(idPerfil);
+                gravarJSON(CHAVE_CONTATOS_EXTRA, contatosExtra);
+            }
+        }
+
+        selecionarCard(li, abrirConversa);
+        renderizarListaContatosNoPainel();
+        return true;
     }
 
     if (btnAdcCtt && painelAdcContato) {
@@ -1375,10 +1580,9 @@ document.addEventListener("DOMContentLoaded", () => {
             e.stopPropagation();
             fecharMenus();
             if (msgFeedbackAdc) msgFeedbackAdc.textContent = "";
+            renderizarListaContatosNoPainel();
             painelAdcContato.hidden = !painelAdcContato.hidden;
-            if (!painelAdcContato.hidden && inputIdPerfil) {
-                inputIdPerfil.focus();
-            }
+            if (!painelAdcContato.hidden && inputIdPerfil) inputIdPerfil.focus();
         });
     }
 
@@ -1389,83 +1593,40 @@ document.addEventListener("DOMContentLoaded", () => {
 
     formAdcContato?.addEventListener("submit", (e) => {
         e.preventDefault();
+        const bruto = (inputIdPerfil?.value || "").trim();
+        const idNum = normalizarIdNumerico(bruto);
+        const chaveBusca = idNum || bruto.toUpperCase();
+        if (!chaveBusca || !listaContatosEl) return;
 
-        // Versão demonstrativa: não adiciona contato, só mostra o aviso padrão
-        if (msgFeedbackAdc) msgFeedbackAdc.textContent = "";
-        mostrarAviso();
-        return;
-
-        // (o código abaixo fica guardado para quando houver back-end)
-        const idDigitado = (inputIdPerfil?.value || "").trim().toUpperCase();
-        if (!idDigitado || !listaContatosEl) return;
-
-        const dirSistema = lerJSON("temQuemFaz_perfis_sistema", {});
-        const dir = { ...DIRETORIO_PERFIS, ...(dirSistema && typeof dirSistema === "object" ? dirSistema : {}) };
-        const info = dir[idDigitado];
+        const dir = obterDiretorioCompleto();
+        const info = dir[chaveBusca];
 
         if (!info) {
-            if (msgFeedbackAdc) {
-                msgFeedbackAdc.textContent = "ID não encontrado (ex.: PRF-002 até PRF-008).";
-            }
+            if (msgFeedbackAdc) msgFeedbackAdc.textContent = "ID numérico não encontrado.";
             return;
         }
 
-        // Evita contato duplicado: se já existe na lista, só avisa (ou reexibe se foi apagado)
-        const existente = Array.from(listaContatosEl.querySelectorAll(".card-contato")).find(
-            (c) => (c.dataset.idPerfil || "").toUpperCase() === idDigitado
-        );
-        if (existente) {
-            if (existente.dataset.oculto === "1") {
-                delete existente.dataset.oculto;
-                existente.style.display = "";
-                if (inputIdPerfil) inputIdPerfil.value = "";
-                if (painelAdcContato) painelAdcContato.hidden = true;
-                if (msgFeedbackAdc) msgFeedbackAdc.textContent = "";
-                selecionarCard(existente, true);
-            } else if (msgFeedbackAdc) {
-                msgFeedbackAdc.textContent = "Esse contato já está na sua lista.";
-            }
+        const idPerfil = info.idPerfil || chaveBusca;
+        if (estaAtivoNaLista(idPerfil, info.idNumerico || idNum)) {
+            if (msgFeedbackAdc) msgFeedbackAdc.textContent = "Este contato já está na sua lista.";
+            const existente = listaContatosEl.querySelector(`.card-contato[data-id-perfil="${idPerfil}"]`);
+            if (existente) selecionarCard(existente, true);
             return;
         }
 
         if (msgFeedbackAdc) msgFeedbackAdc.textContent = "";
-
-        const li = document.createElement("li");
-        li.className = "card-contato";
-        li.dataset.idPerfil = idDigitado;
-        li.dataset.contatoId = `${idDigitado}-${Date.now()}`;
-        li.dataset.extra = "1";
-
-        const clsStatus = info.isOnline ? "status-online" : "status-offline";
-        const txtStatus = info.isOnline ? "Online" : "Offline";
-
-        li.innerHTML = `
-            <label for="ver-conversa" class="label-contato" tabindex="0">
-                <img src="${esc(info.foto || "imgchat/foto de perfil.svg")}" alt="Foto de ${esc(info.nome)}">
-                <div class="info-contato">
-                    <h3 class="nome-contato">${esc(info.nome)}</h3>
-                    <p class="prof-contato">${esc(info.profissao || "Prestação de Serviço")} <span class="localizacao-ctt"><i
-                                class="fa-solid fa-location-dot" aria-hidden="true"></i> ${esc(info.localizacao || "São Paulo, SP")}</span></p>
-                </div>
-                <span class="${clsStatus}"><i class="fa-solid fa-circle" aria-hidden="true"></i> ${txtStatus}</span>
-            </label>
-        `;
-
-        listaContatosEl.appendChild(li);
-        configurarEventosCard(li);
-
         if (inputIdPerfil) inputIdPerfil.value = "";
         if (painelAdcContato) painelAdcContato.hidden = true;
 
-        selecionarCard(li, true);
+        ativarContatoNaConversa(chaveBusca, true);
     });
 
     if (topoFoto) {
         topoFoto.style.cursor = "pointer";
         topoFoto.addEventListener("click", (e) => {
             e.stopPropagation();
-            const r = topoFoto.getBoundingClientRect();
-            abrirMenuEm(menuPerfil, e.clientX || r.left, e.clientY || r.bottom);
+            fecharMenus();
+            irParaPerfilAtual();
         });
         topoFoto.addEventListener("contextmenu", (e) => {
             e.preventDefault();
@@ -1476,129 +1637,95 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.getElementById("acao-ver-perfil")?.addEventListener("click", () => {
         fecharMenus();
-        if (contatoAtual) {
-            gravarJSON(CHAVE_PERFIL_SELECIONADO, contatoAtual);
-        }
-        window.location.href = URL_PAGINA_PERFIL;
+        irParaPerfilAtual();
     });
 
     areaMensagens?.addEventListener("contextmenu", (e) => {
         e.preventDefault();
-        alvoContextoId = contatoAtual?.id || null;
+        if (!contatoAtual) return;
+        alvoContextoId = obterChaveHistorico(contatoAtual);
         abrirMenuEm(menuConversa, e.clientX, e.clientY);
     });
 
     topoChat?.addEventListener("contextmenu", (e) => {
         if (e.target === topoFoto || topoFoto?.contains(e.target)) return;
         e.preventDefault();
-        alvoContextoId = contatoAtual?.id || null;
+        if (!contatoAtual) return;
+        alvoContextoId = obterChaveHistorico(contatoAtual);
         abrirMenuEm(menuConversa, e.clientX, e.clientY);
     });
 
-    document.getElementById("acao-apagar-conversa")?.addEventListener("click", () => {
+    document.getElementById("acao-limpar-conversa")?.addEventListener("click", () => {
         fecharMenus();
-        const idAlvo = alvoContextoId || contatoAtual?.id;
+        const idAlvo = alvoContextoId || obterChaveHistorico(contatoAtual);
         if (!idAlvo) return;
 
-        if (configs.confirmarApagar && !window.confirm("Deseja realmente apagar esta conversa?")) {
+        if (configs.confirmarApagar && !window.confirm("Deseja realmente limpar as mensagens desta conversa?")) {
             return;
         }
 
         historicos[idAlvo] = [];
         gravarJSON(CHAVE_HISTORICOS, historicos);
-        if (contatoAtual?.id === idAlvo) {
+
+        if (obterChaveHistorico(contatoAtual) === idAlvo) {
             renderizarConversa();
         }
     });
 
-    document.getElementById("acao-apagar-contato")?.addEventListener("click", () => {
+    document.getElementById("acao-apagar-conversa")?.addEventListener("click", () => {
         fecharMenus();
-        const idAlvo = alvoContextoId || contatoAtual?.id;
+        const idAlvo = alvoContextoId || obterChaveHistorico(contatoAtual);
         if (!idAlvo || !listaContatosEl) return;
 
-        if (configs.confirmarApagar && !window.confirm("Deseja realmente apagar este contato?")) {
+        if (configs.confirmarApagar && !window.confirm("Deseja realmente apagar esta conversa?")) {
             return;
         }
 
         delete historicos[idAlvo];
         gravarJSON(CHAVE_HISTORICOS, historicos);
 
-        const cardAlvo = listaContatosEl.querySelector(`.card-contato[data-contato-id="${idAlvo}"]`);
+        const cardAlvo = listaContatosEl.querySelector(
+            `.card-contato[data-id-perfil="${idAlvo}"], .card-contato[data-contato-id="${idAlvo}"], .card-contato[data-id-numerico="${idAlvo}"]`
+        );
+
+        let proximoVisivel = null;
         if (cardAlvo) {
-            if (cardAlvo.dataset.extra === "1") {
+            const todosCards = Array.from(listaContatosEl.querySelectorAll(".card-contato"));
+            const idxAlvo = todosCards.indexOf(cardAlvo);
+            const visiveis = todosCards.filter((c) => c !== cardAlvo && c.dataset.oculto !== "1" && c.style.display !== "none");
+            proximoVisivel = visiveis.find((c) => todosCards.indexOf(c) > idxAlvo) || visiveis[0] || null;
+
+            if (cardAlvo.dataset.extra === "1" && !ORDEM_BASE.includes(cardAlvo.dataset.idPerfil)) {
                 cardAlvo.remove();
+                contatosExtra = contatosExtra.filter((id) => id !== idAlvo && id !== cardAlvo.dataset.idPerfil);
+                gravarJSON(CHAVE_CONTATOS_EXTRA, contatosExtra);
             } else {
                 cardAlvo.dataset.oculto = "1";
                 cardAlvo.style.display = "none";
+                const marcadores = [idAlvo, cardAlvo.dataset.idPerfil, cardAlvo.dataset.idNumerico].filter(Boolean);
+                marcadores.forEach((m) => {
+                    if (!contatosOcultos.includes(m)) contatosOcultos.push(m);
+                });
+                gravarJSON(CHAVE_CONTATOS_OCULTOS, contatosOcultos);
             }
+        } else {
+            proximoVisivel = Array.from(listaContatosEl.querySelectorAll(".card-contato")).find(
+                (c) => c.dataset.oculto !== "1" && c.style.display !== "none"
+            ) || null;
         }
-
-        const proximoVisivel = Array.from(listaContatosEl.querySelectorAll(".card-contato")).find(
-            (c) => c.dataset.oculto !== "1" && c.style.display !== "none"
-        );
 
         if (proximoVisivel) {
             selecionarCard(proximoVisivel, false);
+            renderizarListaContatosNoPainel();
         } else {
-            contatoAtual = null;
-            if (topoNome) topoNome.textContent = "Sem contatos";
-            if (topoProf) topoProf.textContent = "";
-            if (areaMensagens) areaMensagens.innerHTML = "";
+            ativarEstadoSemConversas();
         }
     });
 
     document.addEventListener("click", (e) => {
         if (!menuPerfil.contains(e.target) && e.target !== topoFoto) menuPerfil.hidden = true;
         if (!menuConversa.contains(e.target)) menuConversa.hidden = true;
-        if (painelConfig && !painelConfig.hidden && !painelConfig.contains(e.target) && e.target !== btnConfig && !btnConfig?.contains(e.target)) {
-            painelConfig.hidden = true;
-        }
     });
-
-    if (cfgConfirmarApagar) cfgConfirmarApagar.checked = Boolean(configs.confirmarApagar);
-    if (cfgEnterEnvia) cfgEnterEnvia.checked = Boolean(configs.enterEnvia);
-    if (cfgAvisoServico) cfgAvisoServico.checked = Boolean(configs.avisoServico);
-
-    btnConfig?.addEventListener("click", (e) => {
-        e.stopPropagation();
-        fecharMenus();
-        if (painelConfig) painelConfig.hidden = !painelConfig.hidden;
-    });
-
-    cfgConfirmarApagar?.addEventListener("change", () => {
-        configs.confirmarApagar = cfgConfirmarApagar.checked;
-        gravarJSON(CHAVE_CONFIGS, configs);
-    });
-
-    cfgEnterEnvia?.addEventListener("change", () => {
-        configs.enterEnvia = cfgEnterEnvia.checked;
-        gravarJSON(CHAVE_CONFIGS, configs);
-    });
-
-    cfgAvisoServico?.addEventListener("change", () => {
-        configs.avisoServico = cfgAvisoServico.checked;
-        gravarJSON(CHAVE_CONFIGS, configs);
-        renderizarConversa();
-    });
-
-    // Botão de enviar fica apagado enquanto não há texto nem anexo (igual ao "Publicar" dos comentários)
-    function atualizarBotaoEnviar() {
-        const btnEnviar = document.getElementById("btn-enviar-msg");
-        if (!btnEnviar) return;
-        btnEnviar.disabled = !(campoMsg?.value.trim() || midiaPendente);
-    }
-
-    if (!document.getElementById("estiloEnviarMsg")) {
-        const estiloEnviar = document.createElement("style");
-        estiloEnviar.id = "estiloEnviarMsg";
-        estiloEnviar.textContent = `
-            .btn-enviar-msg:disabled {
-                opacity: 0.45;
-                cursor: not-allowed;
-            }
-        `;
-        document.head.appendChild(estiloEnviar);
-    }
 
     function enviarMensagem() {
         if (!contatoAtual || !campoMsg || !areaMensagens) return;
@@ -1610,11 +1737,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const agora = Date.now();
 
         if (texto) {
-            lista.push({
-                tipo: "enviada",
-                texto,
-                timestamp: agora
-            });
+            lista.push({ tipo: "enviada", texto, timestamp: agora });
             campoMsg.value = "";
         }
 
@@ -1643,8 +1766,6 @@ document.addEventListener("DOMContentLoaded", () => {
         enviarMensagem();
     });
 
-    // Campo é de linha única, então Enter nunca insere quebra de linha.
-    // Com "Enter envia" desligado, só envia pelo botão, com Ctrl+Enter ou quando há anexo.
     campoMsg?.addEventListener("keydown", (e) => {
         if (e.key === "Enter" && !e.shiftKey) {
             e.preventDefault();
@@ -1658,16 +1779,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const lista = obterHistorico(contatoAtual);
         const documento = lerJSON("temQuemFaz_orcamento_documento", null);
 
-        // troca o aviso de exemplo (sem documento) pelo orçamento real
-        const idxExemplo = lista.findIndex((m) => m.tipo === "orcamento" && !m.documento);
-        if (idxExemplo >= 0) lista.splice(idxExemplo, 1);
-
-        lista.push({
-            tipo: "orcamento",
-            documento,
-            timestamp: Date.now()
-        });
-
+        lista.push({ tipo: "orcamento", documento, timestamp: Date.now() });
         gravarJSON(CHAVE_HISTORICOS, historicos);
         renderizarConversa();
 
@@ -1686,13 +1798,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 });
 
-/*======================================
-                ORCAMENTO
-======================================*/
-
+/* ==========================================
+   ORÇAMENTO
+========================================== */
 document.addEventListener("DOMContentLoaded", () => {
-    // Só pega o formulário do orçamento. Antes pegava o primeiro <form> de QUALQUER página
-    // (login, cadastro, chat...), o que misturava esse código com os outros formulários.
     const formOrcamento =
         document.querySelector(".form-orcamento") ||
         document.querySelector("#form-orcamento") ||
@@ -1737,20 +1846,12 @@ document.addEventListener("DOMContentLoaded", () => {
         if (selecionados.length === 0) return Promise.resolve([]);
 
         return Promise.all(
-            selecionados.map(
-                (file) =>
-                    new Promise((resolve) => {
-                        const reader = new FileReader();
-                        reader.onload = () =>
-                            resolve({
-                                nome: file.name,
-                                tipo: file.type,
-                                dataUrl: reader.result
-                            });
-                        reader.onerror = () => resolve(null);
-                        reader.readAsDataURL(file);
-                    })
-            )
+            selecionados.map((file) => new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve({ nome: file.name, tipo: file.type, dataUrl: reader.result });
+                reader.onerror = () => resolve(null);
+                reader.readAsDataURL(file);
+            }))
         ).then((lista) => lista.filter(Boolean));
     }
 
@@ -1789,9 +1890,7 @@ document.addEventListener("DOMContentLoaded", () => {
             limparErro();
             const todos = [];
             inputsArquivo.forEach((inp) => {
-                if (inp.files && inp.files.length) {
-                    todos.push(...Array.from(inp.files));
-                }
+                if (inp.files && inp.files.length) todos.push(...Array.from(inp.files));
             });
             if (todos.length > MAX_ARQUIVOS) {
                 mostrarErro(`Você pode anexar no máximo ${MAX_ARQUIVOS} fotos ou vídeos.`);
@@ -1801,7 +1900,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // Enter navega para o próximo campo na ordem visual (cima para baixo, esquerda para direita)
     function obterCamposNavegaveis() {
         const candidatos = Array.from(
             formOrcamento.querySelectorAll('input:not([type="hidden"]):not([type="file"]):not([disabled]), select:not([disabled]), textarea:not([disabled])')
@@ -1818,16 +1916,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     formOrcamento.addEventListener("keydown", (e) => {
         if (e.key !== "Enter") return;
-
         const alvo = e.target;
         if (!alvo || alvo.tagName === "BUTTON" || alvo.type === "submit") return;
-
-        // Shift+Enter no textarea continua quebrando linha normalmente
         if (alvo.tagName === "TEXTAREA" && e.shiftKey) return;
 
-        // Impede que Enter envie o formulário
         e.preventDefault();
-
         const campos = obterCamposNavegaveis();
         const indiceAtual = campos.indexOf(alvo);
         if (indiceAtual !== -1 && indiceAtual + 1 < campos.length) {
@@ -1898,11 +1991,11 @@ document.addEventListener("DOMContentLoaded", () => {
         e.preventDefault();
         limparErro();
 
-        // Versão demonstrativa: não envia a solicitação, só mostra o aviso padrão
+        // Versão demonstrativa
         mostrarAviso();
         return;
 
-        // (o código abaixo fica guardado para quando houver back-end)
+        /* Lógica pronta para integração futura:
         const { dataTexto, anoInformado, horarioTexto } = extrairDataEHorario();
         const camposPreenchidos = coletarResumoCampos();
 
@@ -1910,12 +2003,10 @@ document.addEventListener("DOMContentLoaded", () => {
             mostrarErro("Selecione quando você precisa do serviço (data).");
             return;
         }
-
         if (anoInformado !== null && anoInformado > ANO_MAXIMO) {
             mostrarErro(`O ano informado (${anoInformado}) não pode ser maior que ${ANO_MAXIMO}.`);
             return;
         }
-
         if (!horarioTexto) {
             mostrarErro("Selecione ou informe um horário para o serviço.");
             return;
@@ -1925,8 +2016,7 @@ document.addEventListener("DOMContentLoaded", () => {
             formOrcamento.querySelectorAll('input[type="text"], textarea, select')
         ).filter((el) => el.offsetParent !== null);
 
-        const algumVazio = camposTextoRelevantes.some((el) => !(el.value || "").trim());
-        if (algumVazio || camposPreenchidos.length === 0) {
+        if (camposTextoRelevantes.some((el) => !(el.value || "").trim()) || camposPreenchidos.length === 0) {
             mostrarErro("Preencha todas as informações da solicitação antes de enviar.");
             return;
         }
@@ -1936,9 +2026,7 @@ document.addEventListener("DOMContentLoaded", () => {
             inputsArquivo.forEach((inp) => {
                 if (inp.files && inp.files.length) todos.push(...Array.from(inp.files));
             });
-            if (todos.length) {
-                midiasPreparadas = await lerArquivosAteLimite(todos);
-            }
+            if (todos.length) midiasPreparadas = await lerArquivosAteLimite(todos);
         }
 
         const documentoOrcamento = {
@@ -1950,7 +2038,6 @@ document.addEventListener("DOMContentLoaded", () => {
             midias: midiasPreparadas
         };
 
-        // O localStorage tem limite (~5 MB). Fotos/vídeos grandes estouram e antes o envio travava sem avisar.
         try {
             localStorage.setItem("temQuemFaz_orcamento_enviado", "true");
             localStorage.setItem("temQuemFaz_orcamento_documento", JSON.stringify(documentoOrcamento));
@@ -1961,39 +2048,31 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        window.location.href = "chat.html";
+        window.location.href = ROTAS.CHAT;
+        */
     });
 });
 
 /* ==========================================
-            INTERAÇÕES DO FEED
+   INTERAÇÕES DO FEED, PERFIL E DESTAQUES
 ========================================== */
 (() => {
-    const PAGINA_CHAT = 'chat.html';
-    const PAGINA_ORCAMENTO = 'orcamento.html';
-    const PAGINA_PERFIL = 'perfil.html';
-
     const $ = (seletor, base = document) => base.querySelector(seletor);
     const $$ = (seletor, base = document) => base.querySelectorAll(seletor);
-
     const Autores = window.TQFAutores;
 
-    // Aceita só caminhos locais de imagem vindos da URL (nada de http:, data: etc.)
     const fotoSegura = (url) => (url && !/^(\w+:|\/\/)/.test(url) ? url : '');
 
-    // "Carlos Mendes" -> "carlos-mendes"
     const slug = (texto) => String(texto || '')
         .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
         .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 
-    // 1500 -> "1,5 mil"
     const formatarNumero = (n) => {
         n = Number(n);
         if (!Number.isFinite(n)) return '0';
         return n >= 1000 ? (Math.round(n / 100) / 10).toString().replace('.', ',') + ' mil' : String(n);
     };
 
-    // Quem o visitante segue (guardado no navegador, vale para feed e perfil)
     const CHAVE_SEGUINDO = 'temQuemFaz_seguindo';
     const lerSeguindo = () => {
         try {
@@ -2008,12 +2087,9 @@ document.addEventListener("DOMContentLoaded", () => {
         if (ativo) lista.push(id);
         try {
             localStorage.setItem(CHAVE_SEGUINDO, JSON.stringify(lista));
-        } catch {
-            /* sem armazenamento: o estado vale só até recarregar */
-        }
+        } catch { /* sem armazenamento */ }
     };
 
-    // Garante que nenhum campo do perfil fique vazio (nome, usuário, bio, serviços...)
     function completarAutor(dados) {
         const nome = String(dados.nome || '').trim() || 'Profissional';
         const profissao = String(dados.profissao || '').trim() || 'Prestação de Serviço';
@@ -2045,12 +2121,6 @@ document.addEventListener("DOMContentLoaded", () => {
         };
     }
 
-    // Guarda no card o ID do autor ligado ao post (o texto do card não é alterado)
-    function preencherCardComAutor(card, autor) {
-        card.dataset.autorId = autor.id;
-    }
-
-    // Monta a página de perfil com os dados do autor
     function montarPerfil(autor, opcoes = {}) {
         document.title = `${autor.nome} | Perfil`;
 
@@ -2076,13 +2146,11 @@ document.addEventListener("DOMContentLoaded", () => {
         const bio = $('.bioPerfil');
         if (bio) bio.textContent = autor.bio;
 
-        // Selos de verificado
         const seloFoto = $('.seloFoto');
         const seloVerificado = $('.seloVerificado');
         if (seloFoto) seloFoto.hidden = !autor.verificado;
         if (seloVerificado) seloVerificado.hidden = !autor.verificado;
 
-        // Estatísticas (seguidores contam +1 quando você segue)
         const seguindoAgora = lerSeguindo().includes(autor.id);
         const estatisticas = [
             { valor: autor.estatisticas.publicacoes, singular: 'Publicação', plural: 'Publicações' },
@@ -2096,7 +2164,6 @@ document.addEventListener("DOMContentLoaded", () => {
             $('span', bloco).textContent = Number(item.valor) === 1 ? item.singular : item.plural;
         });
 
-        // Serviços oferecidos
         const listaServicos = $('.listaServicos');
         if (listaServicos) {
             listaServicos.replaceChildren(...autor.servicos.map((servico) => {
@@ -2106,7 +2173,6 @@ document.addEventListener("DOMContentLoaded", () => {
             }));
         }
 
-        // Área de atendimento
         const consulta = encodeURIComponent(autor.atendimento.mapa);
         const linkMapa = $('.linkEditar[target="_blank"]');
         if (linkMapa) linkMapa.href = `https://www.google.com/maps/search/?api=1&query=${consulta}`;
@@ -2130,18 +2196,15 @@ document.addEventListener("DOMContentLoaded", () => {
             descricao.replaceChildren(...partes);
         }
 
-        // Membro desde
         const membro = $('.membroDesde');
         if (membro) {
             const icone = $('i', membro);
             membro.replaceChildren(...(icone ? [icone] : []), ' Membro desde ' + autor.membroDesde);
         }
 
-        // Botões: Seguir, Enviar mensagem e Pedir orçamento
         prepararAcoesPerfil(autor);
     }
 
-    // Botões do perfil: Seguir (funcional), Enviar mensagem e Pedir orçamento
     function prepararAcoesPerfil(autor) {
         const fotoAtual = $('.fotoPerfil img')?.getAttribute('src') || '';
 
@@ -2166,15 +2229,11 @@ document.addEventListener("DOMContentLoaded", () => {
             return botao;
         };
 
-        // Guarda os botões originais antes de trocar
         const botaoEditar = $('#btnEditarPerfil');
         const botaoCompartilhar = $('.btnCompartilhar');
-
         const acoes = $('.acoesPerfil');
         if (acoes) acoes.style.flexWrap = 'wrap';
 
-        // Mensagem e orçamento
-        // Só o ícone (mesmo formato redondo do botão "..."), com texto para leitores de tela e dica ao passar o mouse
         const botaoIcone = (icone, rotulo, aoClicar) => {
             const botao = document.createElement('button');
             botao.type = 'button';
@@ -2186,14 +2245,13 @@ document.addEventListener("DOMContentLoaded", () => {
             return botao;
         };
 
-        const mensagem = botaoIcone('fa-comments', 'Enviar mensagem', () => abrir(PAGINA_CHAT));
-        const orcamento = botaoIcone('fa-file-invoice-dollar', 'Pedir orçamento', () => abrir(PAGINA_ORCAMENTO));
+        const mensagem = botaoIcone('fa-comments', 'Enviar mensagem', () => abrir(ROTAS.CHAT));
+        const orcamento = botaoIcone('fa-file-invoice-dollar', 'Pedir orçamento', () => abrir(ROTAS.ORCAMENTO));
         if (botaoCompartilhar) {
             botaoCompartilhar.replaceWith(mensagem);
             mensagem.after(orcamento);
         }
 
-        // Seguir / Seguindo (mesmo estado do botão Seguir do feed)
         const blocoSeguidores = $$('.estatistica')[1];
         const numeroSeguidores = blocoSeguidores ? $('strong', blocoSeguidores) : null;
         const base = Number(autor.estatisticas.seguidores) || 0;
@@ -2217,16 +2275,12 @@ document.addEventListener("DOMContentLoaded", () => {
         if (botaoEditar) botaoEditar.replaceWith(seguir);
         else if (acoes) acoes.prepend(seguir);
 
-        // Ninguém edita os serviços de outro perfil
         $$('.topoSecao .linkEditar[href="#"]').forEach((link) => { link.style.display = 'none'; });
     }
 
-    /* ---------- HOME ---------- */
-
-    // Libera os botões do feed do aviso "versão demonstrativa"
+    /* ---------- HOME / FEED ---------- */
     $$('.cardPost [data-requer-login], .btnSeguirAside').forEach((b) => b.removeAttribute('data-requer-login'));
 
-    // Seguir / Seguindo
     $$('.seguirCard, .btnSeguirAside').forEach((botao) => {
         botao.addEventListener('click', () => {
             const seguindo = botao.classList.toggle('seguindo');
@@ -2234,17 +2288,16 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // Pinta (ou despinta) o coração e atualiza o número ao lado do ícone
     function marcar(botao, ativo) {
         const mudou = botao.classList.contains('ativo') !== ativo;
-
         botao.classList.toggle('ativo', ativo);
         botao.setAttribute('aria-pressed', ativo);
         const icone = $('i', botao);
-        icone.classList.toggle('fa-solid', ativo);
-        icone.classList.toggle('fa-regular', !ativo);
+        if (icone) {
+            icone.classList.toggle('fa-solid', ativo);
+            icone.classList.toggle('fa-regular', !ativo);
+        }
 
-        // Número ao lado do ícone (aparece só quando for maior que 0)
         let contador = $('.contador', botao);
         if (!contador) {
             contador = document.createElement('span');
@@ -2261,8 +2314,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* ---------- AVALIAÇÃO (ESTRELA) ---------- */
-
-    // Notas dadas pelo visitante, guardadas no navegador: { 'AUT-002': 4 }
     const CHAVE_NOTAS = 'temQuemFaz_avaliacoes';
     const lerNotas = () => {
         try {
@@ -2278,13 +2329,10 @@ document.addEventListener("DOMContentLoaded", () => {
         else delete notas[chave];
         try {
             localStorage.setItem(CHAVE_NOTAS, JSON.stringify(notas));
-        } catch {
-            /* sem armazenamento: vale só até recarregar */
-        }
+        } catch { /* sem armazenamento */ }
     };
     const formatarNota = (n) => Number(n).toFixed(1).replace('.', ',');
 
-    // Estilos próprios (assim não dependem do CSS)
     function criarEstilosAvaliacao() {
         if ($('#estiloAvaliacao')) return;
         const estilo = document.createElement('style');
@@ -2301,16 +2349,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 font-family: 'Roboto', 'Segoe UI', Arial, sans-serif;
                 text-align: center;
             }
-            .avalPopover p {
-                margin: 0 0 6px;
-                font-size: 12px;
-                color: #6B7280;
-            }
-            .avalEstrelas {
-                display: flex;
-                justify-content: center;
-                gap: 4px;
-            }
+            .avalPopover p { margin: 0 0 6px; font-size: 12px; color: #6B7280; }
+            .avalEstrelas { display: flex; justify-content: center; gap: 4px; }
             .avalEstrela {
                 padding: 2px;
                 border: none;
@@ -2320,14 +2360,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 color: #D1D5DB;
                 cursor: pointer;
             }
-            .avalEstrela.cheia {
-                color: #F59E0B;
-            }
-            .avalEstrela:focus-visible,
-            .avalRemover:focus-visible {
-                outline: 2px solid #F97316;
-                border-radius: 4px;
-            }
+            .avalEstrela.cheia { color: #F59E0B; }
+            .avalEstrela:focus-visible, .avalRemover:focus-visible { outline: 2px solid #F97316; border-radius: 4px; }
             .avalRemover {
                 margin-top: 6px;
                 padding: 0;
@@ -2338,22 +2372,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 text-decoration: underline;
                 cursor: pointer;
             }
-            .btnAvaliacaoPost.avaliado i {
-                color: #F59E0B;
-            }
-            .btnAvaliacaoPost .notaAvaliacao {
-                font-weight: 700;
-            }
-            /* Ícone e número lado a lado, alinhados ao centro */
-            .cardPost .btnCurtir,
-            .cardPost .btnAvaliacaoPost {
+            .btnAvaliacaoPost.avaliado i { color: #F59E0B; }
+            .btnAvaliacaoPost .notaAvaliacao { font-weight: 700; }
+            .cardPost .btnCurtir, .cardPost .btnAvaliacaoPost {
                 display: inline-flex;
                 align-items: center;
                 gap: 4px;
             }
-            /* Tamanho do número ao lado do coração e da estrela (aumente ou diminua aqui) */
-            .cardPost .btnCurtir .contador,
-            .cardPost .btnAvaliacaoPost .contador {
+            .cardPost .btnCurtir .contador, .cardPost .btnAvaliacaoPost .contador {
                 font-size: 15px !important;
                 line-height: 1 !important;
                 margin: 0 !important;
@@ -2363,14 +2389,12 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     let popoverAberto = null;
-
     function fecharAvaliacao() {
         if (!popoverAberto) return;
         popoverAberto.remove();
         popoverAberto = null;
     }
 
-    // Fecha ao clicar fora, com ESC, ao rolar ou redimensionar a tela
     document.addEventListener('click', (e) => {
         if (popoverAberto && !popoverAberto.contains(e.target) && !e.target.closest('.btnAvaliacaoPost')) {
             fecharAvaliacao();
@@ -2380,7 +2404,6 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener('resize', fecharAvaliacao);
     window.addEventListener('scroll', fecharAvaliacao, { passive: true });
 
-    // Clicar na estrela abre as 5 estrelas; ao escolher, a nota aparece ao lado da estrela
     function configurarAvaliacao(card, chave, nomeProfissional) {
         const botao = $('.btnAvaliacaoPost', card);
         if (!botao) return;
@@ -2396,7 +2419,6 @@ document.addEventListener("DOMContentLoaded", () => {
             botao.prepend(icone);
         }
 
-        // Mostra (ou tira) a nota ao lado da estrela
         const pintar = () => {
             const nota = Number(lerNotas()[chave]) || 0;
             let numero = $('.notaAvaliacao', botao);
@@ -2423,7 +2445,6 @@ document.addEventListener("DOMContentLoaded", () => {
         pintar();
 
         botao.addEventListener('click', () => {
-            // Segundo clique na mesma estrela fecha
             if (popoverAberto && popoverAberto.dataset.dono === chave) {
                 fecharAvaliacao();
                 return;
@@ -2431,7 +2452,6 @@ document.addEventListener("DOMContentLoaded", () => {
             fecharAvaliacao();
 
             const notaAtual = Number(lerNotas()[chave]) || 0;
-
             const pop = document.createElement('div');
             pop.className = 'avalPopover';
             pop.dataset.dono = chave;
@@ -2484,7 +2504,6 @@ document.addEventListener("DOMContentLoaded", () => {
             document.body.append(pop);
             popoverAberto = pop;
 
-            // Posiciona acima da estrela (ou abaixo, se não couber)
             const r = botao.getBoundingClientRect();
             const largura = pop.offsetWidth;
             const altura = pop.offsetHeight;
@@ -2498,7 +2517,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Janela que mostra só a imagem
     function abrirImagem(img) {
         const janela = document.createElement('dialog');
         janela.className = 'janelaImagem';
@@ -2506,53 +2524,26 @@ document.addEventListener("DOMContentLoaded", () => {
         copia.src = img.src;
         copia.alt = img.alt;
 
-        // A janela vira uma camada transparente que cobre a tela; a foto fica centralizada dentro dela.
-        // (Assim não sobra caixa branca nem borda, e o tamanho do CSS antigo não interfere.)
         Object.assign(janela.style, {
-            position: 'fixed',
-            inset: '0',
-            margin: '0',
-            width: '100%',
-            height: '100%',
-            maxWidth: 'none',
-            maxHeight: 'none',
-            minWidth: '0',
-            minHeight: '0',
-            padding: '0',
-            border: 'none',
-            outline: 'none',
-            background: 'transparent',
-            boxShadow: 'none',
-            overflow: 'hidden',
-            cursor: 'zoom-out'
+            position: 'fixed', inset: '0', margin: '0',
+            width: '100%', height: '100%', maxWidth: 'none', maxHeight: 'none',
+            minWidth: '0', minHeight: '0', padding: '0', border: 'none',
+            outline: 'none', background: 'transparent', boxShadow: 'none',
+            overflow: 'hidden', cursor: 'zoom-out'
         });
 
         const centro = document.createElement('div');
         Object.assign(centro.style, {
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            width: '100%',
-            height: '100%'
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            width: '100%', height: '100%'
         });
 
-        // Foto maior, com borda branca e cantos arredondados
         Object.assign(copia.style, {
-            display: 'block',
-            width: 'auto',
-            height: 'auto',
-            minWidth: '0',
-            minHeight: '0',
-            maxWidth: 'min(94vw, 620px)',
-            maxHeight: '82vh',
-            margin: '0',
-            padding: '0',
-            border: '6px solid #FFFFFF',
-            borderRadius: '14px',
-            background: '#FFFFFF',
-            boxSizing: 'border-box',
-            boxShadow: '0 10px 40px rgba(0, 0, 0, 0.45)',
-            objectFit: 'contain'
+            display: 'block', width: 'auto', height: 'auto',
+            minWidth: '0', minHeight: '0', maxWidth: 'min(94vw, 620px)', maxHeight: '82vh',
+            margin: '0', padding: '0', border: '6px solid #FFFFFF',
+            borderRadius: '14px', background: '#FFFFFF', boxSizing: 'border-box',
+            boxShadow: '0 10px 40px rgba(0, 0, 0, 0.45)', objectFit: 'contain'
         });
 
         centro.append(copia);
@@ -2563,7 +2554,6 @@ document.addEventListener("DOMContentLoaded", () => {
         janela.showModal();
     }
 
-    // Comentários no estilo Instagram (foto de um lado, comentários do outro)
     function criarComentarios(card, post) {
         const lista = [
             { autor: 'Fernanda Zappolino', foto: 'img/foto-1.svg', texto: 'Ótimo trabalho!', tempo: '2 h' },
@@ -2607,7 +2597,6 @@ document.addEventListener("DOMContentLoaded", () => {
             const campo = $('.comentRodape input', janela);
             const botao = $('.comentRodape button', janela);
 
-            // Cria uma linha (legenda do post ou comentário)
             const adicionar = (c) => {
                 const li = document.createElement('li');
                 li.className = 'comentItem';
@@ -2633,7 +2622,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 li.append(avatar, corpo);
 
-                // Coração pequeno em cada comentário (não na legenda)
                 if (!c.legenda) {
                     const like = document.createElement('button');
                     like.type = 'button';
@@ -2654,7 +2642,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 ul.append(li);
             };
 
-            // Legenda do post primeiro, depois os comentários
             adicionar({ autor: post.nome, foto: post.foto, texto: post.descricao, legenda: true });
             lista.forEach(adicionar);
 
@@ -2679,7 +2666,6 @@ document.addEventListener("DOMContentLoaded", () => {
             botao.addEventListener('click', publicar);
 
             $('.comentFechar', janela).addEventListener('click', () => janela.close());
-            // Clicar fora (no fundo escuro) fecha
             janela.addEventListener('click', (e) => { if (e.target === janela) janela.close(); });
             janela.addEventListener('close', () => janela.remove());
 
@@ -2691,17 +2677,14 @@ document.addEventListener("DOMContentLoaded", () => {
         return { abrir };
     }
 
-    // Garante os estilos (inclui o tamanho dos números de curtida e nota)
     criarEstilosAvaliacao();
 
     $$('.cardPost').forEach((card, indice) => {
-        // Post -> autor (por data-post-id ou, se faltar, pelo nome que aparece no card)
         const autor = Autores
             ? Autores.autorDoPost(card.dataset.postId, $('.perfiDadosCard h2', card)?.textContent)
             : null;
-        if (autor) preencherCardComAutor(card, autor);
+        if (autor) card.dataset.autorId = autor.id;
 
-        // Botão "Seguir" do card: lembra o estado e é o mesmo do perfil
         const seguirCard = $('.seguirCard', card);
         if (autor && seguirCard) {
             if (lerSeguindo().includes(autor.id)) {
@@ -2718,43 +2701,40 @@ document.addEventListener("DOMContentLoaded", () => {
         const [profissao, local] = $$('.detalhesPerfil p', card);
         const imagem = $(':scope > img', card);
         const curtir = $('.btnCurtir', card);
+
         const comentarios = criarComentarios(card, {
-            nome: nome.textContent.trim(),
-            profissao: profissao.textContent.trim(),
-            foto: foto.getAttribute('src'),
-            imagem: imagem.src,
-            alt: imagem.alt,
-            descricao: $('.descricaoPost', card).textContent.trim()
+            nome: nome?.textContent.trim() || '',
+            profissao: profissao?.textContent.trim() || '',
+            foto: foto?.getAttribute('src') || '',
+            imagem: imagem?.src || '',
+            alt: imagem?.alt || '',
+            descricao: $('.descricaoPost', card)?.textContent.trim() || ''
         });
 
-        // Estrela: a nota é do profissional (ou do post, se o autor não for conhecido)
-        configurarAvaliacao(card, autor ? autor.id : (card.dataset.postId || `post-${indice}`), nome.textContent.trim());
+        configurarAvaliacao(card, autor ? autor.id : (card.dataset.postId || `post-${indice}`), nome?.textContent.trim() || '');
 
-        // Leva os dados de quem fez o post para chat e orçamento
         const ir = (pagina) => {
             const dados = new URLSearchParams({
-                nome: nome.textContent.trim(),
-                profissao: profissao.textContent.trim(),
-                local: local.textContent.trim(),
-                foto: foto.getAttribute('src')
+                nome: nome?.textContent.trim() || '',
+                profissao: profissao?.textContent.trim() || '',
+                local: local?.textContent.trim() || '',
+                foto: foto?.getAttribute('src') || ''
             });
             if (autor) dados.set('id', autor.id);
             window.location.href = `${pagina}?${dados}`;
         };
 
-        // Perfil: abre pelo ID do autor deste post
         const irParaPerfil = () => {
-            if (autor) window.location.href = Autores.urlPerfil(autor.id, foto.getAttribute('src'), nome.textContent.trim());
-            else ir(PAGINA_PERFIL);
+            if (autor) window.location.href = Autores.urlPerfil(autor.id, foto?.getAttribute('src'), nome?.textContent.trim());
+            else ir(ROTAS.PERFIL);
         };
 
-        curtir.addEventListener('click', () => marcar(curtir, !curtir.classList.contains('ativo')));
-        // Obs.: o clique em .btnAvaliacaoPost é tratado por configurarAvaliacao (acima)
-        $('.btnComentario', card).addEventListener('click', comentarios.abrir);
-        $('.btnChat', card).addEventListener('click', () => ir(PAGINA_CHAT));
-        $('.btnOrcamento', card).addEventListener('click', () => ir(PAGINA_ORCAMENTO));
+        curtir?.addEventListener('click', () => marcar(curtir, !curtir.classList.contains('ativo')));
+        $('.btnComentario', card)?.addEventListener('click', comentarios.abrir);
+        $('.btnChat', card)?.addEventListener('click', () => ir(ROTAS.CHAT));
+        $('.btnOrcamento', card)?.addEventListener('click', () => ir(ROTAS.ORCAMENTO));
 
-        [foto, nome].forEach((el) => {
+        [foto, nome].filter(Boolean).forEach((el) => {
             el.classList.add('abrePerfil');
             el.tabIndex = 0;
             el.setAttribute('role', 'link');
@@ -2762,135 +2742,80 @@ document.addEventListener("DOMContentLoaded", () => {
             el.addEventListener('keydown', (e) => { if (e.key === 'Enter') irParaPerfil(); });
         });
 
-        // 1 clique abre a imagem; a espera permite detectar o 2º clique
-        let espera;
-        imagem.addEventListener('click', (e) => {
-            clearTimeout(espera);
-            if (e.detail === 1) espera = setTimeout(() => abrirImagem(imagem), 300);
-        });
+        if (imagem) {
+            let espera;
+            imagem.addEventListener('click', (e) => {
+                clearTimeout(espera);
+                if (e.detail === 1) espera = setTimeout(() => abrirImagem(imagem), 300);
+            });
 
-        // 2 cliques no post curtem
-        card.addEventListener('dblclick', (e) => {
-            if (e.target.closest('button, input, .abrePerfil, .popoverAvaliacao')) return;
-            clearTimeout(espera);
-            marcar(curtir, true);
-            window.getSelection().removeAllRanges();
-        });
+            card.addEventListener('dblclick', (e) => {
+                if (e.target.closest('button, input, .abrePerfil, .popoverAvaliacao')) return;
+                clearTimeout(espera);
+                if (curtir) marcar(curtir, true);
+                window.getSelection()?.removeAllRanges();
+            });
+        }
     });
 
-    /* ---------- POSTS COM MAIS DE UMA FOTO (ESTILO INSTAGRAM) ---------- */
-
-    // Onde ficam as fotos extras e qual a extensão delas (mude aqui se for diferente)
+    /* ---------- CARROSSEL DE FOTOS NOS POSTS ---------- */
     const PASTA_FOTOS = 'img/';
     const EXTENSAO_FOTOS = '.jfif';
-
-    // Qual foto extra entra em qual post (casa pela profissão que aparece no card)
     const FOTOS_EXTRAS = [
         { profissao: /eletric/, arquivos: ['foto2-post-eletricista'] },
         { profissao: /pint/, arquivos: ['foto2-post-pintor'] },
         { profissao: /pedreir/, arquivos: ['foto2-post-pedreira'] }
     ];
 
-    // Para um post específico, também dá para usar no HTML: <article class="cardPost" data-fotos="foto-a.jfif,foto-b.jfif">
-
     function criarEstilosCarrossel() {
         if ($('#estiloCarrosselPost')) return;
         const estilo = document.createElement('style');
         estilo.id = 'estiloCarrosselPost';
         estilo.textContent = `
-            .carrosselPost {
-                position: relative;
-                overflow: hidden;
-                width: 100%;
-            }
+            .carrosselPost { position: relative; overflow: hidden; width: 100%; }
             .carrosselFaixa {
-                display: flex;
-                width: 100%;
-                height: 100%;
-                overflow-x: auto;
-                overflow-y: hidden;
-                scroll-snap-type: x mandatory;
-                scrollbar-width: none;
-                overscroll-behavior-x: contain;
-                -webkit-overflow-scrolling: touch;
+                display: flex; width: 100%; height: 100%;
+                overflow-x: auto; overflow-y: hidden;
+                scroll-snap-type: x mandatory; scrollbar-width: none;
+                overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;
             }
             .carrosselFaixa::-webkit-scrollbar { display: none; }
             .carrosselFaixa:focus-visible { outline: 2px solid #F97316; outline-offset: -2px; }
             .carrosselFaixa .carrosselFoto {
-                display: block;
-                flex: 0 0 100%;
-                width: 100%;
-                height: 100%;
-                max-width: none;
-                margin: 0;
-                border-radius: 0;
-                object-fit: cover;
-                scroll-snap-align: center;
-                scroll-snap-stop: always;
-                cursor: grab;
-                -webkit-user-drag: none;
-                user-select: none;
+                display: block; flex: 0 0 100%; width: 100%; height: 100%;
+                max-width: none; margin: 0; border-radius: 0; object-fit: cover;
+                scroll-snap-align: center; scroll-snap-stop: always;
+                cursor: grab; -webkit-user-drag: none; user-select: none;
             }
-            .carrosselFaixa.arrastando {
-                scroll-snap-type: none;
-                cursor: grabbing;
-            }
+            .carrosselFaixa.arrastando { scroll-snap-type: none; cursor: grabbing; }
             .carrosselFaixa.arrastando .carrosselFoto { cursor: grabbing; }
             .carrosselSeta {
-                position: absolute;
-                top: 50%;
-                transform: translateY(-50%);
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                width: 28px;
-                height: 28px;
-                padding: 0;
-                border: none;
-                border-radius: 50%;
-                background: rgba(255, 255, 255, 0.88);
-                color: #2E2E2E;
-                font-size: 12px;
-                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
-                cursor: pointer;
+                position: absolute; top: 50%; transform: translateY(-50%);
+                display: flex; align-items: center; justify-content: center;
+                width: 28px; height: 28px; padding: 0; border: none; border-radius: 50%;
+                background: rgba(255, 255, 255, 0.88); color: #2E2E2E; font-size: 12px;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); cursor: pointer;
             }
             .carrosselSeta.esq { left: 8px; }
             .carrosselSeta.dir { right: 8px; }
             .carrosselSeta[hidden] { display: none; }
             .carrosselContador {
-                position: absolute;
-                top: 10px;
-                right: 10px;
-                padding: 3px 9px;
-                border-radius: 999px;
-                background: rgba(0, 0, 0, 0.6);
-                color: #FFFFFF;
+                position: absolute; top: 10px; right: 10px; padding: 3px 9px;
+                border-radius: 999px; background: rgba(0, 0, 0, 0.6); color: #FFFFFF;
                 font-family: 'Roboto', 'Segoe UI', Arial, sans-serif;
-                font-size: 12px;
-                font-weight: 500;
-                pointer-events: none;
+                font-size: 12px; font-weight: 500; pointer-events: none;
             }
             .carrosselPontos {
-                position: absolute;
-                bottom: 10px;
-                left: 50%;
-                transform: translateX(-50%);
-                display: flex;
-                gap: 5px;
-                pointer-events: none;
+                position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+                display: flex; gap: 5px; pointer-events: none;
             }
             .carrosselPontos span {
-                width: 6px;
-                height: 6px;
-                border-radius: 50%;
-                background: rgba(255, 255, 255, 0.6);
-                box-shadow: 0 0 3px rgba(0, 0, 0, 0.4);
+                width: 6px; height: 6px; border-radius: 50%;
+                background: rgba(255, 255, 255, 0.6); box-shadow: 0 0 3px rgba(0, 0, 0, 0.4);
             }
             .carrosselPontos span.ativo { background: #F97316; }
             .carrosselContador[hidden], .carrosselPontos[hidden] { display: none; }
-            @media (prefers-reduced-motion: reduce) {
-                .carrosselFaixa { scroll-behavior: auto; }
-            }
+            @media (prefers-reduced-motion: reduce) { .carrosselFaixa { scroll-behavior: auto; } }
         `;
         document.head.appendChild(estilo);
     }
@@ -2904,7 +2829,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const imagem = $(':scope > img', card);
         if (!imagem) return;
 
-        // Descobre quais fotos extras o post tem
         let arquivos = [];
         if (card.dataset.fotos) {
             arquivos = card.dataset.fotos.split(',').map((s) => s.trim()).filter(Boolean);
@@ -2918,7 +2842,6 @@ document.addEventListener("DOMContentLoaded", () => {
         criarEstilosCarrossel();
 
         const montar = () => {
-            // Guarda o formato que a foto tinha antes de ir para o carrossel
             const medida = imagem.getBoundingClientRect();
             const estilo = getComputedStyle(imagem);
             const proporcao = medida.width > 10 && medida.height > 10 ? medida.width / medida.height : 1;
@@ -2989,8 +2912,6 @@ document.addEventListener("DOMContentLoaded", () => {
             });
             window.addEventListener('resize', atualizar);
 
-            // Arrastar com o mouse: a foto acompanha o mouse e, ao soltar, vai para o lado puxado
-            // (no celular o arrasto com o dedo já funciona sozinho)
             let arrastando = false;
             let moveu = false;
             let foiArrasto = false;
@@ -3028,7 +2949,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 const total = fotos().length;
                 const dx = e.clientX - inicioX;
                 let indice = Math.round(inicioScroll / largura);
-                // Puxou mais de 15% da largura: troca de foto para o lado puxado
                 if (Math.abs(dx) > largura * 0.15) indice += dx < 0 ? 1 : -1;
                 indice = Math.max(0, Math.min(total - 1, indice));
 
@@ -3038,7 +2958,6 @@ document.addEventListener("DOMContentLoaded", () => {
             window.addEventListener('pointerup', soltar);
             window.addEventListener('pointercancel', soltar);
 
-            // Soltar o mouse depois de arrastar não conta como clique (não abre a imagem)
             faixa.addEventListener('click', (e) => {
                 if (foiArrasto) {
                     e.stopPropagation();
@@ -3046,7 +2965,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
             }, true);
 
-            // Fotos extras (se algum arquivo não existir, ele simplesmente é ignorado)
             arquivos.forEach((nome, i) => {
                 const extra = document.createElement('img');
                 extra.className = 'carrosselFoto';
@@ -3055,7 +2973,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 extra.draggable = false;
                 extra.addEventListener('error', () => { extra.remove(); atualizar(); });
 
-                // 1 clique abre a imagem ampliada; 2 cliques continuam curtindo o post
                 let espera;
                 extra.addEventListener('click', (e) => {
                     clearTimeout(espera);
@@ -3070,14 +2987,13 @@ document.addEventListener("DOMContentLoaded", () => {
             atualizar();
         };
 
-        // Espera a primeira foto carregar para saber o formato dela
         if (imagem.complete && imagem.naturalWidth) montar();
         else imagem.addEventListener('load', montar, { once: true });
     }
 
     $$('.cardPost').forEach(montarCarrossel);
 
-    /* ---------- DESTAQUES DA SEMANA (BANNER ROTATIVO) ---------- */
+    /* ---------- DESTAQUES DA SEMANA ---------- */
     (function montarDestaques() {
         const caixa = $('.destaqueSemana');
         const cards = Array.from($$('.cardPost'));
@@ -3088,34 +3004,24 @@ document.addEventListener("DOMContentLoaded", () => {
         const botaoPerfil = $('.btnDstSemana', caixa);
         if (!areaSlides || !areaPontos || !botaoPerfil) return;
 
-        const INTERVALO = 7000; // tempo parado em cada destaque (ms). Aumente para ficar mais lento
+        const INTERVALO = 7000;
 
-        // Estilos do carrossel deslizante (sobrescrevem o efeito de fade do CSS)
         if (!$('#estiloDestaqueCarrossel')) {
             const estilo = document.createElement('style');
             estilo.id = 'estiloDestaqueCarrossel';
             estilo.textContent = `
                 .destaqueSlides {
-                    display: flex !important;
-                    flex-wrap: nowrap !important;
-                    overflow: hidden !important;
-                    position: relative !important;
+                    display: flex !important; flex-wrap: nowrap !important;
+                    overflow: hidden !important; position: relative !important;
+                    touch-action: pan-y; cursor: grab;
+                    user-select: none; -webkit-user-select: none;
                 }
                 .destaqueSlides .destaqueSlide {
-                    position: static !important;
-                    flex: 0 0 100% !important;
-                    width: 100% !important;
-                    min-width: 100% !important;
-                    opacity: 1 !important;
-                    visibility: visible !important;
+                    position: static !important; flex: 0 0 100% !important;
+                    width: 100% !important; min-width: 100% !important;
+                    opacity: 1 !important; visibility: visible !important;
                     transform: translateX(calc(var(--deslocamento, 0%) + var(--arrasto, 0px)));
                     transition: transform 0.6s ease !important;
-                }
-                .destaqueSlides {
-                    touch-action: pan-y;
-                    cursor: grab;
-                    user-select: none;
-                    -webkit-user-select: none;
                 }
                 .destaqueSlides img { -webkit-user-drag: none; }
                 .destaqueSlides.arrastando { cursor: grabbing; }
@@ -3127,7 +3033,6 @@ document.addEventListener("DOMContentLoaded", () => {
             document.head.appendChild(estilo);
         }
 
-        // Números de demonstração, na ordem dos posts do feed
         const NUMEROS = [
             { nota: '4,9', resposta: '2h', avaliacoes: 67 },
             { nota: '4,8', resposta: '1h', avaliacoes: 54 },
@@ -3143,7 +3048,6 @@ document.addEventListener("DOMContentLoaded", () => {
             return el;
         };
 
-        // Pega os dados de quem fez cada post
         const destaques = cards.map((card, i) => {
             const nome = $('.perfiDadosCard h2', card)?.textContent.trim() || 'Profissional';
             const [profissao, local] = Array.from($$('.detalhesPerfil p', card));
@@ -3160,7 +3064,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const slides = [];
         const pontos = [];
 
-        // Cada slide reaproveita as classes que já existem (pessoaDestaque, qualidades...)
         const criarSlide = (d) => {
             const slide = criar('div', 'destaqueSlide');
             slide.setAttribute('aria-hidden', 'true');
@@ -3225,15 +3128,11 @@ document.addEventListener("DOMContentLoaded", () => {
             const ponto = criar('button');
             ponto.type = 'button';
             ponto.setAttribute('aria-label', `Ver destaque: ${d.nome}`);
-            ponto.addEventListener('click', () => {
-                mostrar(i);
-                iniciar();
-            });
+            ponto.addEventListener('click', () => { mostrar(i); iniciar(); });
             pontos.push(ponto);
             areaPontos.append(ponto);
         });
 
-        // Botão: abre o perfil do destaque que está na tela
         botaoPerfil.addEventListener('click', () => {
             const d = destaques[atual];
             if (d.autor && Autores) {
@@ -3241,10 +3140,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 return;
             }
             const dadosUrl = new URLSearchParams({ nome: d.nome, profissao: d.profissao, local: d.local, foto: d.foto });
-            window.location.href = `${PAGINA_PERFIL}?${dadosUrl}`;
+            window.location.href = `${ROTAS.PERFIL}?${dadosUrl}`;
         });
 
-        // Arrastar com o mouse (ou o dedo): o banner acompanha e, ao soltar, vai para o lado puxado
         let moveuBanner = false;
         let foiArrastoBanner = false;
         let inicioXBanner = 0;
@@ -3268,7 +3166,6 @@ document.addEventListener("DOMContentLoaded", () => {
             }
             if (!moveuBanner) return;
 
-            // Nas pontas, o banner "resiste" (não há slide para mostrar)
             if ((atual === 0 && dx > 0) || (atual === destaques.length - 1 && dx < 0)) dx *= 0.3;
             areaSlides.style.setProperty('--arrasto', `${dx}px`);
         });
@@ -3284,7 +3181,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 const dx = e.clientX - inicioXBanner;
                 const largura = areaSlides.clientWidth || 1;
                 let novo = atual;
-                // Puxou mais de 15% da largura: troca de destaque para o lado puxado
                 if (Math.abs(dx) > largura * 0.15) novo += dx < 0 ? 1 : -1;
                 novo = Math.max(0, Math.min(destaques.length - 1, novo));
 
@@ -3297,7 +3193,6 @@ document.addEventListener("DOMContentLoaded", () => {
         window.addEventListener('pointerup', soltarBanner);
         window.addEventListener('pointercancel', soltarBanner);
 
-        // Soltar depois de arrastar não conta como clique
         areaSlides.addEventListener('click', (e) => {
             if (foiArrastoBanner) {
                 e.stopPropagation();
@@ -3305,7 +3200,6 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }, true);
 
-        // Pausa enquanto o mouse ou o foco estiver no card
         caixa.addEventListener('mouseenter', parar);
         caixa.addEventListener('mouseleave', iniciar);
         caixa.addEventListener('focusin', parar);
@@ -3315,12 +3209,10 @@ document.addEventListener("DOMContentLoaded", () => {
         iniciar();
     })();
 
-    /* ---------- PÁGINAS DE DESTINO ---------- */
-
+    /* ---------- PÁGINAS DE DESTINO (URL PARAMS) ---------- */
     const dados = new URLSearchParams(window.location.search);
     const pessoa = Object.fromEntries(dados);
 
-    // PERFIL: carrega o autor pelo id (?id=AUT-002). Sem id válido, usa o autor padrão.
     if ($('.cardPerfil') && Autores) {
         const conhecido = Autores.porId(pessoa.id);
         let base = conhecido
@@ -3328,7 +3220,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 ? { nome: pessoa.nome, profissao: pessoa.profissao, localCard: pessoa.local }
                 : Autores.padrao());
 
-        // Nome com sobrenome vindo do card do post (a lista pode ter só o primeiro nome)
         if (conhecido && pessoa.nome) {
             const completo = pessoa.nome.trim();
             const mesmaPessoa = slug(completo).split('-')[0] === slug(conhecido.nome).split('-')[0];
@@ -3352,7 +3243,6 @@ document.addEventListener("DOMContentLoaded", () => {
         img.alt = `Foto de ${pessoa.nome}`;
     };
 
-    // CHAT: acha o contato (ou cria) e abre a conversa
     const lista = $('.chat-container .lista-contatos');
     if (lista) {
         let contato = Array.from($$('.card-contato', lista))
@@ -3378,11 +3268,9 @@ document.addEventListener("DOMContentLoaded", () => {
             lista.append(contato);
         }
 
-        // "load" roda depois que o resto do script já preparou o chat
-        window.addEventListener('load', () => $('.label-contato', contato).click());
+        window.addEventListener('load', () => $('.label-contato', contato)?.click());
     }
 
-    // ORÇAMENTO
     if ($('.card-profissional')) {
         trocarFoto('.foto-profissional');
         trocarTexto('.nome-certificado h2', pessoa.nome);
@@ -3390,4 +3278,534 @@ document.addEventListener("DOMContentLoaded", () => {
         const icone = $('.detalhes-profissionais .fa-location-dot');
         if (icone) icone.parentElement.replaceChildren(icone, ' ' + pessoa.local);
     }
+})();
+
+/* ==========================================
+   BUSCA E FILTROS (SUB-CATEGORIA)
+========================================== */
+(() => {
+    const $ = (id) => document.getElementById(id);
+    const selProf = $("profissional");
+    const selServ = $("servico");
+    const selLocal = $("localEspecifico");
+    const listaEl = $("resultados");
+
+    if (!selProf || !selServ || !selLocal || !listaEl) return;
+
+    const CATALOGO = {
+        "Pintor": {
+            areas: {
+                "Pintura": [
+                    "Pintura de paredes e tetos", "Pintura de portas e janelas", "Pintura de fachadas",
+                    "Pintura de muros e portões", "Pintura de móveis", "Pintura de pisos"
+                ],
+                "Acabamento": ["Textura e grafiato", "Aplicação de papel de parede"],
+                "Preparação de superfícies": ["Remoção de pintura antiga", "Preparação de paredes e correção de imperfeições"]
+            },
+            locais: ["Sala", "Quarto", "Cozinha", "Banheiro", "Fachada", "Muro", "Garagem"]
+        },
+        "Encanador": {
+            areas: {
+                "Instalações hidráulicas": [
+                    "Instalação de torneiras e registros", "Instalação de vaso sanitário",
+                    "Instalação de chuveiro e ducha", "Instalação de caixa d'água"
+                ],
+                "Reparos": ["Conserto de vazamentos", "Manutenção de tubulações"],
+                "Desentupimento": ["Desentupimento de pias e ralos", "Desentupimento de esgoto"]
+            },
+            locais: ["Cozinha", "Banheiro", "Lavanderia", "Área externa", "Caixa d'água"]
+        },
+        "Eletricista": {
+            areas: {
+                "Instalação elétrica": [
+                    "Instalação de tomadas e interruptores", "Instalação de chuveiro elétrico",
+                    "Instalação de quadro de energia", "Instalação de campainha e interfone",
+                    "Instalação de padrão de energia", "Instalação de aterramento",
+                    "Instalação de tomadas para equipamentos específicos"
+                ],
+                "Iluminação": ["Instalação de luminárias e lustres", "Instalação de ventilador de teto"],
+                "Manutenção": ["Troca de disjuntores", "Manutenção de fiação elétrica", "Identificação de curto-circuito"]
+            },
+            locais: ["Quarto", "Sala", "Cozinha", "Banheiro", "Garagem", "Quadro de energia"]
+        },
+        "Empreiteiro": {
+            areas: {
+                "Execução de obras": [
+                    "Construção de casas e imóveis", "Construção de muros e paredes",
+                    "Construção de lajes", "Construção de fundações", "Execução de acabamento"
+                ],
+                "Reformas": [
+                    "Reforma completa de imóveis", "Reforma de cozinha e banheiro",
+                    "Ampliação de ambientes", "Demolição e remoção de estruturas"
+                ],
+                "Coordenação de obras": ["Gerenciamento e acompanhamento de obra", "Contratação e coordenação de equipes"]
+            },
+            locais: ["Residência", "Comércio", "Terreno", "Imóvel em construção"]
+        },
+        "Arquiteto": {
+            areas: {
+                "Projetos de arquitetura": [
+                    "Projeto arquitetônico residencial", "Projeto arquitetônico comercial",
+                    "Projeto de reforma", "Projeto de ampliação", "Projeto de fachada", "Projeto de acessibilidade"
+                ],
+                "Interiores": ["Projeto de interiores", "Consultoria de decoração e layout"],
+                "Planejamento de espaços": ["Planejamento de ambientes", "Acompanhamento de obra", "Regularização de imóveis"]
+            },
+            locais: ["Casa", "Apartamento", "Loja", "Escritório", "Terreno"]
+        },
+        "Engenheiro": {
+            areas: {
+                "Projetos técnicos": [
+                    "Projeto estrutural", "Projeto elétrico", "Projeto hidráulico",
+                    "Projeto de instalações de gás", "Cálculo estrutural"
+                ],
+                "Avaliações": ["Avaliação e inspeção de imóveis", "Laudo técnico", "Vistoria de imóvel"],
+                "Acompanhamento de obras": ["Acompanhamento e fiscalização de obra", "Regularização de construção", "Consultoria técnica"]
+            },
+            locais: ["Residência", "Comércio", "Indústria", "Terreno", "Obra"]
+        },
+        "Marceneiro": {
+            areas: {
+                "Móveis planejados": [
+                    "Fabricação de móveis planejados", "Montagem de móveis sob medida",
+                    "Instalação de armários", "Instalação de painéis e prateleiras", "Instalação de bancadas de madeira"
+                ],
+                "Fabricação de peças em madeira": ["Fabricação de portas de madeira", "Acabamento e envernizamento de madeira"],
+                "Reparo e restauração": ["Reparo de móveis", "Restauração de móveis", "Troca de dobradiças e corrediças"]
+            },
+            locais: ["Cozinha", "Quarto", "Sala", "Banheiro", "Escritório", "Loja"]
+        },
+        "Carpinteiro": {
+            areas: {
+                "Estruturas de madeira": [
+                    "Instalação de estruturas de madeira", "Construção de pergolados",
+                    "Construção de decks de madeira", "Construção de escadas de madeira",
+                    "Construção de estruturas para obras", "Reparos em estruturas de madeira"
+                ],
+                "Telhados": ["Construção de telhados de madeira", "Reparo de telhados"],
+                "Trabalhos de carpintaria": ["Instalação de forros de madeira", "Instalação de portas e batentes"]
+            },
+            locais: ["Telhado", "Quintal", "Varanda", "Garagem", "Obra", "Área externa"]
+        },
+        "Refrigeração e ar-condicionado": {
+            areas: {
+                "Instalação": [
+                    "Instalação de ar-condicionado", "Instalação de ar-condicionado split",
+                    "Instalação de ar-condicionado de janela", "Instalação de sistemas de refrigeração comercial"
+                ],
+                "Manutenção": ["Limpeza e higienização de ar-condicionado", "Manutenção preventiva", "Manutenção de câmaras frias"],
+                "Reparo": [
+                    "Conserto de ar-condicionado", "Recarga de fluido refrigerante, quando necessária",
+                    "Conserto de geladeira e refrigerador", "Conserto de freezer"
+                ]
+            },
+            locais: ["Quarto", "Sala", "Escritório", "Loja", "Cozinha comercial", "Indústria"]
+        }
+    };
+
+    const LOCAIS = [
+        { nome: "São Paulo", lat: -23.5505, lng: -46.6333 },
+        { nome: "Vila Mariana", lat: -23.5890, lng: -46.6340 },
+        { nome: "Pinheiros", lat: -23.5670, lng: -46.6910 },
+        { nome: "Tatuapé", lat: -23.5400, lng: -46.5760 },
+        { nome: "Moema", lat: -23.6010, lng: -46.6660 },
+        { nome: "Santo André", lat: -23.6639, lng: -46.5383 },
+        { nome: "Guarulhos", lat: -23.4543, lng: -46.5333 }
+    ];
+
+    const PROFISSIONAIS = [
+        {
+            id: 1, nome: "Carlos Silva", profissao: "Pintor",
+            servicos: ["Pintura de paredes e tetos", "Pintura de portas e janelas", "Preparação de paredes e correção de imperfeições"],
+            locais: ["Sala", "Quarto", "Cozinha", "Banheiro"],
+            cidade: "São Paulo", bairro: "Vila Mariana", lat: -23.5890, lng: -46.6340, nota: 4.8, anos: 8,
+            disponibilidade: ["hoje", "semana", "agendamento"],
+            verificacoes: ["identidade", "certificacoes", "portfolio"],
+            qualificacoes: ["formacao", "certificacoes", "registro", "documentacao"],
+            portfolio: ["fotos", "videos", "trabalhos"]
+        },
+        {
+            id: 2, nome: "Marcos Souza", profissao: "Pintor",
+            servicos: ["Pintura de fachadas", "Pintura de muros e portões"],
+            locais: ["Fachada", "Muro", "Garagem"],
+            cidade: "São Paulo", bairro: "Tatuapé", lat: -23.5400, lng: -46.5760, nota: 4.2, anos: 3,
+            disponibilidade: ["agendamento"],
+            verificacoes: ["identidade", "portfolio"],
+            qualificacoes: ["formacao"],
+            portfolio: ["fotos", "trabalhos"]
+        },
+        {
+            id: 3, nome: "Paulo Lima", profissao: "Pintor",
+            servicos: ["Pintura de paredes e tetos", "Textura e grafiato", "Aplicação de papel de parede"],
+            locais: ["Sala", "Quarto"],
+            cidade: "Santo André", bairro: "Centro", lat: -23.6639, lng: -46.5383, nota: 4.6, anos: 6,
+            disponibilidade: ["hoje", "semana", "agendamento"],
+            verificacoes: ["certificacoes"],
+            qualificacoes: ["certificacoes", "registro"],
+            portfolio: []
+        },
+        {
+            id: 4, nome: "Ana Ribeiro", profissao: "Arquiteto",
+            servicos: ["Projeto de interiores", "Projeto arquitetônico residencial", "Consultoria de decoração e layout"],
+            locais: ["Casa", "Apartamento", "Loja"],
+            cidade: "São Paulo", bairro: "Pinheiros", lat: -23.5670, lng: -46.6910, nota: 5.0, anos: 12,
+            disponibilidade: ["hoje", "semana"],
+            verificacoes: ["identidade", "certificacoes", "portfolio"],
+            qualificacoes: ["formacao", "certificacoes", "registro", "documentacao"],
+            portfolio: ["fotos", "videos", "trabalhos"]
+        },
+        {
+            id: 5, nome: "João Pereira", profissao: "Eletricista",
+            servicos: ["Instalação de tomadas e interruptores", "Instalação de luminárias e lustres", "Troca de disjuntores"],
+            locais: ["Sala", "Quarto", "Cozinha", "Quadro de energia"],
+            cidade: "São Paulo", bairro: "Moema", lat: -23.6010, lng: -46.6660, nota: 4.4, anos: 5,
+            disponibilidade: ["hoje", "semana"],
+            verificacoes: ["identidade"],
+            qualificacoes: ["registro", "documentacao"],
+            portfolio: []
+        },
+        {
+            id: 6, nome: "Rita Alves", profissao: "Marceneiro",
+            servicos: ["Fabricação de móveis planejados", "Instalação de armários", "Reparo de móveis"],
+            locais: ["Cozinha", "Quarto", "Sala"],
+            cidade: "Guarulhos", bairro: "Centro", lat: -23.4543, lng: -46.5333, nota: 4.7, anos: 9,
+            disponibilidade: ["agendamento"],
+            verificacoes: ["identidade", "certificacoes", "portfolio"],
+            qualificacoes: ["formacao", "certificacoes"],
+            portfolio: ["fotos", "trabalhos"]
+        },
+        {
+            id: 7, nome: "Lucas Prado", profissao: "Refrigeração e ar-condicionado",
+            servicos: ["Instalação de ar-condicionado", "Limpeza e higienização de ar-condicionado", "Instalação de ar-condicionado split"],
+            locais: ["Quarto", "Sala", "Escritório"],
+            cidade: "São Paulo", bairro: "Pinheiros", lat: -23.5670, lng: -46.6910, nota: 3.6, anos: 1,
+            disponibilidade: ["semana"],
+            verificacoes: [],
+            qualificacoes: [],
+            portfolio: ["fotos"]
+        },
+        {
+            id: 8, nome: "Renata Dias", profissao: "Engenheiro",
+            servicos: ["Laudo técnico", "Vistoria de imóvel", "Projeto estrutural"],
+            locais: ["Residência", "Comércio", "Obra"],
+            cidade: "São Paulo", bairro: "Moema", lat: -23.6010, lng: -46.6660, nota: 4.9, anos: 15,
+            disponibilidade: ["hoje", "agendamento"],
+            verificacoes: ["identidade", "certificacoes"],
+            qualificacoes: ["formacao", "registro", "documentacao"],
+            portfolio: ["fotos"]
+        }
+    ];
+
+    const tem = (lista, valor) => lista.includes(valor);
+
+    const FILTROS = {
+        avaliacao: {
+            titulo: "Avaliações",
+            opcoes: [
+                { valor: "3", rotulo: "3 Estrelas ou mais" },
+                { valor: "4", rotulo: "4 Estrelas ou mais" },
+                { valor: "4.5", rotulo: "4,5 Estrelas ou mais" }
+            ],
+            testa: (p, v) => p.nota >= Number(v)
+        },
+        experiencia: {
+            titulo: "Experiência",
+            opcoes: [
+                { valor: "ate1", rotulo: "Até 1 ano" },
+                { valor: "1a3", rotulo: "1 a 3 anos" },
+                { valor: "3a5", rotulo: "3 a 5 anos" },
+                { valor: "5mais", rotulo: "5 anos ou mais" }
+            ],
+            testa: (p, v) => ({
+                ate1: p.anos <= 1,
+                "1a3": p.anos > 1 && p.anos <= 3,
+                "3a5": p.anos > 3 && p.anos < 5,
+                "5mais": p.anos >= 5
+            }[v])
+        },
+        disponibilidade: {
+            titulo: "Disponibilidade",
+            opcoes: [
+                { valor: "hoje", rotulo: "Disponível hoje" },
+                { valor: "semana", rotulo: "Disponível esta semana" },
+                { valor: "agendamento", rotulo: "Aceita agendamento" }
+            ],
+            testa: (p, v) => tem(p.disponibilidade, v)
+        },
+        verificado: {
+            titulo: "Perfil verificado",
+            opcoes: [
+                { valor: "identidade", rotulo: "Identidade verificada" },
+                { valor: "certificacoes", rotulo: "Possui certificações" },
+                { valor: "portfolio", rotulo: "Possui portfólio" }
+            ],
+            testa: (p, v) => tem(p.verificacoes, v)
+        },
+        qualificacoes: {
+            titulo: "Qualificações e Credenciais",
+            opcoes: [
+                { valor: "formacao", rotulo: "Formação profissional" },
+                { valor: "certificacoes", rotulo: "Certificações" },
+                { valor: "registro", rotulo: "Registro profissional" },
+                { valor: "documentacao", rotulo: "Documentação verificada" }
+            ],
+            testa: (p, v) => tem(p.qualificacoes, v)
+        },
+        portfolio: {
+            titulo: "Portfólio",
+            opcoes: [
+                { valor: "fotos", rotulo: "Fotos" },
+                { valor: "videos", rotulo: "Vídeos" },
+                { valor: "trabalhos", rotulo: "Trabalhos anteriores" }
+            ],
+            testa: (p, v) => tem(p.portfolio, v)
+        }
+    };
+
+    const inputEsp = $("especialista");
+    const inputRegiao = $("regiao");
+    const contagem = $("contagem");
+    const vazioEl = $("vazio");
+    const vazioMsg = $("vazioMsg");
+    const raioBtn = $("raioBtn");
+    const raioMenu = $("raioMenu");
+    const raioTexto = $("raioTexto");
+    const painel = $("painelFiltros");
+    const botoesIcone = document.querySelectorAll(".legenda[data-filtro]");
+
+    let raioKm = null;
+    let selecionados = {};
+    let painelAberto = null;
+
+    const normalizar = (t) =>
+        String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+
+    const escapar = (t) =>
+        String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+    function distanciaKm(a, b) {
+        const R = 6371;
+        const rad = (x) => (x * Math.PI) / 180;
+        const dLat = rad(b.lat - a.lat);
+        const dLng = rad(b.lng - a.lng);
+        const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
+        return 2 * R * Math.asin(Math.sqrt(h));
+    }
+
+    function encontrarLocal(texto) {
+        const t = normalizar(texto);
+        if (!t) return null;
+        return LOCAIS.find((l) => normalizar(l.nome) === t) ||
+               LOCAIS.find((l) => normalizar(l.nome).includes(t)) || null;
+    }
+
+    function preencher(select, titulo, opcoes) {
+        select.innerHTML = `<option value="">${titulo}</option>` +
+            opcoes.map((o) => `<option value="${escapar(o)}">${escapar(o)}</option>`).join("");
+    }
+
+    function servicosDaProfissao(profissao) {
+        return Object.values(CATALOGO[profissao].areas).flat();
+    }
+
+    function iniciarSelects() {
+        preencher(selProf, "Profissional", Object.keys(CATALOGO));
+        preencher(selServ, "Tipo de serviço", []);
+        preencher(selLocal, "Local específico", []);
+    }
+
+    selProf.addEventListener("change", () => {
+        const dados = CATALOGO[selProf.value];
+        preencher(selServ, "Tipo de serviço", dados ? servicosDaProfissao(selProf.value) : []);
+        preencher(selLocal, "Local específico", dados ? dados.locais : []);
+        selServ.disabled = !dados;
+        selLocal.disabled = !dados;
+    });
+
+    function atualizarBotoes() {
+        botoesIcone.forEach((btn) => {
+            const chave = btn.dataset.filtro;
+            btn.classList.toggle("ativo", chave in selecionados);
+            btn.classList.toggle("aberto", chave === painelAberto);
+            btn.setAttribute("aria-expanded", String(chave === painelAberto));
+        });
+    }
+
+    function fecharPainel() {
+        if (!painel) return;
+        painelAberto = null;
+        painel.hidden = true;
+        painel.innerHTML = "";
+        atualizarBotoes();
+    }
+
+    function abrirPainel(chave) {
+        if (!painel) return;
+        if (painelAberto === chave) { fecharPainel(); return; }
+
+        const f = FILTROS[chave];
+        painelAberto = chave;
+        painel.dataset.chave = chave;
+        painel.innerHTML = `
+            <h3>${f.titulo}</h3>
+            <div class="opcoes">
+                ${f.opcoes.map((o) => `
+                    <label class="opcao">
+                        <input type="radio" name="opcao-${chave}" value="${o.valor}"
+                               ${selecionados[chave] === o.valor ? "checked" : ""}>
+                        <span>${o.rotulo}</span>
+                    </label>`).join("")}
+            </div>
+            <button type="button" class="limpar-opcao">Limpar seleção</button>`;
+        painel.hidden = false;
+        atualizarBotoes();
+    }
+
+    botoesIcone.forEach((btn) => btn.addEventListener("click", () => abrirPainel(btn.dataset.filtro)));
+
+    painel?.addEventListener("change", (e) => {
+        if (e.target.type !== "radio") return;
+        selecionados[painel.dataset.chave] = e.target.value;
+        atualizarBotoes();
+    });
+
+    painel?.addEventListener("click", (e) => {
+        if (!e.target.classList.contains("limpar-opcao")) return;
+        delete selecionados[painel.dataset.chave];
+        painel.querySelectorAll("input[type=radio]").forEach((r) => (r.checked = false));
+        atualizarBotoes();
+    });
+
+    function cardHTML(p) {
+        const iniciais = p.nome.split(" ").map((n) => n[0]).slice(0, 2).join("");
+        const dist = p.distancia !== null ? ` · a ${p.distancia.toFixed(1).replace(".", ",")} km` : "";
+        const selos = [
+            tem(p.verificacoes, "identidade") ? '<i class="fa-regular fa-circle-check" title="Identidade verificada"></i>' : "",
+            p.qualificacoes.length ? '<i class="fa-solid fa-graduation-cap" title="Qualificações"></i>' : "",
+            p.portfolio.length ? '<i class="fa-regular fa-image" title="Portfólio"></i>' : ""
+        ].join("");
+        const disp = tem(p.disponibilidade, "hoje") ? "Disponível hoje"
+            : tem(p.disponibilidade, "semana") ? "Disponível esta semana"
+            : "Aceita agendamento";
+        const extras = p.servicos.length > 1 ? ` +${p.servicos.length - 1}` : "";
+
+        return `
+            <a class="card-prof" href="profissional.html?id=${p.id}">
+                <div class="avatar">${escapar(iniciais)}</div>
+                <h3>${escapar(p.nome)}</h3>
+                <p>${escapar(p.profissao)} · ${escapar(p.servicos[0])}${extras}</p>
+                <p class="nota"><i class="fa-solid fa-star"></i> ${p.nota.toFixed(1).replace(".", ",")} · ${p.anos} ${p.anos === 1 ? "ano" : "anos"}</p>
+                <p><i class="fa-solid fa-location-dot"></i> ${escapar(p.bairro)}, ${escapar(p.cidade)}${dist}</p>
+                <p>${disp}</p>
+                <div class="selos">${selos}</div>
+            </a>`;
+    }
+
+    function mostrar(lista, mensagem) {
+        if (contagem) contagem.textContent = `${lista.length} Profissional(ais) encontrados`;
+        listaEl.innerHTML = lista.map(cardHTML).join("");
+        listaEl.hidden = lista.length === 0;
+        if (vazioEl) vazioEl.hidden = lista.length > 0;
+        if (vazioMsg) vazioMsg.textContent = mensagem;
+    }
+
+    function buscar() {
+        const termo = normalizar(inputEsp?.value);
+        const regiaoTxt = normalizar(inputRegiao?.value);
+        const centro = encontrarLocal(inputRegiao?.value);
+
+        let mensagem = "Tente ajustar a busca ou o filtro";
+        if (regiaoTxt && raioKm && !centro) {
+            mensagem = "Não encontramos essa cidade ou bairro para calcular o raio";
+        }
+
+        const resultado = PROFISSIONAIS
+            .map((p) => ({ ...p, distancia: centro ? distanciaKm(centro, p) : null }))
+            .filter((p) => {
+                const textoDoProfissional = `${p.nome} ${p.profissao} ${p.servicos.join(" ")}`;
+                if (termo && !normalizar(textoDoProfissional).includes(termo)) return false;
+
+                if (regiaoTxt) {
+                    if (raioKm) {
+                        if (!centro || p.distancia > raioKm) return false;
+                    } else if (!normalizar(`${p.cidade} ${p.bairro}`).includes(regiaoTxt)) {
+                        return false;
+                    }
+                }
+
+                if (selProf.value && p.profissao !== selProf.value) return false;
+                if (selServ.value && !tem(p.servicos, selServ.value)) return false;
+                if (selLocal.value && !tem(p.locais, selLocal.value)) return false;
+
+                for (const [chave, valor] of Object.entries(selecionados)) {
+                    if (!FILTROS[chave].testa(p, valor)) return false;
+                }
+                return true;
+            })
+            .sort((a, b) => (a.distancia !== null && b.distancia !== null)
+                ? a.distancia - b.distancia
+                : b.nota - a.nota);
+
+        mostrar(resultado, mensagem);
+    }
+
+    raioBtn?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (!raioMenu) return;
+        const abrir = raioMenu.hidden;
+        raioMenu.hidden = !abrir;
+        raioBtn.setAttribute("aria-expanded", String(abrir));
+    });
+
+    raioMenu?.addEventListener("click", (e) => {
+        const botao = e.target.closest("button[data-raio]");
+        if (!botao) return;
+        raioKm = botao.dataset.raio ? Number(botao.dataset.raio) : null;
+        if (raioTexto) raioTexto.textContent = raioKm ? `Raio: ${raioKm} km` : "Raio de distância";
+        raioMenu.hidden = true;
+        raioBtn?.setAttribute("aria-expanded", "false");
+        buscar();
+    });
+
+    document.addEventListener("click", () => {
+        if (raioMenu) raioMenu.hidden = true;
+        raioBtn?.setAttribute("aria-expanded", "false");
+    });
+
+    $("busca")?.addEventListener("click", buscar);
+    $("filtrar")?.addEventListener("click", buscar);
+
+    [inputEsp, inputRegiao].filter(Boolean).forEach((el) =>
+        el.addEventListener("keydown", (e) => { if (e.key === "Enter") buscar(); })
+    );
+
+    $("limpar")?.addEventListener("click", () => {
+        selProf.value = "";
+        selProf.dispatchEvent(new Event("change"));
+        selecionados = {};
+        fecharPainel();
+        buscar();
+    });
+
+    function lerParametros() {
+        const params = new URLSearchParams(window.location.search);
+
+        const prof = params.get("profissional");
+        if (prof && CATALOGO[prof]) {
+            selProf.value = prof;
+            selProf.dispatchEvent(new Event("change"));
+
+            const servico = params.get("servico");
+            if (servico && servicosDaProfissao(prof).includes(servico)) selServ.value = servico;
+
+            const local = params.get("local");
+            if (local && CATALOGO[prof].locais.includes(local)) selLocal.value = local;
+        }
+        if (params.get("q") && inputEsp) inputEsp.value = params.get("q");
+        if (params.get("regiao") && inputRegiao) inputRegiao.value = params.get("regiao");
+    }
+
+    iniciarSelects();
+    lerParametros();
+    buscar();
 })();

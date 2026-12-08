@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página Sub Categoria</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+   
+</head>
+<body>
+     <aside class="asideEsquerda">
+        <div class="logo">
+            <img src="img/Logos-TQF%20(2).png" alt="Símbolo Tem Quem Faz">
+            <img src="img/escrita-tqf.png" alt="Tem Quem Faz">
+        </div>
+        <nav class="menuNavegacao">
+            <a href="index.html" class="itemMenu ativo">
+                <i class="fa-solid fa-house" aria-hidden="true"></i>
+                <span class="textoMenu">Home</span>
+            </a>
+            <a href="categoria.html" class="itemMenu">
+                <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                <span class="textoMenu">Categorias</span>
+            </a>
+            <a href="post.html" data-requer-login class="itemMenu">
+                <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                <span class="textoMenu">Criar Post</span>
+            </a>
+            <a href="chat.html" data-requer-login class="itemMenu">
+                <i class="fa-regular fa-comments" aria-hidden="true"></i>
+                <span class="textoMenu">Mensagens</span>
+            </a>
+            <a href="planos.html" class="itemMenu">
+                <i class="fa-solid fa-tags" aria-hidden="true"></i>
+                <span class="textoMenu">Planos</span>
+            </a>
+        </nav>
+        <section class="baixarApp">
+            <i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i>
+            <h2>Leve a Tem Quem Faz no bolso</h2>
+            <p>Baixe o app, publique serviços e acompanhe seus profissionais onde estiver.</p>
+            <button type="button" id="btnBaixar">
+                <i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i>
+                Baixar
+            </button>
+        </section>
+        <div class="perfil">
+            <a href="login.html" id="linkPerfil">
+                <img src="img/icon-login.png" alt="Ícone de login" id="fotoPerfil">
+                <span id="textoPerfil">Entrar</span>
+            </a>
+            <button type="button" id="btnEditarPerfil" aria-label="Editar perfil">
+                <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+            </button>
+        </div>
+    </aside>
+    <section class="profissional">
+
+        <div class="encontre">
+            <h1>Encontre Profissionais</h1>
+            <!-- traz o resultado da pesquisa -->
+            <p id="contagem">0 Profissional(ais) encontrados</p>
+        </div>
+
+        <!-- barra de localização -->
+        <div class="localizacao">
+            <div class="campo-busca">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <input type="text" class="campos-form" id="especialista"
+                       placeholder="Profissão ou especialista" aria-label="Profissão ou especialista"
+                       maxlength="50">
+            </div>
+            <div class="campo-busca">
+                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                <input type="text" class="campos-form" id="regiao"
+                       placeholder="Cidade ou Região" aria-label="Cidade ou Região">
+            </div>
+            <button type="button" id="busca">Buscar</button>
+        </div>
+
+        <div class="conteudo-principal">
+
+            <!-- caixa de filtro -->
+            <article class="filtroCategoria">
+                <h2>Filtro</h2>
+                <p>Categoria</p>
+
+                <div class="campos">
+    <div class="campo">
+        <select class="campos-form" id="profissional" aria-label="Profissional"></select>
+        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+    </div>
+    <div class="campo">
+        <select class="campos-form" id="servico" aria-label="Tipo de serviço" disabled></select>
+        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+    </div>
+    <div class="campo">
+        <select class="campos-form" id="localEspecifico" aria-label="Local específico" disabled></select>
+        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+    </div>
+</div>
+                <!-- botões de ícone: cada um abre um card de opções -->
+                <div class="grupo">
+                    <button type="button" class="legenda" data-filtro="avaliacao"
+                            title="Avaliação" aria-label="Avaliação" aria-expanded="false">
+                        <i class="fa-regular fa-star" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" class="legenda" data-filtro="experiencia"
+                            title="Experiência" aria-label="Experiência" aria-expanded="false">
+                        <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" class="legenda" data-filtro="disponibilidade"
+                            title="Disponibilidade" aria-label="Disponibilidade" aria-expanded="false">
+                        <i class="fa-regular fa-clock" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" class="legenda" data-filtro="verificado"
+                            title="Perfil verificado" aria-label="Perfil verificado" aria-expanded="false">
+                        <i class="fa-regular fa-circle-check" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" class="legenda" data-filtro="qualificacoes"
+                            title="Qualificações e credenciais" aria-label="Qualificações e credenciais" aria-expanded="false">
+                        <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" class="legenda" data-filtro="portfolio"
+                            title="Portfólio" aria-label="Portfólio" aria-expanded="false">
+                        <i class="fa-regular fa-image" aria-hidden="true"></i>
+                    </button>
+                </div>
+
+                <!-- card de opções (preenchido pelo JS) -->
+                <div class="painel-filtros" id="painelFiltros" hidden></div>
+
+                <button type="button" class="botaoFiltrar" id="filtrar">Filtrar</button>
+                <button type="button" class="limparFiltro" id="limpar">Limpar Filtro</button>
+            </article>
+
+            <!-- área de resultado -->
+            <div class="area-resultado">
+                <div class="topo-resultado">
+                    <div class="raio-wrap">
+                        <button type="button" class="raioDistancia" id="raioBtn"
+                                aria-haspopup="true" aria-expanded="false">
+                            <span id="raioTexto">Raio de distância</span>
+                            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                        </button>
+                        <ul class="menu-raio" id="raioMenu" hidden>
+                            <li><button type="button" data-raio="">Sem limite</button></li>
+                            <li><button type="button" data-raio="5">5 km</button></li>
+                            <li><button type="button" data-raio="10">10 km</button></li>
+                            <li><button type="button" data-raio="25">25 km</button></li>
+                            <li><button type="button" data-raio="50">50 km</button></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <p class="ordenar">Ordenar por:</p>
+
+                <!-- cards dos profissionais (preenchido pelo JS) -->
+                <div class="lista-profissionais" id="resultados"></div>
+
+                <!-- aparece quando não há resultado -->
+                <article class="feed" id="vazio" hidden>
+                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                    <h2>Nenhum profissional encontrado</h2>
+                    <p id="vazioMsg">Tente ajustar a busca ou o filtro</p>
+                </article>
+            </div>
+
+
+
+
+            <script src="js/script.js"></script>
+
+        </div>
+    </section>
+
+  
+</body>
+</html>

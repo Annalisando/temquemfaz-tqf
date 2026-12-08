@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planos</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+     <aside class="asideEsquerda">
+        <div class="logo">
+            <img src="img/Logos-TQF%20(2).png" alt="Símbolo Tem Quem Faz">
+            <img src="img/escrita-tqf.png" alt="Tem Quem Faz">
+        </div>
+        <nav class="menuNavegacao">
+            <a href="index.html" class="itemMenu ativo">
+                <i class="fa-solid fa-house" aria-hidden="true"></i>
+                <span class="textoMenu">Home</span>
+            </a>
+            <a href="categoria.html" class="itemMenu">
+                <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                <span class="textoMenu">Categorias</span>
+            </a>
+            <a href="post.html" data-requer-login class="itemMenu">
+                <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                <span class="textoMenu">Criar Post</span>
+            </a>
+            <a href="chat.html" data-requer-login class="itemMenu">
+                <i class="fa-regular fa-comments" aria-hidden="true"></i>
+                <span class="textoMenu">Mensagens</span>
+            </a>
+            <a href="planos.html" class="itemMenu">
+                <i class="fa-solid fa-tags" aria-hidden="true"></i>
+                <span class="textoMenu">Planos</span>
+            </a>
+        </nav>
+        <section class="baixarApp">
+            <i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i>
+            <h2>Leve a Tem Quem Faz no bolso</h2>
+            <p>Baixe o app, publique serviços e acompanhe seus profissionais onde estiver.</p>
+            <button type="button" id="btnBaixar">
+                <i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i>
+                Baixar
+            </button>
+        </section>
+        <div class="perfil">
+            <a href="login.html" id="linkPerfil">
+                <img src="img/icon-login.png" alt="Ícone de login" id="fotoPerfil">
+                <span id="textoPerfil">Entrar</span>
+            </a>
+            <button type="button" id="btnEditarPerfil" aria-label="Editar perfil">
+                <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+            </button>
+        </div>
+    </aside>
+    <section class="caixa">
+    <div class="planos">
+        <h4>Plano para profissionais</h4>
+    </div>
+    <div class="titulo">
+       <h1>Escolha o plano ideal para você</h1>
+       <p>ganhe mais visibilidade, receba mais solicitações e destaquece na plataforma. Cancele quando quiser. </p>
+    </div>
+    <article class="boxcard">
+    <h3>Planos Básico </h3>
+    <p>Mensal</p>
+    <h2>
+    R$12,90
+    </h2>
+    <p> /por mês </p>
+    <p>Perfil completo</p>
+    <p>Até 5 fotos no portifólio1</p>
+    <p>Aparece nas buscas</p>
+    <p>Solicitações ilimitadas</p>
+    <button class="escolher">Escolher plano
+    <i class="fa-solid fa-arrow-right-long" ></i>
+    </button>
+    </article>
+    <article class="boxcard">
+        <h3>Premium Mensal</h3>
+        <p>Mensal</p>
+        <h2>R$21,90</h2>
+        <p>/por mês</p>
+        <p>Perfil completo</p>
+        <p>Fotos e videos ilimitados</p>
+        <p> Selo Premium </p>
+        <p>Esttisticas avançadas</p>
+        <p>Destaques nas buscas</p>
+        <p>Solicitações ilimitadas</p>
+        <button class="escolher">Escolher plano
+        <i class="fa-solid fa-arrow-right-long" ></i>
+        </button>
+    </article>
+    <article class="boxcard">
+         <h3>Premium Anual</h3>
+         <p>Anual</p>
+         <h2>R$239,90</h2>
+         <p>/por ano</p>
+         <p>Perfil completo</p>
+         <p>Fotos videos ilimitados</p>
+         <p>Selo Premium</p>
+         <p>Estatisticas avançadas</p>
+         <p>Destaques nas buscas </p>
+         <p>Solicitaçoes ilimitasdas</p>
+         <p>Desconto de deois meses</p>
+         <button class="escolher"> Escolher plano
+         <i class="fa-solid fa-arrow-right-long" ></i>
+         </button>
+    </article>
+    </section>
+</body>
+</html>
